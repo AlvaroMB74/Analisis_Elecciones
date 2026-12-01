@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador Electoral 29N 2026 — Programas Políticos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      
+      --psoe: #e11d48;
+      --pp: #0284c7;
+      --frente_amplio: #ec4899;
+      --vox: #84cc16;
+      --podemos: #9333ea;
+      --bng: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    header {
+      max-width: 1400px;
+      margin: 0 auto 28px auto;
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .badge-date {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .controls-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 260px;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip:hover {
+      border-color: #64748b;
+      color: #fff;
+    }
+
+    .chip.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .view-mode-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #334155;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    /* Grid layout */
+    .axis-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .axis-header {
+      padding: 16px 20px;
+      background: rgba(15, 23, 42, 0.6);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .axis-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .axis-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .parties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .party-card {
+      background: #0f172a;
+      border-radius: 10px;
+      border-left: 4px solid #64748b;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .party-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .party-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .party-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .party-leader {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .party-content {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      background-color: rgba(250, 204, 21, 0.3);
+      color: #fef08a;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Summary bar */
+    .party-badge-psoe { border-left-color: var(--psoe); }
+    .party-badge-pp { border-left-color: var(--pp); }
+    .party-badge-frente_amplio { border-left-color: var(--frente_amplio); }
+    .party-badge-vox { border-left-color: var(--vox); }
+    .party-badge-podemos { border-left-color: var(--podemos); }
+    .party-badge-bng { border-left-color: var(--bng); }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding-top: 20px;
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Comparador Electoral 29N 2026</h1>
+    <p class="subtitle">Análisis temático cruzado de los programas para las Elecciones al Parlamento en España</p>
+    <span class="badge-date">Convocatoria: 29 de Noviembre de 2026 • Foco Galicia</span>
+  </header>
+
+  <div class="container">
+    <div class="controls-panel">
+      <div class="search-row">
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input" 
+          placeholder="Buscar palabras clave (ej: AP-9, alquiler, SMI, impuestos, cercanías, OTAN, sanidad)..."
+        >
+        <button id="clearBtn" class="btn">Limpiar filtros</button>
+      </div>
+
+      <div>
+        <div class="filter-group-title">Filtrar por Partido Político</div>
+        <div class="chip-container" id="partyChips"></div>
+      </div>
+
+      <div>
+        <div class="filter-group-title">Filtrar por Eje Temático</div>
+        <div class="chip-container" id="axisChips"></div>
+      </div>
+    </div>
+
+    <div id="resultsContainer"></div>
+  </div>
+
+  <footer>
+    Proyecto Elecciones 2026 • Fuentes: Programas oficiales de PSOE, PP, Frente Amplio, VOX, Podemos y BNG.
+  </footer>
+
+  <script>
+    const dataPartidos = [
+      { id: "psoe", nombre: "PSOE", candidato: "Pedro Sánchez", color: "#e11d48" },
+      { id: "pp", nombre: "PP", candidato: "Alberto Núñez Feijóo", color: "#0284c7" },
+      { id: "frente_amplio", nombre: "Frente Amplio", candidato: "Ada Colau", color: "#ec4899" },
+      { id: "vox", nombre: "VOX", candidato: "Santiago Abascal", color: "#84cc16" },
+      { id: "podemos", nombre: "Podemos", candidato: "Irene Montero", color: "#9333ea" },
+      { id: "bng", nombre: "BNG", candidato: "Néstor Rego / Ana Pontón", color: "#3b82f6" }
+    ];
+
+    const dataEjes = [
+      {
+        id: "vivienda",
+        nombre: "Vivienda y Alquiler",
+        descripcion: "Regulación de precios, vivienda pública, okupación y alquiler turístico",
+        propuestas: {
+          psoe: "Préstamos ICO sin intereses de hasta 50.000 € para la entrada; aplicación de topes de alquiler en zonas tensionadas y registro estatal de pisos turísticos.",
+          pp: "Construcción de 1.000.000 de viviendas liberando suelo con nueva Ley del Suelo; derogación de topes al alquiler y desalojo de okupas en 24h.",
+          frente_amplio: "Destinar el 1% del PIB a vivienda pública; contratos de alquiler indefinidos por defecto; expropiación del usufructo a pisos vacíos de fondos y recorte del 50% de licencias turísticas.",
+          vox: "Desalojo de okupaciones ilegales en 24h con penas de prisión; liberalización total del suelo no protegido y preferencia nacional para españoles.",
+          podemos: "Bajada forzosa por ley del 40% en los precios de alquileres; moratoria de 5 años para licencias turísticas en urbes >200.000 hab y expropiación a fondos buitre.",
+          bng: "Parque público de alquiler social prohibiendo venta de suelo público; plan de rehabilitación de aldeas gallegas y coto a la vivienda turística."
+        }
+      },
+      {
+        id: "fiscalidad",
+        nombre: "Fiscalidad e Impuestos",
+        descripcion: "Modelos tributarios, IRPF, tributación de riqueza y beneficios extraordinarios",
+        propuestas: {
+          psoe: "Fiscalidad progresiva manteniendo gravámenes extraordinarios a banca y energéticas; tramos altos de IRPF al 50% (>300.000 €) y alivio a rentas del SMI.",
+          pp: "Auditoría en 100 días; IRPF 0% en el año 1 para jóvenes 18-35 años; deflactación por inflación; cuota cero 2 años a autónomos; IVA de pescado y carne al 0%.",
+          frente_amplio: "Fondo de 10.000 M€ con tributos a banca, energéticas y patrimonios >3 M€; fin del régimen SOCIMIs e IVA superreducido al 4%.",
+          vox: "IRPF radicalmente simplificado en dos tramos (15% hasta 70.000 € y 25% más de 70.000 €) con 4 puntos de rebaja por hijo; Sociedades al 15% y tijeretazo al gasto político.",
+          podemos: "Impuesto del 50% sobre beneficios netos de la banca y eléctricas; tipo marginal del 60% para multimillonarios y control de precios de alimentos.",
+          bng: "Concierto Económico Gallego con recaudación del 100% de impuestos en Galicia por Hacienda propia; condonación de deuda y banca pública gallega."
+        }
+      },
+      {
+        id: "empleo",
+        nombre: "Empleo, Jornada y Salarios",
+        descripcion: "SMI, duración de la jornada laboral, indemnización por despido y reformas laborales",
+        propuestas: {
+          psoe: "Jornada laboral legal de 36h en 2030 sin reducción salarial; blindaje del SMI en el 60% del salario medio; fomento del reparto de beneficios en plantilla.",
+          pp: "Plan contra el absentismo con mutuas; Renta de Activación Única condicionada a búsqueda activa y compatibilidad de pensión y empleo.",
+          frente_amplio: "Jornada laboral de 32h (4 días) sin recorte salarial; jubilación garantizada a los 65 años e igualación de pensión mínima al 100% del SMI.",
+          vox: "Prioridad legal a trabajadores españoles en contrataciones; derogación de la reforma laboral para abaratar costes no salariales a empresas.",
+          podemos: "SMI elevado a 1.800 €/mes; jornada legal de 30h semanales; restablecimiento de la indemnización de 45 días/año por despido.",
+          bng: "Transferencia íntegra de la legislación laboral a Galicia; prevalencia de convenios colectivos gallegos; derogación de reformas laborales estatales."
+        }
+      },
+      {
+        id: "galicia",
+        nombre: "Agenda Galicia y Modelo Territorial",
+        descripcion: "Autopista AP-9, transporte ferroviario, modelo autonómico y soberanía gallega",
+        propuestas: {
+          psoe: "Mantenimiento de bonificaciones en AP-9 y hoja de ruta para su transferencia progresiva; Corredor Atlántico y AVE Vigo-Oporto; modelo autonómico cooperativo.",
+          pp: "AVE a Lugo y Ferrol y enlace con Portugal; rescate y traspaso ordenado de AP-9; rechazo tajante al concierto catalán; blindaje a la conserva en Ley de Costas.",
+          frente_amplio: "Rescate público estatal inmediato y peajes cero en la AP-9 y AP-53; red de cercanías gallega; tarifa eléctrica bonificada; Estado plurinacional.",
+          vox: "Supresión del Estado de las Autonomías y parlamentos regionales; fin de imposición lingüística del gallego; gestión unificada estatal de la AP-9.",
+          podemos: "Derecho incondicional de autodeterminación para Galicia; rescate forzoso sin indemnización de la AP-9; cierre de empresas contaminantes en rías (Ence).",
+          bng: "Concierto económico; fin y rescate inmediato de peajes en AP-9 y AP-53; tarifa eléctrica gallega (descuento 30-50%); red de cercanías y nuevo estatus nacional."
+        }
+      },
+      {
+        id: "energia",
+        nombre: "Energía y Transición Ecológica",
+        descripcion: "Modelos energéticos, renovables, nuclear, tarifa eléctrica y proyectos industriales",
+        propuestas: {
+          psoe: "Despliegue ordenado de eólica marina y terrestre con compensaciones locales; protección del litoral y transición energética europea.",
+          pp: "Prórroga de las centrales nucleares; desarrollo eólico sin trabas burocráticas y con retorno económico e industrial tangible.",
+          frente_amplio: "Creación de la Empresa Pública de Energía; comunidades energéticas ciudadanas; paralización de proyectos depredadores del suelo y agua.",
+          vox: "Derogación del Pacto Verde y ruptura con la Agenda 2030; soberanía energética nacional con nuclear e hidráulica sin trabas ideológicas.",
+          podemos: "Nacionalización de redes eléctricas y eléctricas públicas; freno a macroparques eólicos marinos invasivos; tarifa social 100% gratuita a vulnerables.",
+          bng: "Tarifa eléctrica gallega con rebaja del 30-50% en la factura; paralización de la macrocelulosa de Altri en Palas de Rei; moratoria al eucaliptal."
+        }
+      },
+      {
+        id: "servicios",
+        nombre: "Sanidad, Educación y Cuidados",
+        descripcion: "Listas de espera, sanidad pública vs privada, salud mental y ratios escolares",
+        propuestas: {
+          psoe: "Ley de tiempos máximos en listas de espera (48h médico de familia, 120 días cirugías); inclusión de bucodental y salud mental; 0-3 años gratis.",
+          pp: "Plan de choque para médicos rurales en zonas despobladas; gratuidad estatal de la educación 0-3 años exportando el modelo gallego.",
+          frente_amplio: "Prohibición de conciertos y privatizaciones; dentista y gafas públicas gratuitas; renta de crianza de 150 €/mes por hijo; universidad gratis.",
+          vox: "Devolución de competencias de Sanidad y Educación al Estado; cheque escolar; exclusión de irregulares de sanidad gratuita (salvo urgencias) e IMV.",
+          podemos: "Derogación de la Ley 15/97 para revertir privatizaciones sanitarias; psicólogos públicos garantizados sin medicación compulsiva.",
+          bng: "Fondo extraordinario de 2.000 M€ para atención primaria gallega; traspaso de la Seguridad Social a Galicia; blindaje del gallego en la enseñanza."
+        }
+      },
+      {
+        id: "seguridad",
+        nombre: "Seguridad, Inmigración y Fronteras",
+        descripcion: "Control fronterizo, expulsiones, okupación, independencia judicial y corrupción",
+        propuestas: {
+          psoe: "Gestión migratoria ordenada y solidaria en marco UE; endurecimiento de incompatibilidades de altos cargos y ampliación de juzgados de violencia de género.",
+          pp: "Desalojo exprés de okupas en 24h; elección directa de vocales del CGPJ por los jueces; agravamiento de penas por malversación y deslealtad.",
+          frente_amplio: "Inhabilitación de 20 años para contratar con administraciones a empresas corruptas; fin de puertas giratorias (8 años); respeto a los DDHH.",
+          vox: "Militarización fronteriza de Ceuta, Melilla y costas; expulsión inmediata de irregulares y delincuentes extranjeros; fin del arraigo y cadena perpetua.",
+          podemos: "Regularización administrativa extraordinaria e inmediata de todas las personas migrantes; depuración de cloacas policiales y judiciales.",
+          bng: "Creación de la Policía Autonómica Gallega con tráfico y seguridad; desmantelamiento de tribunales centralistas y justicia de proximidad."
+        }
+      },
+      {
+        id: "exterior",
+        nombre: "Política Exterior y Defensa",
+        descripcion: "OTAN, Unión Europea, gasto en defensa y política hacia Oriente Próximo",
+        propuestas: {
+          psoe: "Proeuropeísmo activo, defensa del multilateralismo, cumplimiento de metas de seguridad europea y reconocimiento del Estado palestino.",
+          pp: "Compromiso estratégico firme con la OTAN cumpliendo el gasto militar; liderazgo en la UE y estrechamiento de alianzas con Hispanoamérica.",
+          frente_amplio: "Diplomacia de paz y desescalada; embargo total de comercio militar con Israel; oposición al gasto bélico expansivo frente al gasto social.",
+          vox: "Primacía soberana de España sobre imposiciones de Bruselas; cláusulas espejo a productos extranjeros; alianzas con partidos soberanistas internacionales.",
+          podemos: "Salida formal de España de la OTAN; cierre y desmantelamiento de las bases de EE. UU. en Rota y Morón; embargo militar absoluto a Israel.",
+          bng: "Soberanía de los pueblos y no alineamiento con el militarismo imperialista; solidaridad internacionalista; embargo incondicional a Israel."
+        }
+      }
+    ];
+
+    let selectedParties = new Set(dataPartidos.map(p => p.id));
+    let selectedAxes = new Set(dataEjes.map(a => a.id));
+    let searchQuery = "";
+
+    function renderChips() {
+      const partyChipsContainer = document.getElementById("partyChips");
+      partyChipsContainer.innerHTML = "";
+      dataPartidos.forEach(p => {
+        const chip = document.createElement("div");
+        chip.className = `chip ${selectedParties.has(p.id) ? "active" : ""}`;
+        chip.innerHTML = `<span class="chip-dot" style="background:${p.color}"></span> ${p.nombre}`;
+        chip.onclick = () => {
+          if (selectedParties.has(p.id)) {
+            if (selectedParties.size > 1) selectedParties.delete(p.id);
+          } else {
+            selectedParties.add(p.id);
+          }
+          renderChips();
+          renderContent();
+        };
+        partyChipsContainer.appendChild(chip);
+      });
+
+      const axisChipsContainer = document.getElementById("axisChips");
+      axisChipsContainer.innerHTML = "";
+      dataEjes.forEach(a => {
+        const chip = document.createElement("div");
+        chip.className = `chip ${selectedAxes.has(a.id) ? "active" : ""}`;
+        chip.textContent = a.nombre;
+        chip.onclick = () => {
+          if (selectedAxes.has(a.id)) {
+            if (selectedAxes.size > 1) selectedAxes.delete(a.id);
+          } else {
+            selectedAxes.add(a.id);
+          }
+          renderChips();
+          renderContent();
+        };
+        axisChipsContainer.appendChild(chip);
+      });
+    }
+
+    function highlightText(text, query) {
+      if (!query || !query.trim()) return text;
+      const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      return text.replace(regex, '<span class="highlight">$1</span>');
+    }
+
+    function renderContent() {
+      const container = document.getElementById("resultsContainer");
+      container.innerHTML = "";
+
+      const query = searchQuery.trim().toLowerCase();
+      let matchedAny = false;
+
+      dataEjes.forEach(axis => {
+        if (!selectedAxes.has(axis.id)) return;
+
+        // Check if there are matching cards
+        const matchingParties = dataPartidos.filter(p => {
+          if (!selectedParties.has(p.id)) return false;
+          const prop = axis.propuestas[p.id] || "";
+          if (!query) return true;
+          return prop.toLowerCase().includes(query) || 
+                 axis.nombre.toLowerCase().includes(query) || 
+                 p.nombre.toLowerCase().includes(query);
+        });
+
+        if (matchingParties.length === 0) return;
+
+        matchedAny = true;
+        const section = document.createElement("div");
+        section.className = "axis-section";
+
+        section.innerHTML = `
+          <div class="axis-header">
+            <div>
+              <div class="axis-title">${axis.nombre}</div>
+              <div class="axis-desc">${axis.descripcion}</div>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${matchingParties.length} partidos comparados</span>
+          </div>
+          <div class="parties-grid">
+            ${matchingParties.map(p => {
+              const rawText = axis.propuestas[p.id] || "No especificado";
+              const formattedText = highlightText(rawText, query);
+              return `
+                <div class="party-card party-badge-${p.id}" style="border-left-color: ${p.color};">
+                  <div class="party-header">
+                    <div>
+                      <span class="party-name" style="color: ${p.color};">${p.nombre}</span>
+                      <div class="party-leader">${p.candidato}</div>
+                    </div>
+                  </div>
+                  <div class="party-content">${formattedText}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        container.appendChild(section);
+      });
+
+      if (!matchedAny) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>No se encontraron propuestas con los filtros y término de búsqueda actuales.</h3>
+            <p>Intenta con otros términos o pulsa "Limpiar filtros".</p>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderContent();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      selectedParties = new Set(dataPartidos.map(p => p.id));
+      selectedAxes = new Set(dataEjes.map(a => a.id));
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderChips();
+      renderContent();
+    });
+
+    renderChips();
+    renderContent();
+  </script>
+</body>
+</html>

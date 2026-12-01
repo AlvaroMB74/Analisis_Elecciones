@@ -1,0 +1,77 @@
+{
+  "id": "podemos",
+  "partido": "Podemos",
+  "siglas": "Podemos",
+  "candidato_presidencia": "Irene Montero",
+  "secretaria_general": "Ione Belarra",
+  "lema": "Paz, casa y trabajo",
+  "elecciones": "Generales 29N 2026",
+  "espectro": "Izquierda transformadora / Anticapitalismo",
+  "portal_oficial": "pazcasaytrabajo.es",
+  "ejes": {
+    "vivienda": {
+      "titular": "Bajada obligatoria del 40% del alquiler, moratoria turística de 5 años y expropiación a fondos",
+      "medidas_clave": [
+        "Intervención legal directa de precios reduciendo los alquileres un 40% con límites fijados según salario medio por barrio.",
+        "Moratoria de 5 años para licencias turísticas en urbes >200.000 habitantes y tope máximo del 2% del parque residencial.",
+        "Expropiación forzosa del usufructo habitacional de viviendas vacías a fondos buitre y grandes bancos.",
+        "Prohibición absoluta y penalizada de desahucios sin alternativa habitacional."
+      ]
+    },
+    "economia_y_fiscalidad": {
+      "titular": "Intervención de la cesta básica, distribuidora pública de alimentos y tipo del 50% a la banca",
+      "medidas_clave": [
+        "Tope por ley a los precios de 50 alimentos básicos y creación de una cadena estatal de supermercados públicos.",
+        "Impuesto extraordinario permanente del 50% sobre los beneficios netos del sector bancario y grandes eléctricas.",
+        "Recuperación para el Estado de las redes de distribución de energía eléctrica e hidrocarburos."
+      ]
+    },
+    "empleo_y_trabajo": {
+      "titular": "SMI a 1.800 euros al mes, jornada de 30 horas y despido con 45 días por año",
+      "medidas_clave": [
+        "Aumento inmediato del Salario Mínimo Interprofesional a 1.800 € mensuales en 14 pagas.",
+        "Jornada laboral legal fijada en un máximo de 30 horas a la semana sin reducción de salarios.",
+        "Restablecimiento de la indemnización por despido improcedente de 45 días por año y nulidad del despido con beneficios empresariales."
+      ]
+    },
+    "servicios_publicos": {
+      "titular": "Derogación de la ley 15/97, fin de la sanidad privada concertada y psicólogos públicos",
+      "medidas_clave": [
+        "Derogación de toda normativa que permita conciertos sanitarios privados y recuperación de la gestión directa.",
+        "Plan masivo de salud mental pública garantizando terapia psicológica sin medicación compulsiva.",
+        "Permisos retribuidos por cuidados familiares de 8 semanas al año y regularización laboral de empleadas de hogar."
+      ]
+    },
+    "galicia_y_modelo_territorial": {
+      "titular": "Derecho de autodeterminación, rescate total y gratuito de la AP-9 y cierre de Ence",
+      "medidas_clave": [
+        "Reconocimiento incondicional del derecho a decidir y soberanía del pueblo gallego.",
+        "Rescate público estatal e inmediato de la autopista AP-9 sin compensación a la concesionaria privada.",
+        "Clausura y recuperación de los terrenos de las rías ocupados por industrias contaminantes (complejo Ence en Lourizán).",
+        "Apoyo al marisqueo tradicional frente a proyectos eólicos marinos invasivos."
+      ]
+    },
+    "energia_y_medio_ambiente": {
+      "titular": "Empresa pública de energía y freno a macroparques energéticos especulativos",
+      "medidas_clave": [
+        "Nacionalización de infraestructuras energéticas y suministro vital gratuito de luz y gas para hogares vulnerables.",
+        "Prohibición de macroproyectos eólicos y fotovoltaicos sobre suelo fértil o masas forestales comunitarias."
+      ]
+    },
+    "seguridad_y_justicia": {
+      "titular": "Regularización extraordinaria de personas migrantes y depuración de cloacas policiales",
+      "medidas_clave": [
+        "Regularización administrativa inmediata y con plenos derechos de todas las personas migrantes que residen en España.",
+        "Depuración de mandos policiales y judiciales implicados en montajes políticos o violencia institucional."
+      ]
+    },
+    "politica_exterior": {
+      "titular": "Salida de la OTAN, cierre de bases de Rota y Morón y embargo militar total a Israel",
+      "medidas_clave": [
+        "Salida formal de España de la estructura militar de la OTAN y neutralidad geopolítica activa.",
+        "Cierre ordenado y desmantelamiento de las bases militares de Estados Unidos en Rota y Morón.",
+        "Embargo total y definitivo de compra y venta de armas a Israel y ruptura de relaciones diplomáticas."
+      ]
+    }
+  }
+}

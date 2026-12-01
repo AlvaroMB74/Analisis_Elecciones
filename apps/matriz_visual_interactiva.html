@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizador Dinámico de Afinidades y Divergencias — Elecciones 29N 2026</title>
+  <!-- Chart.js para gráficos de radar y dispersión -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-card: #1f2937;
+      --surface-hover: #374151;
+      --border: #374151;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      
+      --color-psoe: #ef4444;
+      --color-pp: #0284c7;
+      --color-frente_amplio: #ec4899;
+      --color-vox: #84cc16;
+      --color-podemos: #a855f7;
+      --color-bng: #3b82f6;
+
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    header {
+      max-width: 1440px;
+      margin: 0 auto 24px auto;
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #60a5fa, #c084fc, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .main-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Tab Contents */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 992px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Party Toggles */
+    .party-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .party-tag-btn {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: #111827;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .party-tag-btn.active {
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(0,0,0,0.5);
+    }
+
+    .tag-psoe.active { background: rgba(239, 68, 68, 0.2); border-color: var(--color-psoe); color: #fca5a5; }
+    .tag-pp.active { background: rgba(2, 132, 199, 0.2); border-color: var(--color-pp); color: #7dd3fc; }
+    .tag-frente_amplio.active { background: rgba(236, 72, 153, 0.2); border-color: var(--color-frente_amplio); color: #f472b6; }
+    .tag-vox.active { background: rgba(132, 204, 22, 0.2); border-color: var(--color-vox); color: #bef264; }
+    .tag-podemos.active { background: rgba(168, 85, 247, 0.2); border-color: var(--color-podemos); color: #d8b4fe; }
+    .tag-bng.active { background: rgba(59, 130, 246, 0.2); border-color: var(--color-bng); color: #93c5fd; }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Affinity Heatmap */
+    .heatmap-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      margin-top: 10px;
+    }
+
+    .heatmap-table th {
+      padding: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .heatmap-table td {
+      padding: 14px 10px;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .heatmap-table td:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      z-index: 10;
+    }
+
+    .affinity-high {
+      background: rgba(34, 197, 94, 0.25);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+
+    .affinity-med-high {
+      background: rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .affinity-med {
+      background: rgba(234, 179, 8, 0.2);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.4);
+    }
+
+    .affinity-low {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+    }
+
+    .affinity-conflict {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .affinity-self {
+      background: #1f2937;
+      color: #6b7280;
+      border: 1px solid #374151;
+      cursor: default;
+    }
+
+    /* Spectrum bars */
+    .spectrum-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .spectrum-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .spectrum-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .spectrum-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spectrum-bar-container {
+      position: relative;
+      height: 48px;
+      background: linear-gradient(90deg, #1e1b4b 0%, #172554 25%, #0f172a 50%, #2e1065 75%, #450a0a 100%);
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .spectrum-marker {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      transform: translateX(-50%);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+      border: 2px solid #fff;
+      transition: all 0.2s;
+    }
+
+    .spectrum-marker:hover {
+      transform: translateX(-50%) scale(1.3);
+      z-index: 50;
+    }
+
+    .spectrum-marker-psoe { background: var(--color-psoe); }
+    .spectrum-marker-pp { background: var(--color-pp); }
+    .spectrum-marker-frente_amplio { background: var(--color-frente_amplio); }
+    .spectrum-marker-vox { background: var(--color-vox); color: #000; }
+    .spectrum-marker-podemos { background: var(--color-podemos); }
+    .spectrum-marker-bng { background: var(--color-bng); }
+
+    .spectrum-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #1f2937;
+    }
+
+    .legend-item {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      display: flex;
+      gap: 8px;
+    }
+
+    .legend-bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* Head to Head Duel */
+    .duel-selectors {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .duel-select {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .vs-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface-hover);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .duel-comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .duel-comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .duel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .duel-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .duel-badge {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .duel-section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .point-card {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-left: 3px solid;
+    }
+
+    .point-card.match {
+      border-left-color: #22c55e;
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    .point-card.friction {
+      border-left-color: #ef4444;
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .point-card.nuance {
+      border-left-color: #eab308;
+      background: rgba(234, 179, 8, 0.05);
+    }
+
+    .point-topic {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .point-desc {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    /* Modal / Popover info */
+    #detailModal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 650px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .compatibility-meter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .meter-bar {
+      flex: 1;
+      height: 10px;
+      background: #374151;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-pill">
+      <span>Elecciones Generales al Parlamento — 29 de Noviembre de 2026</span>
+    </div>
+    <h1>Visualizador Gráfico de Similitudes y Diferencias</h1>
+    <p class="subtitle">
+      Mapa interactivo multidimensional de los programas de PSOE, PP, Frente Amplio, VOX, Podemos y BNG con especial foco en Galicia.
+    </p>
+  </header>
+
+  <div class="main-container">
+    <!-- Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('tab-radar')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+        Radar & Perfiles 8D
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-compass')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+        Brújula Política 2D
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-heatmap')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="6" height="6" x="3" y="3" rx="1"/><rect width="6" height="6" x="15" y="3" rx="1"/><rect width="6" height="6" x="9" y="9" rx="1"/><rect width="6" height="6" x="3" y="15" rx="1"/><rect width="6" height="6" x="15" y="15" rx="1"/></svg>
+        Matriz de Afinidad / Distancia
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-spectrums')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+        Espectros Temáticos Dinámicos
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-duel')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 7 10 10"/><path d="m17 7-10 10"/></svg>
+        Comparativa Cara a Cara
+      </button>
+    </div>
+
+    <!-- TAB 1: RADAR CHART -->
+    <div id="tab-radar" class="tab-pane active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Radar Ideológico Comparado</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">8 Vectores Estratégicos</span>
+          </div>
+          <div class="card-subtitle">
+            Haz clic en los partidos para activar/desactivar sus polígonos de afinidad en tiempo real.
+          </div>
+          <div class="party-toggle-group" id="radarPartyToggles"></div>
+          <div class="chart-box">
+            <canvas id="radarChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Descripción de los 8 Vectores</span>
+          </div>
+          <div class="card-subtitle">Escala de 1 a 10 evaluada objetivamente a partir de las medidas oficiales:</div>
+          <div style="display:flex; flex-direction:column; gap:12px; font-size:0.88rem; max-height:430px; overflow-y:auto; padding-right:8px;">
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">1. Intervención en Vivienda:</strong> 1 (Suelo libre, antiokupa, sin topes de alquiler) → 10 (Tope forzoso del 40%, expropiación a fondos, 1% PIB).
+            </div>
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">2. Presión Fiscal / Redistribución:</strong> 1 (IRPF plano/dos tramos, rebajas masivas) → 10 (Impuesto permanente a banca, rentas altas >50%, fin de SOCIMIs).
+            </div>
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">3. Reducción Jornada & Salarios:</strong> 1 (Desregulación laboral, contención SMI) → 10 (Jornada 30h-32h, SMI a 1.800 €, indemnización 45 días).
+            </div>
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">4. Autonomismo / Soberanía Gallega:</strong> 1 (Centralismo, supresión de autonomías) → 10 (Concierto económico para Galicia, derecho a decidir, nuevo estatus).
+            </div>
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">5. Reivindicación AP-9 / Peajes Cero:</strong> 1 (Gestión ordinaria) → 10 (Rescate público estatal e inmediato sin peajes ni indemnización).
+            </div>
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">6. Transición Verde vs Productivismo:</strong> 1 (Derogación de Agenda 2030, prórroga nuclear) → 10 (Descarbonización, freno a macroeólica y Altri).
+            </div>
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">7. Servicios Públicos vs Conciertos:</strong> 1 (Cheque escolar, privatización, exclusión sanitaria) → 10 (Prohibición de conciertos, dentista/psicólogo 100% público).
+            </div>
+            <div style="background:#0f172a; padding:10px 14px; border-radius:8px;">
+              <strong style="color:var(--accent);">8. Atlantismo / OTAN vs Pacifismo:</strong> 1 (Salida formal de OTAN, cierre de bases) → 10 (Fidelidad total a la OTAN y aumento de gasto militar).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: POLITICAL COMPASS 2D -->
+    <div id="tab-compass" class="tab-pane">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Plano Ideológico Bidimensional 29N</span>
+          </div>
+          <div class="card-subtitle">
+            Eje Horizontal: Economía (Intervención <—> Libre Mercado) • Eje Vertical: Modelo Territorial (Centralismo <—> Soberanía / Federalismo)
+          </div>
+          <div class="chart-box">
+            <canvas id="compassChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Análisis de Clústeres y Bloques</span>
+          </div>
+          <div class="card-subtitle">Cómo se agrupan las formaciones en el tablero parlamentario del 29N:</div>
+          <div style="display:flex; flex-direction:column; gap:14px; font-size:0.9rem;">
+            <div style="border-left:4px solid var(--color-frente_amplio); background:#0f172a; padding:14px; border-radius:8px;">
+              <strong style="color:var(--color-frente_amplio);">Bloque de Izquierda Transformadora (Frente Amplio - Podemos):</strong>
+              <p style="color:var(--text-muted); margin-top:4px;">
+                Comparten una posición extrema en redistribución económica y regulación de vivienda, pero divergen en estrategia geopolítica (Podemos exige salir de la OTAN y cerrar bases, mientras Frente Amplio prioriza la vía diplomática europea) y en la relación de gobierno con el PSOE.
+              </p>
+            </div>
+            <div style="border-left:4px solid var(--color-bng); background:#0f172a; padding:14px; border-radius:8px;">
+              <strong style="color:var(--color-bng);">Polo Soberanista Gallego (BNG):</strong>
+              <p style="color:var(--text-muted); margin-top:4px;">
+                Se sitúa en el cuadrante superior izquierdo (alta intervención social + máxima soberanía territorial). Su rasgo distintivo es la condicionalidad gallega: solo apoyará gobiernos progresistas a cambio del concierto económico y el fin definitivo de los peajes de la AP-9.
+              </p>
+            </div>
+            <div style="border-left:4px solid var(--color-psoe); background:#0f172a; padding:14px; border-radius:8px;">
+              <strong style="color:var(--color-psoe);">Centroizquierda Institucional (PSOE):</strong>
+              <p style="color:var(--text-muted); margin-top:4px;">
+                Pivota en el centro socialdemócrata, combinando medidas de escudo social (préstamos ICO, SMI, pensiones al IPC) con atlantismo diplomático y reformas autonómicas dentro del marco constitucional.
+              </p>
+            </div>
+            <div style="border-left:4px solid var(--color-pp); background:#0f172a; padding:14px; border-radius:8px;">
+              <strong style="color:var(--color-pp);">Bloque Conservador y Liberal (PP - VOX):</strong>
+              <p style="color:var(--text-muted); margin-top:4px;">
+                Coinciden en la rebaja fiscal, la liberalización de suelo y la ley antiokupación en 24h, pero colisionan frontalmente en el modelo territorial (el PP defiende el Estado autonómico y la gestión de la Xunta de Galicia, mientras Vox exige suprimir los parlamentos regionales).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HEATMAP MATRIX -->
+    <div id="tab-heatmap" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>Matriz de Coincidencias Programáticas (%)</span>
+          <span style="font-size:0.85rem; color:var(--text-muted);">Haz clic en cualquier celda para ver las razones de convergencia o choque</span>
+        </div>
+        <div class="card-subtitle">
+          Porcentaje de sintonía en propuestas clave (vivienda, fiscalidad, salarios, modelo territorial, sanidad y política exterior):
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="heatmap-table" id="heatmapTable"></table>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:16px; margin-top:20px; flex-wrap:wrap; font-size:0.85rem;">
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; border-radius:4px; background:rgba(34,197,94,0.4);"></span> Muy Alta (&gt;75%)</div>
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; border-radius:4px; background:rgba(56,189,248,0.4);"></span> Alta (55-74%)</div>
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; border-radius:4px; background:rgba(234,179,8,0.4);"></span> Moderada (35-54%)</div>
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; border-radius:4px; background:rgba(249,115,22,0.4);"></span> Baja (20-34%)</div>
+          <div style="display:flex; align-items:center; gap:6px;"><span style="width:14px; height:14px; border-radius:4px; background:rgba(239,68,68,0.4);"></span> Confrontación (&lt;20%)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: THEMATIC SPECTRUMS -->
+    <div id="tab-spectrums" class="tab-pane">
+      <div id="spectrumsContainer"></div>
+    </div>
+
+    <!-- TAB 5: DUEL (HEAD TO HEAD) -->
+    <div id="tab-duel" class="tab-pane">
+      <div class="card">
+        <div class="duel-selectors">
+          <select id="party1Select" class="duel-select" onchange="renderDuel()"></select>
+          <div class="vs-circle">VS</div>
+          <select id="party2Select" class="duel-select" onchange="renderDuel()"></select>
+        </div>
+
+        <div class="compatibility-meter" id="duelMeterBox">
+          <strong id="duelCompatibilityLabel" style="font-size:1rem; color:var(--text-main);">Índice de Coincidencia:</strong>
+          <div class="meter-bar">
+            <div id="duelMeterFill" class="meter-fill" style="width: 50%; background: var(--accent);"></div>
+          </div>
+          <span id="duelCompatibilityValue" style="font-weight:800; font-size:1.1rem; color:var(--accent);">50%</span>
+        </div>
+
+        <div class="duel-comparison-grid">
+          <div>
+            <div class="duel-section-title" style="color:#86efac;">
+              ✓ Puntos de Encuentro y Similitudes
+            </div>
+            <div id="duelMatches"></div>
+          </div>
+          <div>
+            <div class="duel-section-title" style="color:#fca5a5;">
+              ✗ Principales Líneas Rojas y Fricciones
+            </div>
+            <div id="duelFrictions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle" style="font-size:1.3rem; margin-bottom:8px; color:var(--accent);">Detalle de Afinidad</h3>
+      <div id="modalScore" style="margin-bottom:14px; font-weight:700;"></div>
+      <div id="modalContent" style="font-size:0.93rem; color:#cbd5e1; line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <script>
+    // Partidos
+    const parties = {
+      psoe: { name: "PSOE", leader: "Pedro Sánchez", color: "#ef4444", bg: "rgba(239, 68, 68, 0.2)" },
+      pp: { name: "PP", leader: "Alberto Núñez Feijóo", color: "#0284c7", bg: "rgba(2, 132, 199, 0.2)" },
+      frente_amplio: { name: "Frente Amplio", leader: "Ada Colau", color: "#ec4899", bg: "rgba(236, 72, 153, 0.2)" },
+      vox: { name: "VOX", leader: "Santiago Abascal", color: "#84cc16", bg: "rgba(132, 204, 22, 0.2)" },
+      podemos: { name: "Podemos", leader: "Irene Montero", color: "#a855f7", bg: "rgba(168, 85, 247, 0.2)" },
+      bng: { name: "BNG", leader: "Néstor Rego / Ana Pontón", color: "#3b82f6", bg: "rgba(59, 130, 246, 0.2)" }
+    };
+
+    // 8 Vectors Radar Scores (1 to 10)
+    const radarData = {
+      labels: [
+        "Vivienda (Intervención)",
+        "Fiscalidad a Grandes Fortunas",
+        "Reducción Jornada Laboral",
+        "Soberanía / Concierto Gallego",
+        "Peajes Cero AP-9 Inmediato",
+        "Transición Verde vs Nuclear",
+        "Sanidad 100% Pública",
+        "Fidelidad Atlántica / OTAN"
+      ],
+      scores: {
+        psoe: [6, 7, 7, 5, 6, 8, 8, 8],
+        pp: [2, 2, 3, 3, 5, 3, 5, 9],
+        frente_amplio: [9, 9, 9, 8, 9, 9, 9, 4],
+        vox: [1, 1, 2, 1, 4, 1, 3, 7],
+        podemos: [10, 10, 10, 9, 10, 9, 10, 1],
+        bng: [8, 8, 8, 10, 10, 8, 9, 3]
+      }
+    };
+
+    // 2D Compass Data (X: -10 Izquierda Intervención a +10 Derecha Liberal; Y: -10 Centralismo a +10 Soberanismo/Federalismo)
+    const compassCoordinates = {
+      podemos: { x: -8.8, y: 7.5 },
+      frente_amplio: { x: -7.8, y: 6.8 },
+      bng: { x: -7.2, y: 9.2 },
+      psoe: { x: -4.0, y: 3.0 },
+      pp: { x: 6.5, y: -2.0 },
+      vox: { x: 8.5, y: -9.0 }
+    };
+
+    // Affinity Heatmap Matrix (%) and descriptions
+    const affinityMatrix = {
+      psoe: {
+        psoe: { val: 100 },
+        pp: { val: 24, match: "Ambos defienden el marco constitucional y la pertenencia a la OTAN y la Unión Europea.", clash: "Profunda discrepancia en fiscalidad, Ley de Vivienda, modelo de pensiones y memoria democrática." },
+        frente_amplio: { val: 78, match: "Socio de gobierno preferente; sintonía en escudo social, pensiones al IPC, defensa de la sanidad pública y derechos civiles.", clash: "Frente Amplio exige ir más lejos con el 1% del PIB en vivienda pública, jornada de 32h e impuestos de 10.000 M€ a la banca." },
+        vox: { val: 8, match: "Prácticamente nulos.", clash: "Incompatibilidad frontal en modelo de Estado, leyes de género, inmigración, transición ecológica y libertades sociales." },
+        podemos: { val: 62, match: "Coincidencia en objetivos sociales de fondo y necesidad de frenar a la derecha.", clash: "Fricción severa en política exterior (OTAN/bases de Rota y Morón), ritmo de intervención de alquileres (rebaja del 40%) y desconfianza en el liderazgo de Sánchez." },
+        bng: { val: 74, match: "Pacto de investidura viable; acuerdo en infraestructuras gallegas, bonificaciones de la AP-9 y modelo progresista social.", clash: "El BNG exige el concierto económico con Hacienda propia y el rescate inmediato sin peajes de la AP-9, que el PSOE prefiere gestionar de forma paulatina." }
+      },
+      pp: {
+        pp: { val: 100 },
+        vox: { val: 68, match: "Gran convergencia económica: bajada radical de impuestos, liberalización de suelo, desalojo de okupas en 24h, derogación de leyes de género y prórroga nuclear.", clash: "Choque en el modelo autonómico: el PP defiende el Estado de las Autonomías y el modelo de la Xunta de Galicia, mientras Vox exige suprimir los parlamentos regionales." },
+        frente_amplio: { val: 14, match: "Coincidencia puntual en demandar la modernización del tren gallego y la conexión con Portugal.", clash: "Modelos antitéticos en fiscalidad, mercado de vivienda, regulación laboral y papel del Estado." },
+        podemos: { val: 10, match: "Inexistentes.", clash: "Enemigos políticos declarados en economía, orden constitucional, seguridad y política exterior." },
+        bng: { val: 26, match: "Coincidencia en reclamar inversiones históricas para Galicia (AVE, Corredor Atlántico) y defensa de la cadena mar-industria en la Ley de Costas.", clash: "Antagonismo en el modelo de Estado: el PP rechaza de plano el concierto económico y el nacionalismo soberanista del BNG." }
+      },
+      frente_amplio: {
+        frente_amplio: { val: 100 },
+        podemos: { val: 86, match: "Máxima sintonía programática en vivienda (freno a fondos buitre y pisos turísticos), fiscalidad a las grandes fortunas, semana laboral reducida y sanidad 100% pública.", clash: "Concurrencia electoral separada por disputas de liderazgo; Podemos adopta una postura más dura contra la OTAN y exige ministerios con vetos previos al PSOE." },
+        bng: { val: 82, match: "Alianza natural en defensa de Galicia: peajes cero inmediatos en la AP-9, tren de cercanías, tarifa eléctrica gallega, rechazo a Altri y Estado plurinacional.", clash: "El BNG sitúa la soberanía nacional gallega y el concierto fiscal por encima de cualquier marco estatal compartido." },
+        vox: { val: 6, match: "Ninguno.", clash: "Enfrentamiento total entre ecosocialismo/feminismo y la agenda de recentralización y prioridad nacional de Vox." }
+      },
+      podemos: {
+        podemos: { val: 100 },
+        bng: { val: 80, match: "Coincidencia en autodeterminación, rescate público de la AP-9 sin indemnización, tarifa eléctrica bonificada, paz y embargo de armas a Israel.", clash: "El BNG prioriza la defensa de los sectores productivos y la Hacienda gallega, mientras Podemos enfatiza la movilización social estatal y el antimilitarismo." },
+        vox: { val: 4, match: "Ninguno.", clash: "Antítesis ideológica absoluta." }
+      },
+      bng: {
+        bng: { val: 100 },
+        vox: { val: 8, match: "Rechazo común al peaje de la AP-9 (desde ópticas opuestas).", clash: "Incompatibilidad insalvable: Vox pretende ilegalizar partidos independentistas y suprimir la autonomía gallega y el uso cooficial del idioma." }
+      },
+      vox: {
+        vox: { val: 100 }
+      }
+    };
+
+    // Thematic Spectrums Data
+    const spectrums = [
+      {
+        id: "vivienda",
+        title: "Mercado de la Vivienda y Alquiler",
+        leftLabel: "Liberalización & Antiokupas 24h",
+        rightLabel: "Intervención de Precios (-40%) & Expropiación",
+        positions: { vox: 8, pp: 22, psoe: 62, bng: 78, frente_amplio: 88, podemos: 96 },
+        summaries: {
+          vox: "Desalojo de okupas en 24h y suelo 100% urbanizable.",
+          pp: "Construcción de 1.000.000 de viviendas con nueva Ley del Suelo y fin de topes.",
+          psoe: "Préstamos ICO de 50.000 € para la entrada y zonas tensionadas.",
+          bng: "Parque público de alquiler social sin venta de suelo público.",
+          frente_amplio: "1% del PIB para vivienda pública y contratos indefinidos.",
+          podemos: "Bajada forzosa del 40% en alquileres y expropiación a fondos."
+        }
+      },
+      {
+        id: "ap9",
+        title: "Autopista AP-9 y Peajes en Galicia",
+        titleDesc: "El debate clave de infraestructuras gallegas",
+        leftLabel: "Gestión Estatal Unificada",
+        rightLabel: "Rescate Público Inmediato & Gratuito",
+        positions: { vox: 25, pp: 45, psoe: 60, frente_amplio: 88, podemos: 95, bng: 98 },
+        summaries: {
+          vox: "Gestión unificada estatal de autopistas eliminando peajes de forma homogénea.",
+          pp: "Traspaso y rescate presupuestario coordinado con la Xunta de Galicia.",
+          psoe: "Mantenimiento de bonificaciones históricas y transferencia progresiva.",
+          frente_amplio: "Rescate público estatal e inmediata supresión de las barreras de peaje.",
+          podemos: "Rescate forzoso sin indemnización a la concesionaria privada Audasa.",
+          bng: "Anulación de la prórroga ilegal hasta 2048 y peajes cero inmediatos en AP-9 y AP-53."
+        }
+      },
+      {
+        id: "fiscalidad",
+        title: "Modelo Fiscal e Impuestos",
+        leftLabel: "Rebaja Masiva / IRPF Simplificado",
+        rightLabel: "Fiscalidad a Fortunas (+10.000 M€)",
+        positions: { vox: 10, pp: 24, psoe: 64, bng: 78, frente_amplio: 88, podemos: 95 },
+        summaries: {
+          vox: "IRPF en solo dos tramos (15% y 25%) y Sociedades al 15%.",
+          pp: "IRPF 0% en primer año a jóvenes (18-35 años) y deflactación por IPC.",
+          psoe: "Tipo del 50% a rentas >300.000 € y gravamen permanente a banca/energéticas.",
+          bng: "Concierto económico y Hacienda propia para recaudar el 100% en Galicia.",
+          frente_amplio: "Fondo de 10.000 M€ gravando patrimonios >3 M€ y fin de SOCIMIs.",
+          podemos: "Impuesto del 50% sobre beneficios netos de la banca y eléctricas."
+        }
+      },
+      {
+        id: "jornada",
+        title: "Jornada Laboral y Salarios",
+        leftLabel: "Flexibilización & Prioridad Nacional",
+        rightLabel: "Jornada 30h & SMI 1.800 €",
+        positions: { vox: 15, pp: 28, psoe: 65, bng: 80, frente_amplio: 88, podemos: 97 },
+        summaries: {
+          vox: "Derogación de reforma laboral y prioridad legal a españoles.",
+          pp: "Plan contra absentismo con mutuas y Renta de Activación Única.",
+          psoe: "Jornada de 36 horas en 2030 y SMI blindado en el 60% del salario medio.",
+          bng: "Transferencia de legislación laboral y prevalencia de convenios gallegos.",
+          frente_amplio: "Jornada de 32h (4 días) y jubilación a los 65 años.",
+          podemos: "Jornada obligatoria de 30h semanales y SMI de 1.800 €/mes."
+        }
+      },
+      {
+        id: "territorio",
+        title: "Modelo Territorial y Autogobierno",
+        leftLabel: "Centralismo / Fin de Autonomías",
+        rightLabel: "Autodeterminación / Soberanía Plena",
+        positions: { vox: 5, pp: 32, psoe: 55, frente_amplio: 75, bng: 94, podemos: 95 },
+        summaries: {
+          vox: "Supresión de los 17 parlamentos autonómicos y recentralización de Sanidad.",
+          pp: "Defensa del Estado de las Autonomías y del modelo gallego de estabilidad.",
+          psoe: "España federal y cogobernanza autonómica ponderando envejecimiento.",
+          frente_amplio: "Estado plurinacional con bilateralidad y autogobierno reforzado.",
+          bng: "Nuevo estatus político para Galicia como nación y concierto fiscal.",
+          podemos: "Reconocimiento incondicional del derecho a decidir de los pueblos."
+        }
+      }
+    ];
+
+    // Head-to-head duels dictionary
+    const duelDetails = {
+      "psoe-frente_amplio": {
+        score: 78,
+        matches: [
+          { topic: "Vivienda", text: "Ambos sitúan la vivienda como prioridad pública y apoyan topar alquileres y regular pisos turísticos." },
+          { topic: "Pensiones", text: "Compromiso absoluto con la revalorización de las pensiones de acuerdo al IPC real." },
+          { topic: "Sanidad", text: "Blindaje del sistema público de salud e incorporación de atención a la salud mental y bucodental." },
+          { topic: "Galicia", text: "Defensa de la gratuidad paulatina o rescate de la AP-9 e impulso al tren de cercanías gallego." }
+        ],
+        frictions: [
+          { topic: "Velocidad en Vivienda", text: "Frente Amplio exige destinar el 1% del PIB por ley y contratos indefinidos obligatorios; el PSOE prefiere incentivos ICO." },
+          { topic: "Jornada Laboral", text: "El PSOE propone 36h en 2030, mientras Frente Amplio exige 32h (4 días) de forma inmediata." },
+          { topic: "Impuestos a la Riqueza", text: "Frente Amplio exige recaudar 10.000 M€ extra a patrimonios y suprimir las SOCIMIs de inmediato." }
+        ]
+      },
+      "pp-vox": {
+        score: 68,
+        matches: [
+          { topic: "Economía y Fiscalidad", text: "Rebaja generalizada del IRPF, Sociedades al 15%, cuota cero a autónomos y supresión de trabas burocráticas." },
+          { topic: "Antiokupación", text: "Desalojo de viviendas ocupadas ilegalmente en menos de 24 horas y endurecimiento penal." },
+          { topic: "Energía Nuclear", text: "Ambos defienden la extensión de la vida de las centrales nucleares frente al cierre decretado." },
+          { topic: "Leyes Ideológicas", text: "Derogación de la Ley de Memoria Democrática y reformas en leyes de género." }
+        ],
+        frictions: [
+          { topic: "Estado Autonómico", text: "El PP defiende la Xunta y las autonomías; Vox exige suprimir los 17 parlamentos y recentralizar competencias." },
+          { topic: "Pacto Verde Europeo", text: "Vox exige romper con la Agenda 2030 y el Pacto Verde; el PP asume los objetivos europeos con pragmatismo industrial." },
+          { topic: "Prioridad Nacional", text: "Vox condiciona la sanidad y ayudas exclusivamente a españoles; el PP apoya el marco constitucional de residencia legal." }
+        ]
+      },
+      "psoe-pp": {
+        score: 24,
+        matches: [
+          { topic: "Marco Constitucional", text: "Ambos defienden la Constitución del 78, la monarquía parlamentaria y la unidad de España." },
+          { topic: "OTAN y Unión Europea", text: "Firme compromiso con la alianza atlántica, la seguridad continental europea y el euro." },
+          { topic: "Infraestructuras Gallegas", text: "Ambos apoyan la conclusión del Corredor Atlántico y la conexión de alta velocidad Vigo-Oporto." }
+        ],
+        frictions: [
+          { topic: "Modelo Fiscal", text: "El PSOE sube tipos a rentas altas y banca; el PP propone auditoría de gasto, IRPF 0% a jóvenes y deflactación." },
+          { topic: "Regulación de Vivienda", text: "El PSOE topa precios y declara zonas tensionadas; el PP deroga los topes y liberaliza suelo con 1 millón de pisos." },
+          { topic: "Poder Judicial", text: "El PP exige que los jueces elijan el CGPJ; el PSOE defiende la legitimidad parlamentaria." }
+        ]
+      },
+      "frente_amplio-podemos": {
+        score: 86,
+        matches: [
+          { topic: "Vivienda", text: "Ambos reclaman la expropiación del usufructo de pisos vacíos de fondos y topes radicales a pisos turísticos." },
+          { topic: "Redistribución", text: "Sobretasas a la banca, energéticas y fortunas para blindar la sanidad y educación pública." },
+          { topic: "Jornada Laboral", text: "Reducción drástica del tiempo de trabajo semanal (30h a 32h) sin pérdida de salario." }
+        ],
+        frictions: [
+          { topic: "Geopolítica y OTAN", text: "Podemos exige salir formalmente de la OTAN y cerrar las bases de Rota y Morón; Frente Amplio prioriza la mediación comunitaria." },
+          { topic: "Estrategia Electoral", text: "Disputa por la hegemonía de la izquierda tras la división; acusaciones mutuas de sumisión vs testimonialismo." }
+        ]
+      },
+      "bng-psoe": {
+        score: 74,
+        matches: [
+          { topic: "Pacto Progresista", text: "Disposición compartida para evitar un gobierno del PP y Vox." },
+          { topic: "Infraestructuras de Galicia", text: "Acuerdos en modernizar el ferrocarril gallego y abaratar peajes de la autopista AP-9." },
+          { topic: "Sector Pesquero", text: "Defensa conjunta de las cuotas de pesca gallega ante las instituciones comunitarias." }
+        ],
+        frictions: [
+          { topic: "Concierto Económico Gallego", text: "El BNG exige una Hacienda propia que recaude el 100% de impuestos en Galicia; el PSOE defiende el régimen común." },
+          { topic: "Peajes Cero Inmediatos", text: "El BNG exige el rescate ya de la AP-9; el PSOE argumenta el alto coste presupuestario del rescate de golpe." },
+          { topic: "Estatus Político", text: "El BNG reclama el reconocimiento de Galicia como nación con derecho de autodeterminación." }
+        ]
+      },
+      "bng-frente_amplio": {
+        score: 82,
+        matches: [
+          { topic: "AP-9 y Peajes", text: "Ambos exigen el rescate público inmediato y peajes cero para la AP-9 y AP-53." },
+          { topic: "Tarifa Eléctrica Gallega", text: "Coincidencia en abaratar la factura a las familias y pymes gallegas por exportar energía limpia." },
+          { topic: "Freno a Altri", text: "Oposición radical a la macroplanta celulósica de Palas de Rei en defensa del río Ulla y la ría de Arousa." }
+        ],
+        frictions: [
+          { topic: "Ámbito de Decisión", text: "El BNG defiende que Galicia debe tener voz propia sin subordinación a partidos estatales." }
+        ]
+      }
+    };
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-pane").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      event.currentTarget.classList.add("active");
+
+      if (tabId === "tab-radar") initRadarChart();
+      if (tabId === "tab-compass") initCompassChart();
+    }
+
+    // Radar Chart Logic
+    let radarChartInstance = null;
+    let activeRadarParties = new Set(["psoe", "pp", "frente_amplio", "vox", "podemos", "bng"]);
+
+    function initRadarChart() {
+      const ctx = document.getElementById("radarChartCanvas").getContext("2d");
+      if (radarChartInstance) radarChartInstance.destroy();
+
+      const datasets = Object.keys(parties).map(key => {
+        const p = parties[key];
+        const isVisible = activeRadarParties.has(key);
+        return {
+          label: p.name,
+          data: radarData.scores[key],
+          borderColor: p.color,
+          backgroundColor: p.color + "22",
+          borderWidth: 2.5,
+          pointBackgroundColor: p.color,
+          pointBorderColor: "#fff",
+          pointRadius: 4,
+          hidden: !isVisible
+        };
+      });
+
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: radarData.labels,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: { color: "rgba(255, 255, 255, 0.1)" },
+              grid: { color: "rgba(255, 255, 255, 0.1)" },
+              pointLabels: {
+                color: "#e2e8f0",
+                font: { size: 11, weight: "bold" }
+              },
+              ticks: {
+                display: false,
+                min: 0,
+                max: 10
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    function renderRadarToggles() {
+      const container = document.getElementById("radarPartyToggles");
+      container.innerHTML = "";
+      Object.keys(parties).forEach(key => {
+        const p = parties[key];
+        const btn = document.createElement("button");
+        btn.className = `party-tag-btn tag-${key} ${activeRadarParties.has(key) ? "active" : ""}`;
+        btn.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${p.color}"></span> ${p.name}`;
+        btn.onclick = () => {
+          if (activeRadarParties.has(key)) {
+            if (activeRadarParties.size > 1) activeRadarParties.delete(key);
+          } else {
+            activeRadarParties.add(key);
+          }
+          renderRadarToggles();
+          initRadarChart();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // Compass Chart Logic
+    let compassChartInstance = null;
+    function initCompassChart() {
+      const ctx = document.getElementById("compassChartCanvas").getContext("2d");
+      if (compassChartInstance) compassChartInstance.destroy();
+
+      const scatterData = Object.keys(parties).map(key => {
+        const p = parties[key];
+        const coords = compassCoordinates[key];
+        return {
+          label: p.name,
+          data: [{ x: coords.x, y: coords.y }],
+          backgroundColor: p.color,
+          borderColor: "#fff",
+          borderWidth: 2,
+          pointRadius: 10,
+          pointHoverRadius: 14
+        };
+      });
+
+      compassChartInstance = new Chart(ctx, {
+        type: "scatter",
+        data: { datasets: scatterData },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              min: -10,
+              max: 10,
+              grid: {
+                color: (ctx) => ctx.tick.value === 0 ? "rgba(56, 189, 248, 0.6)" : "rgba(255, 255, 255, 0.08)",
+                lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1
+              },
+              title: {
+                display: true,
+                text: "← Intervención Social / Estado / Impuestos | Libre Mercado / Rebaja Fiscal →",
+                color: "#9ca3af",
+                font: { size: 11, weight: "bold" }
+              },
+              ticks: { color: "#64748b" }
+            },
+            y: {
+              min: -10,
+              max: 10,
+              grid: {
+                color: (ctx) => ctx.tick.value === 0 ? "rgba(56, 189, 248, 0.6)" : "rgba(255, 255, 255, 0.08)",
+                lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1
+              },
+              title: {
+                display: true,
+                text: "← Centralismo / Fin Autonomías | Soberanismo / Concierto Gallego →",
+                color: "#9ca3af",
+                font: { size: 11, weight: "bold" }
+              },
+              ticks: { color: "#64748b" }
+            }
+          },
+          plugins: {
+            legend: {
+              labels: { color: "#e2e8f0", boxWidth: 12 }
+            },
+            tooltip: {
+              callbacks: {
+                label: (context) => {
+                  const key = Object.keys(parties)[context.datasetIndex];
+                  return `${parties[key].name} (${parties[key].leader}) [X: ${context.parsed.x}, Y: ${context.parsed.y}]`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Heatmap Logic
+    function getAffinityData(p1, p2) {
+      if (p1 === p2) return { val: 100, isSelf: true };
+      if (affinityMatrix[p1] && affinityMatrix[p1][p2]) return affinityMatrix[p1][p2];
+      if (affinityMatrix[p2] && affinityMatrix[p2][p1]) return affinityMatrix[p2][p1];
+      return { val: 20, match: "Puntos mínimos en marco legal.", clash: "Distancia ideológica notable." };
+    }
+
+    function renderHeatmap() {
+      const table = document.getElementById("heatmapTable");
+      const partyKeys = Object.keys(parties);
+
+      let html = "<thead><tr><th></th>";
+      partyKeys.forEach(k => {
+        html += `<th style="color:${parties[k].color}">${parties[k].name}</th>`;
+      });
+      html += "</tr></thead><tbody>";
+
+      partyKeys.forEach(rowKey => {
+        html += `<tr><th style="text-align:left; color:${parties[rowKey].color}">${parties[rowKey].name}</th>`;
+        partyKeys.forEach(colKey => {
+          const aff = getAffinityData(rowKey, colKey);
+          let cls = "affinity-self";
+          if (!aff.isSelf) {
+            if (aff.val >= 75) cls = "affinity-high";
+            else if (aff.val >= 55) cls = "affinity-med-high";
+            else if (aff.val >= 35) cls = "affinity-med";
+            else if (aff.val >= 20) cls = "affinity-low";
+            else cls = "affinity-conflict";
+          }
+          html += `
+            <td class="${cls}" onclick="showModal('${rowKey}', '${colKey}')">
+              ${aff.val}%
+            </td>
+          `;
+        });
+        html += "</tr>";
+      });
+      html += "</tbody>";
+      table.innerHTML = html;
+    }
+
+    function showModal(p1Key, p2Key) {
+      if (p1Key === p2Key) return;
+      const p1 = parties[p1Key];
+      const p2 = parties[p2Key];
+      const data = getAffinityData(p1Key, p2Key);
+
+      document.getElementById("modalTitle").innerHTML = `${p1.name} <span style="color:#fff;">vs</span> ${p2.name}`;
+      document.getElementById("modalScore").innerHTML = `
+        <span style="font-size:1.4rem; color:${data.val >= 50 ? '#86efac' : '#fca5a5'};">${data.val}% de coincidencia estimada</span>
+      `;
+      document.getElementById("modalContent").innerHTML = `
+        <div style="margin-bottom:12px;">
+          <strong style="color:#86efac; display:block; margin-bottom:4px;">✓ Convergencias principales:</strong>
+          <p>${data.match || "Muy escasas coincidencias sustantivas."}</p>
+        </div>
+        <div>
+          <strong style="color:#fca5a5; display:block; margin-bottom:4px;">✗ Puntos de fricción / Líneas rojas:</strong>
+          <p>${data.clash || "Sin fricciones insalvables registradas."}</p>
+        </div>
+      `;
+      document.getElementById("detailModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").style.display = "none";
+    }
+
+    // Spectrums Render
+    function renderSpectrums() {
+      const container = document.getElementById("spectrumsContainer");
+      container.innerHTML = "";
+
+      spectrums.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "spectrum-card";
+
+        let markersHtml = "";
+        Object.keys(s.positions).forEach(pKey => {
+          const leftPercent = s.positions[pKey];
+          const p = parties[pKey];
+          markersHtml += `
+            <div class="spectrum-marker spectrum-marker-${pKey}" 
+                 style="left: ${leftPercent}%;" 
+                 title="${p.name}: ${s.summaries[pKey]}">
+              ${p.name.substring(0, 3)}
+            </div>
+          `;
+        });
+
+        let legendHtml = "";
+        Object.keys(s.summaries).forEach(pKey => {
+          const p = parties[pKey];
+          legendHtml += `
+            <div class="legend-item">
+              <span class="legend-bullet" style="background:${p.color}"></span>
+              <div>
+                <strong style="color:${p.color}">${p.name}:</strong> 
+                <span style="color:#cbd5e1;">${s.summaries[pKey]}</span>
+              </div>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="spectrum-title-row">
+            <div>
+              <div class="spectrum-title">${s.title}</div>
+              ${s.titleDesc ? `<div style="font-size:0.8rem; color:var(--text-muted);">${s.titleDesc}</div>` : ""}
+            </div>
+          </div>
+          <div class="spectrum-labels">
+            <span>← ${s.leftLabel}</span>
+            <span>${s.rightLabel} →</span>
+          </div>
+          <div class="spectrum-bar-container">
+            ${markersHtml}
+          </div>
+          <div class="spectrum-legend">
+            ${legendHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Head-to-Head Duel Logic
+    function populateDuelSelects() {
+      const s1 = document.getElementById("party1Select");
+      const s2 = document.getElementById("party2Select");
+      s1.innerHTML = "";
+      s2.innerHTML = "";
+
+      Object.keys(parties).forEach((key, idx) => {
+        s1.innerHTML += `<option value="${key}" ${idx === 0 ? "selected" : ""}>${parties[key].name} (${parties[key].leader})</option>`;
+        s2.innerHTML += `<option value="${key}" ${idx === 2 ? "selected" : ""}>${parties[key].name} (${parties[key].leader})</option>`;
+      });
+    }
+
+    function renderDuel() {
+      const p1Key = document.getElementById("party1Select").value;
+      const p2Key = document.getElementById("party2Select").value;
+
+      if (p1Key === p2Key) {
+        document.getElementById("duelCompatibilityValue").textContent = "100%";
+        document.getElementById("duelMeterFill").style.width = "100%";
+        document.getElementById("duelMeterFill").style.background = "#22c55e";
+        document.getElementById("duelMatches").innerHTML = `<div class="point-card match"><div class="point-desc">Mismo partido seleccionado. Sintonía total.</div></div>`;
+        document.getElementById("duelFrictions").innerHTML = `<div class="point-card"><div class="point-desc">Sin discrepancias internas analizadas.</div></div>`;
+        return;
+      }
+
+      const pairKey1 = `${p1Key}-${p2Key}`;
+      const pairKey2 = `${p2Key}-${p1Key}`;
+      const duelInfo = duelDetails[pairKey1] || duelDetails[pairKey2] || {
+        score: getAffinityData(p1Key, p2Key).val,
+        matches: [{ topic: "Institucional", text: getAffinityData(p1Key, p2Key).match || "Coincidencias en temas de interés general." }],
+        frictions: [{ topic: "Modelo de Gobierno", text: getAffinityData(p1Key, p2Key).clash || "Discrepancias notables en prioridades presupuestarias y fiscales." }]
+      };
+
+      // Update meter
+      const score = duelInfo.score;
+      document.getElementById("duelCompatibilityValue").textContent = `${score}%`;
+      const fill = document.getElementById("duelMeterFill");
+      fill.style.width = `${score}%`;
+      fill.style.background = score >= 70 ? "#22c55e" : (score >= 40 ? "#eab308" : "#ef4444");
+
+      // Matches
+      const matchesContainer = document.getElementById("duelMatches");
+      matchesContainer.innerHTML = duelInfo.matches.map(m => `
+        <div class="point-card match">
+          <div class="point-topic">${m.topic}</div>
+          <div class="point-desc">${m.text}</div>
+        </div>
+      `).join("");
+
+      // Frictions
+      const frictionsContainer = document.getElementById("duelFrictions");
+      frictionsContainer.innerHTML = duelInfo.frictions.map(f => `
+        <div class="point-card friction">
+          <div class="point-topic">${f.topic}</div>
+          <div class="point-desc">${f.text}</div>
+        </div>
+      `).join("");
+    }
+
+    // Window click for modal
+    window.onclick = function(event) {
+      const modal = document.getElementById("detailModal");
+      if (event.target === modal) closeModal();
+    };
+
+    // Init All
+    renderRadarToggles();
+    initRadarChart();
+    renderHeatmap();
+    renderSpectrums();
+    populateDuelSelects();
+    renderDuel();
+  </script>
+</body>
+</html>

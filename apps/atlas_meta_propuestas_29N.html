@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Telar de los Programas — Cartografía de Meta-Propuestas 29N</title>
+  <style>
+    :root {
+      --font-main: Calibri, 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --paper: #F4F0E6;
+      --paper-elevated: #FAF7F0;
+      --paper-accent: #EAE4D5;
+      --ink: #161514;
+      --ink-muted: #5C5953;
+      --ink-faint: #9E998E;
+      --rule: #D4CEC0;
+      --rule-dark: #161514;
+
+      /* Tintas de partido estilo grabado editorial */
+      --c-psoe: #D92B2B;
+      --c-pp: #165B9E;
+      --c-frente_amplio: #C82874;
+      --c-vox: #5E8C1E;
+      --c-podemos: #7030A0;
+      --c-bng: #2578B5;
+
+      /* Tipologías */
+      --tag-consenso-bg: #DCECE3;
+      --tag-consenso-ink: #155734;
+      --tag-graduacion-bg: #F5E6C8;
+      --tag-graduacion-ink: #7D4E00;
+      --tag-polarizacion-bg: #F4D8D8;
+      --tag-polarizacion-ink: #8A1C1C;
+    }
+
+    body.dark-gallery {
+      --paper: #111110;
+      --paper-elevated: #1A1918;
+      --paper-accent: #242220;
+      --ink: #F2EFE9;
+      --ink-muted: #A39E93;
+      --ink-faint: #66625A;
+      --rule: #2E2C29;
+      --rule-dark: #EAE4D5;
+
+      --c-psoe: #F25252;
+      --c-pp: #4696E6;
+      --c-frente_amplio: #F05FA3;
+      --c-vox: #8BD435;
+      --c-podemos: #A864DB;
+      --c-bng: #56A8E8;
+
+      --tag-consenso-bg: rgba(21, 87, 52, 0.35);
+      --tag-consenso-ink: #75E0A7;
+      --tag-graduacion-bg: rgba(125, 78, 0, 0.35);
+      --tag-graduacion-ink: #F7C86A;
+      --tag-polarizacion-bg: rgba(138, 28, 28, 0.35);
+      --tag-polarizacion-ink: #F78888;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-main);
+      line-height: 1.5;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      background-image: radial-gradient(var(--rule) 0.65px, transparent 0.65px);
+      background-size: 24px 24px;
+    }
+
+    .page-frame {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 32px 28px 80px 28px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      border-top: 3px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      padding: 20px 0 24px 0;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .theme-switch-btn {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--paper-elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-dark);
+      padding: 5px 12px;
+      cursor: pointer;
+      border-radius: 99px;
+      transition: all 0.2s;
+    }
+
+    .theme-switch-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    @media (max-width: 960px) {
+      .masthead-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    h1.editorial-title {
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    h1.editorial-title em {
+      font-style: normal;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+
+    .editorial-deck {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      border-left: 2px solid var(--rule-dark);
+      padding-left: 18px;
+    }
+
+    /* Summary KPIs / Typology Cards */
+    .typology-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .typology-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .type-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .type-card:hover, .type-card.active {
+      border-color: var(--rule-dark);
+      box-shadow: 4px 4px 0px var(--rule-dark);
+      transform: translate(-2px, -2px);
+    }
+
+    .type-card-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .type-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .type-card-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Artistic Radial & Controls Section */
+    .art-showcase {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule-dark);
+      padding: 24px;
+    }
+
+    @media (max-width: 1080px) {
+      .art-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radial-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--rule);
+      padding-right: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .radial-box {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding-right: 0;
+        padding-bottom: 20px;
+      }
+    }
+
+    .radial-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .radial-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    #radialCanvas {
+      width: 360px;
+      height: 360px;
+      max-width: 100%;
+      cursor: crosshair;
+    }
+
+    .controls-and-legend {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .legend-block-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 5px;
+    }
+
+    .party-ink-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .party-ink-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--rule-dark);
+      background: var(--paper);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
+    }
+
+    .party-ink-pill.dimmed {
+      opacity: 0.3;
+      border-style: dashed;
+    }
+
+    .party-ink-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .ink-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .editorial-select, .editorial-search {
+      background: var(--paper);
+      border: 1px solid var(--rule-dark);
+      color: var(--ink);
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .editorial-search {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .how-to-read {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 14px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 700px) {
+      .how-to-read {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .read-guide-item strong {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+
+    /* THE STAVE MATRIX (PARTITURA DE META-PROPUESTAS) */
+    .matrix-header-bar {
+      display: grid;
+      grid-template-columns: 2.2fr 2.4fr 1.8fr;
+      gap: 16px;
+      padding: 12px 18px;
+      border-top: 2px solid var(--rule-dark);
+      border-bottom: 2px solid var(--rule-dark);
+      background: var(--paper-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    @media (max-width: 1024px) {
+      .matrix-header-bar {
+        display: none;
+      }
+    }
+
+    .stave-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+
+    .party-cols-header {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      text-align: center;
+    }
+
+    .meta-row {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper-elevated);
+      transition: background 0.18s;
+    }
+
+    .meta-row:hover {
+      background: var(--paper-accent);
+    }
+
+    .meta-row.expanded {
+      border-left: 4px solid var(--rule-dark);
+      background: var(--paper-elevated);
+    }
+
+    .meta-row-summary {
+      display: grid;
+      grid-template-columns: 2.2fr 2.4fr 1.8fr;
+      gap: 16px;
+      padding: 16px 18px;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .meta-row-summary {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    .meta-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meta-top-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-id-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .meta-axis-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+      color: var(--ink-muted);
+    }
+
+    .meta-type-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .badge-consenso { background: var(--tag-consenso-bg); color: var(--tag-consenso-ink); }
+    .badge-graduacion { background: var(--tag-graduacion-bg); color: var(--tag-graduacion-ink); }
+    .badge-polarizacion { background: var(--tag-polarizacion-bg); color: var(--tag-polarizacion-ink); }
+
+    .meta-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .meta-short-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* 1D Artistic Stave (Pentagrama de -100 a +100) */
+    .stave-col {
+      position: relative;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+    }
+
+    .stave-svg {
+      width: 100%;
+      height: 54px;
+      overflow: visible;
+    }
+
+    /* 6-Column Glyph Barcode */
+    .glyphs-col {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .glyph-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px;
+    }
+
+    .glyph-val {
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* Expanded Detail Drawer (Pliego Editorial) */
+    .meta-detail-drawer {
+      display: none;
+      padding: 20px 24px 26px 24px;
+      border-top: 1px dashed var(--rule-dark);
+      background: var(--paper);
+      animation: unfold 0.25s ease-out;
+    }
+
+    .meta-row.expanded .meta-detail-drawer {
+      display: block;
+    }
+
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-synthesis {
+      background: var(--paper-elevated);
+      border-left: 3px solid var(--rule-dark);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .drawer-synthesis strong {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink-muted);
+    }
+
+    .drawer-party-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .drawer-party-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+      border-top: 3px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-party-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .drawer-party-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .drawer-party-score {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .drawer-bar-track {
+      height: 5px;
+      background: var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drawer-bar-fill {
+      height: 100%;
+    }
+
+    .drawer-party-nuance {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    footer.editorial-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 2px solid var(--rule-dark);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-frame">
+    <!-- MASTHEAD EDITORIAL -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>PROYECTO ELECCIONES 29N 2026 • GALICIA & ESPAÑA</span>
+        <span>CARTOGRAFÍA DE SOLAPAMIENTOS PROGRAMÁTICOS • 30 META-PROPUESTAS</span>
+        <button class="theme-switch-btn" onclick="toggleGalleryTheme()" id="themeBtn">◐ Modo Galería Oscura</button>
+      </div>
+      <div class="masthead-grid">
+        <h1 class="editorial-title">El Telar de los <em>Programas</em></h1>
+        <p class="editorial-deck">
+          Más allá del ruido de campaña, los programas electorales se cruzan en tres patrones geométricos: 
+          <strong>consensos transversales</strong> donde casi todos coinciden en el qué, 
+          <strong>escaleras de graduación</strong> donde sólo varía la intensidad del instrumento, y 
+          <strong>fracturas de modelo</strong> irreconciliables.
+        </p>
+      </div>
+    </header>
+
+    <!-- 4 TARJETAS DE TIPOLOGÍA (FILTROS RÁPIDOS) -->
+    <section class="typology-strip">
+      <div class="type-card active" onclick="setTypeFilter('all', this)">
+        <div class="type-card-kicker"><span>CATÁLOGO COMPLETO</span><span id="count-all">30</span></div>
+        <div class="type-card-title">Todas las Meta-Propuestas</div>
+        <div class="type-card-desc">Visión panorámica de los 8 ejes estratégicos de la campaña del 29N.</div>
+      </div>
+      <div class="type-card" onclick="setTypeFilter('consenso', this)">
+        <div class="type-card-kicker"><span>PATRÓN I • CONVERGENCIA</span><span id="count-consenso">7</span></div>
+        <div class="type-card-title">🤝 Consensos Transversales</div>
+        <div class="type-card-desc">Propuestas donde la mayoría de partidos coinciden en el objetivo final (AP-9, 0-3 años, IPC...).</div>
+      </div>
+      <div class="type-card" onclick="setTypeFilter('graduacion', this)">
+        <div class="type-card-kicker"><span>PATRÓN II • ESCALERA</span><span id="count-graduacion">8</span></div>
+        <div class="type-card-title">🪜 Diferencia de Grado</div>
+        <div class="type-card-desc">Misma dirección pero distinta intensidad o velocidad (jornada laboral, SMI, alquileres...).</div>
+      </div>
+      <div class="type-card" onclick="setTypeFilter('polarizacion', this)">
+        <div class="type-card-kicker"><span>PATRÓN III • CHOQUE</span><span id="count-polarizacion">15</span></div>
+        <div class="type-card-title">⚡ Modelos Enfrentados</div>
+        <div class="type-card-desc">Trincheras ideológicas opuestas o propuestas bandera exclusivas de 1 o 2 partidos.</div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE ARTÍSTICO: RUEDA RADIAL + CONTROLES E INSTRUCCIONES -->
+    <section class="art-showcase">
+      <div class="radial-box">
+        <div class="radial-title">Iris de Afinidades 29N</div>
+        <div class="radial-sub">Centro: Rechazo (-100) • Borde exterior: Bandera (+100)</div>
+        <canvas id="radialCanvas" width="720" height="720"></canvas>
+      </div>
+
+      <div class="controls-and-legend">
+        <div>
+          <div class="legend-block-title">1. Tintas de Partido (Haz clic para aislar o comparar hilos)</div>
+          <div class="party-ink-pills" id="partyPillsContainer"></div>
+        </div>
+
+        <div>
+          <div class="legend-block-title">2. Filtrar y Ordenar la Partitura</div>
+          <div class="filter-toolbar">
+            <select id="axisSelect" class="editorial-select" onchange="renderAll()">
+              <option value="all">Todos los Ejes Temáticos (8)</option>
+              <option value="Vivienda y Ciudad">Vivienda y Ciudad</option>
+              <option value="Economía y Fiscalidad">Economía y Fiscalidad</option>
+              <option value="Empleo y Trabajo">Empleo, Salarios y Pensiones</option>
+              <option value="Galicia y Territorio">Galicia y Modelo Territorial</option>
+              <option value="Energía y Medio Ambiente">Energía y Medio Ambiente</option>
+              <option value="Servicios Públicos">Sanidad, Educación y Cuidados</option>
+              <option value="Seguridad, Inmigración y Justicia">Seguridad, Inmigración y Justicia</option>
+              <option value="Exterior y Defensa">Exterior, Defensa y Comercio</option>
+            </select>
+
+            <select id="sortSelect" class="editorial-select" onchange="renderAll()">
+              <option value="id">Orden por Ejes (MP-01 → MP-30)</option>
+              <option value="consensus_desc">De Mayor Consenso a Mayor Choque</option>
+              <option value="polarization_desc">De Mayor Polarización a Mayor Consenso</option>
+              <option value="support_desc">Mayor Apoyo Medio General</option>
+            </select>
+
+            <input type="text" id="searchInput" class="editorial-search" placeholder="Buscar meta-propuesta (ej. AP-9, nuclear, alquiler, OTAN)..." oninput="renderAll()">
+          </div>
+        </div>
+
+        <div class="how-to-read">
+          <div class="read-guide-item">
+            <strong>◯ LA PARTITURA (-100 a +100)</strong>
+            <span>A la izquierda se sitúan los partidos que rechazan la medida; a la derecha, los que la impulsan. La banda sombreada une el rango del debate.</span>
+          </div>
+          <div class="read-guide-item">
+            <strong>● CÍRCULO SÓLIDO vs ANILLO</strong>
+            <span>En las 6 columnas derechas, un círculo relleno indica acuerdo (mayor radio = más entusiasmo). Un anillo con aspa indica oposición.</span>
+          </div>
+          <div class="read-guide-item">
+            <strong>▾ BAJAR AL DETALLE</strong>
+            <span>Haz clic en cualquier fila para desplegar el pliego con la explicación del solapamiento y el matiz literal de cada partido.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CABECERA DE LA MATRIZ / PARTITURA -->
+    <div class="matrix-header-bar">
+      <div>Meta-Propuesta Sintetizada</div>
+      <div class="stave-scale-labels">
+        <span>-100 (Rechazo)</span>
+        <span>0 (Ambivalente)</span>
+        <span>+100 (Bandera)</span>
+      </div>
+      <div class="party-cols-header">
+        <span style="color:var(--c-psoe)">PSOE</span>
+        <span style="color:var(--c-pp)">PP</span>
+        <span style="color:var(--c-frente_amplio)">FA</span>
+        <span style="color:var(--c-vox)">VOX</span>
+        <span style="color:var(--c-podemos)">POD</span>
+        <span style="color:var(--c-bng)">BNG</span>
+      </div>
+    </div>
+
+    <!-- LISTA DE FILAS (PARTITURA) -->
+    <main id="staveMatrixContainer"></main>
+
+    <footer class="editorial-footer">
+      <span>EL TELAR DE LOS PROGRAMAS • ELECCIONES AL PARLAMENTO 29 DE NOVIEMBRE DE 2026</span>
+      <span>FUENTE: ANÁLISIS TRANSVERSAL DE META-PROPUESTAS (comparativas/meta_propuestas_y_pesos.md)</span>
+    </footer>
+  </div>
+
+  <script>
+    const metaPropuestas = [{"id": "MP-01", "eje": "Vivienda y Ciudad", "titulo": "Control y limitación legal de los precios del alquiler", "meta_descripcion": "Intervenir el mercado de arrendamiento urbano fijando topes o rebajas obligatorias en zonas tensionadas para evitar subidas abusivas.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Existe una escalera clara en la izquierda: el PSOE aplica topes moderados con incentivos fiscales; BNG y Frente Amplio exigen contratos indefinidos y topes estrictos; Podemos pide una bajada forzosa del 40%. PP y VOX se oponen frontalmente por considerar que contrae la oferta.", "pesos": {"psoe": 65, "pp": -85, "frente_amplio": 95, "vox": -100, "podemos": 100, "bng": 85}, "matices": {"psoe": "Aplicación de topes en zonas tensionadas bajo la Ley de Vivienda combinada con desgravaciones al casero.", "pp": "Derogación de las zonas tensionadas; apuesta por incentivos fiscales del 70% en IRPF a propietarios.", "frente_amplio": "Topes vinculantes, contratos de alquiler indefinidos por defecto y sanciones por no renovación.", "vox": "Rechazo total a intervenir precios; defensa absoluta de la libertad de contratación entre propietario e inquilino.", "podemos": "Intervención inmediata por decreto para rebajar un 40% todos los alquileres según salario medio del barrio.", "bng": "Regulación estricta de precios máximos en municipios gallegos con presión residencial."}}, {"id": "MP-02", "eje": "Vivienda y Ciudad", "titulo": "Ampliación masiva del parque público de vivienda en alquiler", "meta_descripcion": "Incrementar el stock de viviendas de titularidad pública destinadas a alquiler social o asequible mediante compra, rehabilitación o construcción.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Todos los partidos de izquierda y centroizquierda coinciden en el objetivo, diferenciándose sólo en el volumen presupuestario (del 8% de parque público del PSOE al 1% del PIB anual de Frente Amplio) y en el método (construcción vs expropiación de pisos vacíos a fondos).", "pesos": {"psoe": 75, "pp": 25, "frente_amplio": 100, "vox": 10, "podemos": 95, "bng": 90}, "matices": {"psoe": "Meta de alcanzar el 8% de parque público en 2030 con suelos del Estado y préstamos ICO.", "pp": "Prefiere colaboración público-privada en suelo dotacional y vivienda en propiedad antes que parque estatal.", "frente_amplio": "Compromiso por ley del 1% del PIB anual para llegar al 15% de parque social y absorción total de Sareb.", "vox": "Prioriza vivienda protegida en propiedad o alquiler con preferencia exclusiva para familias españolas.", "podemos": "Parque público nutrido mediante expropiación forzosa de uso de viviendas vacías de fondos buitre y banca.", "bng": "Parque público gallego prohibiendo vender suelo público y rehabilitando cascos históricos y aldeas."}}, {"id": "MP-03", "eje": "Vivienda y Ciudad", "titulo": "Liberalización de suelo y agilización urbanística para construir", "meta_descripcion": "Simplificar trámites municipales y liberar suelo rústico o dotacional para construir cientos de miles de viviendas nuevas y abaratar precios por oferta.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Eje central compartido por PP y VOX (con distinta intensidad desreguladora), mientras que la izquierda y el nacionalismo gallego alertan de un nuevo pelotazo especulativo y apuestan por movilizar la vivienda ya construida.", "pesos": {"psoe": -10, "pp": 100, "frente_amplio": -85, "vox": 100, "podemos": -95, "bng": -80}, "matices": {"psoe": "Apoya agilizar licencias pero manteniendo reservas de suelo protegido y control urbanístico.", "pp": "Plan estrella de 1.000.000 de viviendas mediante nueva Ley del Suelo y silencio administrativo positivo.", "frente_amplio": "Rechaza liberalizar suelo; exige rehabilitar y movilizar los millones de viviendas vacías existentes.", "vox": "Declarar urbanizable todo suelo que no tenga un valor ecológico o de defensa nacional acreditado.", "podemos": "Oposición frontal; considera que construir sin topar precios sólo alimenta la burbuja de fondos y promotoras.", "bng": "Rechaza el urbanismo expansivo; prioriza rehabilitar vivienda vacía y núcleos rurales gallegos."}}, {"id": "MP-04", "eje": "Vivienda y Ciudad", "titulo": "Desalojo policial exprés (24h) frente a la ocupación ilegal", "meta_descripcion": "Modificar la ley procesal y penal para permitir el desalojo policial de inmuebles ocupados en menos de 24 horas y endurecer las penas de usurpación.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Coincidencia casi idéntica entre PP y VOX. El PSOE mantiene una posición intermedia (agilizar juicios rápidos en allanamientos pero proteger a vulnerables), mientras Frente Amplio, Podemos y BNG rechazan la medida por criminalizar la pobreza.", "pesos": {"psoe": -15, "pp": 100, "frente_amplio": -90, "vox": 100, "podemos": -100, "bng": -75}, "matices": {"psoe": "Diferencia entre allanamiento de morada (inmediato) y usurpación de pisos vacíos bancarios con vulnerabilidad.", "pp": "Ley Antiokupación con desalojo en 24h, prohibición de empadronamiento y unidades judiciales específicas.", "frente_amplio": "Prohibición absoluta de desahucios sin alternativa habitacional previa.", "vox": "Desalojo policial en el acto sin orden judicial previa en caso de flagrancia y penas de prisión severas.", "podemos": "Fin por decreto de todos los desahucios sin realojo garantizado; acusa a la derecha de agitar un bulo.", "bng": "Defiende garantías judiciales y alternativa habitacional para familias vulnerables."}}, {"id": "MP-05", "eje": "Vivienda y Ciudad", "titulo": "Restricción y moratoria a los pisos turísticos", "meta_descripcion": "Frenar la conversión de viviendas habituales en alojamientos turísticos mediante registros obligatorios, recargos fiscales, cupos máximos o moratorias.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Desde el registro único estatal y veto de vecinos (PSOE) hasta el recorte del 50% de licencias (Frente Amplio) o la moratoria total de 5 años y tope del 2% (Podemos). El PP prefiere regulación municipal caso a caso y VOX defiende la libertad del propietario.", "pesos": {"psoe": 70, "pp": -20, "frente_amplio": 95, "vox": -75, "podemos": 100, "bng": 90}, "matices": {"psoe": "Registro único estatal, IVA a pisos turísticos y necesidad de aprobación por la comunidad de propietarios.", "pp": "Dejar la regulación a cada ayuntamiento sin prohibiciones estatales generales que dañen el turismo.", "frente_amplio": "Moratoria inmediata y reducción del 50% de las licencias turísticas en zonas tensionadas.", "vox": "Defensa de la propiedad privada para alquilar por días o meses sin trabas intervencionistas.", "podemos": "Moratoria de 5 años en ciudades >200.000 hab y tope máximo del 2% sobre el parque residencial.", "bng": "Limitación drástica de viviendas de uso turístico en ciudades y villas costeras gallegas."}}, {"id": "MP-06", "eje": "Economía y Fiscalidad", "titulo": "Impuestos permanentes a banca, energéticas y grandes fortunas", "meta_descripcion": "Consolidar gravámenes extraordinarios sobre beneficios récord de bancos y eléctricas, y elevar la tributación de los patrimonios multimillonarios.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Eje compartido por las cuatro fuerzas progresistas/nacionalistas, graduado según la cuantía recaudatoria: moderado en PSOE, ambicioso en Frente Amplio (+10.000 M€) y BNG, y máximo en Podemos (impuesto del 50% sobre beneficios bancarios). PP y VOX exigen su derogación.", "pesos": {"psoe": 75, "pp": -90, "frente_amplio": 100, "vox": -100, "podemos": 100, "bng": 90}, "matices": {"psoe": "Mantenimiento de los gravámenes a banca y energéticas y subida de IRPF a rentas >300.000 €.", "pp": "Supresión de impuestos que considera confiscatorios y que frenan la inversión y el crédito.", "frente_amplio": "Recaudar 10.000 M€ adicionales gravando patrimonios >3 M€, banca, energéticas y suprimiendo SOCIMIs.", "vox": "Derogación total; propone rebajar Sociedades al 15% e IRPF a dos tramos (15% y 25%).", "podemos": "Impuesto extraordinario permanente del 50% a beneficios de banca y oligopolio energético.", "bng": "Fiscalidad progresiva sobre grandes fortunas y multinacionales extractivas y eléctricas que operan en Galicia."}}, {"id": "MP-07", "eje": "Economía y Fiscalidad", "titulo": "Exenciones de IRPF a jóvenes y 'Cuota Cero' para autónomos", "meta_descripcion": "Eximir del pago de IRPF durante los primeros años de empleo a los menores de 35 años y bonificar al 100% la cuota de nuevos autónomos.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Bandera fiscal del PP (IRPF 0% el primer año de 18 a 35 años y cuota cero 2 años) y muy respaldada por VOX (cuota cero bajo el SMI). La izquierda rechaza exenciones por edad sin distinguir renta (porque beneficiaría también a jóvenes de rentas muy altas) y prefiere deducciones por bajos ingresos.", "pesos": {"psoe": -20, "pp": 100, "frente_amplio": -50, "vox": 90, "podemos": -70, "bng": -30}, "matices": {"psoe": "Prefiere elevar el mínimo exento de IRPF ligado al SMI para todas las edades y cuotas por ingresos reales.", "pp": "Exención del 100% de IRPF el 1er año (y 75%, 50%, 25% los siguientes) para jóvenes 18-35 y Cuota Cero 2 años.", "frente_amplio": "Defiende cotización progresiva por ingresos reales en vez de exenciones lineales por edad.", "vox": "Cuota cero para todo autónomo cuyos ingresos no superen el SMI y rebaja radical de tramos de IRPF.", "podemos": "Rechaza rebajas fiscales regresivas; propone proteger al autónomo precario mediante derechos sociales.", "bng": "Apoya rebajar cuotas a autónomos de bajos ingresos y pymes comarcales, manteniendo progresividad."}}, {"id": "MP-08", "eje": "Economía y Fiscalidad", "titulo": "Rebaja o supresión del IVA en alimentos básicos y productos del mar", "meta_descripcion": "Aplicar un IVA superreducido (0% a 4%) a productos básicos de la cesta de la compra, incluyendo expresamente pescados, mariscos y conservas.", "tipo": "consenso", "tipo_label": "Consenso Transversal", "analisis_solapamiento": "¡Uno de los grandes solapamientos transversales! Tanto PP como BNG, Frente Amplio, Podemos y VOX reclaman rebajar el IVA de productos pesqueros y básicos (muy sensible en Galicia). El PSOE lo apoya de forma coyuntural o selectiva por prudencia recaudatoria.", "pesos": {"psoe": 45, "pp": 95, "frente_amplio": 85, "vox": 90, "podemos": 90, "bng": 100}, "matices": {"psoe": "Rebajas selectivas de IVA en alimentos esenciales sujetas a la evolución de la inflación.", "pp": "Rebaja inmediata del IVA al 0% o superreducido para pescados, mariscos, carnes y conservas.", "frente_amplio": "IVA permanente del 4% en alimentos saludables y suministros básicos, compensado con IVA del 30% al lujo.", "vox": "Supresión permanente del IVA en productos de primera necesidad y rebaja de impuestos a carburantes.", "podemos": "IVA cero en alimentos básicos acompañado de topes legales a los márgenes de las grandes distribuidoras.", "bng": "Rebaja permanente del IVA de los productos del mar y de la factura eléctrica y del gas."}}, {"id": "MP-09", "eje": "Economía y Fiscalidad", "titulo": "Auditoría y recorte drástico del gasto político y administrativo", "meta_descripcion": "Realizar una auditoría del sector público para eliminar ministerios, asesores, organismos duplicados y subvenciones a partidos y sindicatos.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Eje compartido por PP y VOX (siendo VOX mucho más radical al incluir el cierre de parlamentos autonómicos y fin de subvenciones a sindicatos/patronal). La izquierda sostiene que bajo el discurso del 'gasto superfluo' la derecha esconde recortes al Estado del bienestar.", "pesos": {"psoe": -60, "pp": 90, "frente_amplio": -80, "vox": 100, "podemos": -85, "bng": -65}, "matices": {"psoe": "Defiende la evaluación de políticas públicas (AIReF) pero rechaza recortar la estructura del Estado social.", "pp": "Auditoría integral en los primeros 100 días de gobierno y reducción del número de ministerios y altos cargos.", "frente_amplio": "Defiende ampliar el sector público y auditar más bien los contratos externalizados a grandes empresas.", "vox": "Tijeretazo radical: supresión de subvenciones a partidos, sindicatos, ONGs y desmantelamiento autonómico.", "podemos": "Rechaza recortar administración; pide eliminar gastos de la Casa Real y presupuesto militar.", "bng": "Pide suprimir ministerios estatales con competencias ya transferidas (como Cultura o Sanidad)."}}, {"id": "MP-10", "eje": "Empleo y Trabajo", "titulo": "Reducción legal de la jornada laboral sin pérdida de sueldo", "meta_descripcion": "Rebajar por ley el límite máximo de horas de trabajo semanales manteniendo íntegro el salario para repartir la productividad y mejorar la conciliación.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Ejemplo perfecto de diferenciación por graduación en la izquierda: PSOE propone ir a 36h en 2030 mediante diálogo social; BNG apoya avanzar a 35h/32h; Frente Amplio fija 32h (4 días) ya; Podemos exige 30h semanales por ley. PP y VOX se oponen a imponerlo por ley.", "pesos": {"psoe": 70, "pp": -75, "frente_amplio": 95, "vox": -95, "podemos": 100, "bng": 85}, "matices": {"psoe": "Hoja de ruta gradual hacia las 36 horas semanales en 2030 priorizando el acuerdo en convenio.", "pp": "Rechaza reducciones impuestas por ley; propone bolsa de horas flexible pactada entre empresa y trabajador.", "frente_amplio": "Reducción inmediata por ley a 32 horas semanales (semana laboral de 4 días) sin merma salarial.", "vox": "Oposición frontal; considera que hunde la competitividad de pymes, campo y hostelería.", "podemos": "Jornada máxima legal de 30 horas semanales sin reducción de salario ('trabajar menos para trabajar todos').", "bng": "Apoya reducir la jornada laboral a 32-35h y transferir la competencia laboral y negociación colectiva a Galicia."}}, {"id": "MP-11", "eje": "Empleo y Trabajo", "titulo": "Incremento y blindaje legal del Salario Mínimo (SMI)", "meta_descripcion": "Asegurar subidas continuadas del Salario Mínimo Interprofesional por encima de la inflación para proteger el poder adquisitivo de los sueldos más bajos.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Graduación clara: el PSOE fija el estándar del 60% del salario medio; Frente Amplio y BNG piden subidas superiores indexadas al coste de vida; Podemos exige llevarlo de golpe a 1.800 €/mes. PP y VOX piden moderación para no destruir empleo en pymes.", "pesos": {"psoe": 75, "pp": -45, "frente_amplio": 90, "vox": -75, "podemos": 100, "bng": 85}, "matices": {"psoe": "Blindaje por ley del SMI en el 60% del salario medio neto en España.", "pp": "Condiciona cualquier subida a la evolución de la productividad y al acuerdo con la patronal.", "frente_amplio": "Subida del SMI por encima del IPC y vinculación de la pensión mínima al 100% del SMI.", "vox": "Rechaza subidas decretadas que asfixien a autónomos y pequeños negocios familiares.", "podemos": "Elevación urgente del SMI hasta los 1.800 euros mensuales en 14 pagas.", "bng": "Incremento sostenido del SMI y prevalencia de los convenios autonómicos gallegos."}}, {"id": "MP-12", "eje": "Empleo y Trabajo", "titulo": "Revalorización de las pensiones públicas ligada al IPC", "meta_descripcion": "Garantizar el mantenimiento del poder adquisitivo de los jubilados actualizando las pensiones conforme a la inflación anual.", "tipo": "consenso", "tipo_label": "Consenso Transversal", "analisis_solapamiento": "Amplísimo consenso declarativo en todos los partidos ante el peso electoral de los pensionistas (especialmente en comunidades envejecidas como Galicia). Las diferencias radican en cómo financiarlo (cotizaciones e impuestos en la izquierda vs crecimiento de empleo y retraso voluntario en la derecha).", "pesos": {"psoe": 100, "pp": 75, "frente_amplio": 100, "vox": 60, "podemos": 100, "bng": 95}, "matices": {"psoe": "Compromiso innegociable de revalorización al IPC y nutrición de la 'hucha de las pensiones'.", "pp": "Garantiza actualizar pensiones al IPC apoyándose en creación de empleo y jubilación activa voluntaria.", "frente_amplio": "Blindaje al IPC, jubilación máxima a los 65 años y ninguna pensión por debajo del SMI.", "vox": "Apoya mantener el poder adquisitivo recortando gasto político superfluo para sostener la caja.", "podemos": "Blindaje constitucional al IPC, jubilación a los 65 y financiación vía impuestos a la riqueza.", "bng": "Revalorización al IPC y aumento especial de las pensiones mínimas (las más bajas del Estado están en Galicia)."}}, {"id": "MP-13", "eje": "Empleo y Trabajo", "titulo": "Endurecimiento del control sobre el absentismo y las bajas médicas", "meta_descripcion": "Dar mayor capacidad a las mutuas colaboradoras y a la inspección para controlar las bajas laborales y combatir el absentismo fraudulento.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Propuesta impulsada con fuerza por el PP y secundada por VOX en respuesta a las demandas empresariales. El PSOE se muestra cauto (acepta agilizar pruebas diagnósticas con mutuas pero manteniendo el alta en el médico público), y la izquierda alternativa se opone rotundamente.", "pesos": {"psoe": -20, "pp": 100, "frente_amplio": -95, "vox": 90, "podemos": -100, "bng": -90}, "matices": {"psoe": "Sólo acepta colaboración de mutuas para reducir listas de espera en pruebas, nunca para dar altas forzosas.", "pp": "Plan nacional contra el absentismo fraudulento y habilitación de mutuas para gestionar altas y bajas.", "frente_amplio": "Rechazo total; sostiene que el aumento de bajas se debe al deterioro de la salud mental y listas de espera.", "vox": "Mano dura contra el fraude en bajas y prestaciones para proteger a pymes y autónomos.", "podemos": "Oposición frontal; califica la medida de acoso patronal contra el trabajador enfermo.", "bng": "Rechaza privatizar el control de bajas en las mutuas; exige reforzar la atención primaria del Sergas."}}, {"id": "MP-14", "eje": "Galicia y Territorio", "titulo": "Supresión de peajes y rescate/transferencia de la autopista AP-9", "meta_descripcion": "Poner fin al cobro de peajes en la autopista AP-9 (y AP-53) y transferir su titularidad a Galicia tras décadas de prórrogas concesionales.", "tipo": "consenso", "tipo_label": "Consenso Transversal (con Graduación)", "analisis_solapamiento": "En Galicia todos los partidos coinciden en reclamar una AP-9 libre de peajes o fuertemente bonificada, pero se diferencian en la radicalidad: BNG, Frente Amplio y Podemos exigen anular la prórroga y el rescate gratuito inmediato; el PP pide transferencia y rescate presupuestario del Estado; el PSOE defiende su vía de bonificaciones progresivas.", "pesos": {"psoe": 65, "pp": 80, "frente_amplio": 95, "vox": 70, "podemos": 95, "bng": 100}, "matices": {"psoe": "Pone en valor las bonificaciones históricas actuales (hasta el 75%) y una hoja de ruta de transferencia paulatina.", "pp": "Exige al Gobierno central la transferencia a la Xunta acompañada de los fondos para el rescate de los peajes.", "frente_amplio": "Rescate público estatal inmediato y levantamiento definitivo de las barreras de peaje en AP-9 y AP-53.", "vox": "Eliminación de peajes abusivos bajo una gestión estatal unificada de toda la red nacional de autopistas.", "podemos": "Rescate forzoso e inmediato de la concesión de Audasa sin indemnización multimillonaria.", "bng": "Bandera histórica: anulación de la prórroga ilegal hasta 2048, transferencia y gratuidad total inmediata."}}, {"id": "MP-15", "eje": "Galicia y Territorio", "titulo": "Red de tren de Cercanías en Galicia y AVE Vigo-Oporto", "meta_descripcion": "Implantar el servicio ferroviario de proximidad (Cercanías) en las áreas urbanas gallegas, modernizar el tren a Lugo/Ferrol y conectar con Portugal.", "tipo": "consenso", "tipo_label": "Consenso Transversal", "analisis_solapamiento": "Pleno consenso programático entre las fuerzas con presencia en Galicia. Todos llevan en sus programas la salida sur de Vigo, el AVE a Oporto y la modernización de la red interior, variando únicamente en el calendario y los reproches por los retrasos acumulados.", "pesos": {"psoe": 85, "pp": 90, "frente_amplio": 95, "vox": 65, "podemos": 90, "bng": 100}, "matices": {"psoe": "Compromiso con el Corredor Atlántico, la salida sur de Vigo y el estudio de implantación de cercanías.", "pp": "Exige acelerar el AVE con Portugal, el Corredor Atlántico de mercancías y conectar Lugo y Ferrol.", "frente_amplio": "Prioridad absoluta al tren de cercanías (A Coruña-Ferrol y Vigo-Pontevedra-Santiago) frente al avión.", "vox": "Defiende un Plan Nacional Ferroviario que conecte toda España sin dejar aisladas provincias del noroeste.", "podemos": "Creación inmediata del servicio público de cercanías en Galicia con abonos gratuitos.", "bng": "Creación urgente de Cercanías Galegas (GaliTren), modernización Ferrol-A Coruña y Lugo, y conexión con Portugal."}}, {"id": "MP-16", "eje": "Galicia y Territorio", "titulo": "Concierto Económico y Soberanía Fiscal propia para Galicia", "meta_descripcion": "Sustituir el régimen común de financiación autonómica por un Concierto Económico o Hacienda propia que recaude el 100% de los impuestos en Galicia.", "tipo": "polarizacion", "tipo_label": "Singular / Polarizante", "analisis_solapamiento": "Propuesta bandera del BNG, apoyada desde la visión confederal por Podemos y con apertura plurinacional en Frente Amplio. En cambio, PSOE, PP y VOX la rechazan de plano en defensa de la caja común y la solidaridad interterritorial.", "pesos": {"psoe": -75, "pp": -100, "frente_amplio": 35, "vox": -100, "podemos": 70, "bng": 100}, "matices": {"psoe": "Rechaza el concierto gallego; propone reformar el sistema común ponderando envejecimiento y dispersión.", "pp": "Oposición categórica tanto al concierto catalán como a fragmentar la Agencia Tributaria; pide igualdad en régimen común.", "frente_amplio": "Apoya una financiación federal asimétrica justa y condonación de deuda, sin llegar al cupo vasco.", "vox": "Rechazo absoluto; pide suprimir incluso los conciertos vasco y navarro y recentralizar toda Hacienda.", "podemos": "Reconoce el derecho de Galicia a decidir su modelo fiscal y político en un marco plurinacional.", "bng": "Eje central: Agencia Tributaria Gallega que recaude todos los impuestos generados en Galicia y pague un cupo al Estado."}}, {"id": "MP-17", "eje": "Galicia y Territorio", "titulo": "Recentralización de competencias (Sanidad, Educación, Interior)", "meta_descripcion": "Devolver al Gobierno central las competencias transferidas a las Comunidades Autónomas en Sanidad, Educación y Justicia para unificar normas.", "tipo": "polarizacion", "tipo_label": "Singular / Polarizante", "analisis_solapamiento": "Propuesta exclusiva de VOX. El PP defiende el Estado de las Autonomías (especialmente donde gobierna con mayoría absoluta como en la Xunta de Galicia), aunque pide leyes básicas de coordinación estatal. PSOE, Frente Amplio, Podemos y BNG se oponen radicalmente.", "pesos": {"psoe": -90, "pp": -35, "frente_amplio": -100, "vox": 100, "podemos": -100, "bng": -100}, "matices": {"psoe": "Defiende el Estado autonómico federalizante y la cogobernanza.", "pp": "Defiende la autonomía gallega y el modelo Feijóo/Rueda, proponiendo sólo armonización básica (ej. EBAU o tarjeta sanitaria).", "frente_amplio": "Defiende ampliar el autogobierno dentro de un Estado plurinacional.", "vox": "Devolución inmediata al Estado de Sanidad, Educación, Justicia e Interior y supresión de parlamentos autonómicos.", "podemos": "Defiende la plurinacionalidad y el blindaje de las competencias sociales autonómicas.", "bng": "Exige exactamente lo contrario: transferir a Galicia todas las competencias pendientes (Tráfico, Costas, Seguridad Social)."}}, {"id": "MP-18", "eje": "Galicia y Territorio", "titulo": "Defensa del sector pesquero gallego y cadena mar-industria ante la UE", "meta_descripcion": "Frenar las restricciones europeas a las artes de pesca gallegas, garantizar la seguridad jurídica de conserveras en la costa y proteger el marisqueo.", "tipo": "consenso", "tipo_label": "Consenso Transversal", "analisis_solapamiento": "Todos los partidos coinciden en defender la pesca gallega en Bruselas, aunque con un matiz importante en la Ley de Costas y medio ambiente: PP y VOX priorizan blindar las industrias conserveras en el litoral sin trabas ambientales, mientras BNG, Frente Amplio y Podemos ponen el foco en la pesca artesanal y el saneamiento de las rías.", "pesos": {"psoe": 75, "pp": 95, "frente_amplio": 80, "vox": 90, "podemos": 80, "bng": 100}, "matices": {"psoe": "Defensa diplomática ante la Comisión Europea contra los vetos al arrastre y ayudas a la flota.", "pp": "Blindaje de la cadena mar-industria en la Ley de Costas y oposición total a los recortes de cuotas de la UE.", "frente_amplio": "Apoyo a la pesca de bajura y marisqueo tradicional, vinculándolo a la regeneración ambiental de las rías.", "vox": "Derogación de las directivas verdes europeas que lastran a la flota y aranceles a pescado extracomunitario.", "podemos": "Protección de las mariscadoras y pescadores artesanales frente a la contaminación industrial en las rías.", "bng": "Exige competencia plena en el litoral, Ministerio/Secretaría de Pesca propia y defensa de la flota de bajura y altura."}}, {"id": "MP-19", "eje": "Energía y Medio Ambiente", "titulo": "Tarifa Eléctrica Gallega (descuento del 30-50% por ser región productora)", "meta_descripcion": "Abaratar por ley la factura de la luz a hogares y empresas de las comunidades excedentarias en generación renovable e hidráulica como Galicia.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Reivindicación central del BNG asumida también por Frente Amplio y Podemos (y con guiños del PPdeG en clave de retornos industriales, aunque el PP estatal y VOX defienden la tarifa única nacional). El PSOE prefiere compensaciones municipales puntuales antes que romper la tarifa única.", "pesos": {"psoe": -15, "pp": -20, "frente_amplio": 85, "vox": -80, "podemos": 80, "bng": 100}, "matices": {"psoe": "Defiende la tarifa única estatal, ofreciendo a cambio beneficios locales en concursos de nudos de transición justa.", "pp": "Defiende el principio de tarifa única en España, aunque en Galicia pide que los parques eólicos dejen contratos baratos a la industria local.", "frente_amplio": "Apoya compensar tarifariamente a los territorios exportadores netos de energía limpia.", "vox": "Rechazo total a tarifas regionales diferenciadas; exige una tarifa nacional única y barata para todos los españoles.", "podemos": "Apoya abaratar la tarifa en zonas productoras y crear una empresa pública de energía.", "bng": "Bandera programática: descuento del 30% al 50% en el recibo gallego por soportar los costes ambientales de producir energía."}}, {"id": "MP-20", "eje": "Energía y Medio Ambiente", "titulo": "Freno a macroproyectos industriales y eólicos invasivos (Caso Altri / Ence)", "meta_descripcion": "Paralizar la implantación de macrocelulosas y macroparques eólicos en montes y caladeros si comprometen el caudal de los ríos, las rías o el paisaje.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Choque directo en Galicia: BNG, Frente Amplio y Podemos lideran el rechazo social a la macrocelulosa de Altri en Palas de Rei y a la eólica depredadora. PP y VOX defienden estos proyectos como inversiones estratégicas generadoras de empleo industrial. El PSOE mantiene una posición ambivalente condicionada a los informes técnicos.", "pesos": {"psoe": 15, "pp": -85, "frente_amplio": 95, "vox": -80, "podemos": 100, "bng": 100}, "matices": {"psoe": "Supedita las ayudas europeas (PERTE) al cumplimiento estricto de los criterios ambientales de la UE.", "pp": "Respalda la implantación de proyectos industriales como Altri y el desarrollo eólico si cumplen la ley ambiental.", "frente_amplio": "Oposición rotunda a Altri y a megaproyectos que pongan en riesgo el río Ulla y el marisqueo en la ría de Arousa.", "vox": "Apoya la reindustrialización y la explotación de recursos naturales sin bloqueos del ecologismo.", "podemos": "Exige paralizar Altri y sacar a Ence de la ría de Pontevedra, prohibiendo macroeólicos marinos en caladeros.", "bng": "Oposición frontal a la bomba ambiental de Altri en la Ulloa, moratoria al eucalipto y ordenación eólica pública."}}, {"id": "MP-21", "eje": "Energía y Medio Ambiente", "titulo": "Prórroga de la vida útil de las centrales nucleares", "meta_descripcion": "Revertir el calendario de cierre nuclear en España para mantener operativas las centrales existentes y garantizar energía de base estable y barata.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "División simétrica entre bloques: PP y VOX coinciden al 100% en prorrogar las nucleares, mientras PSOE, Frente Amplio, Podemos y BNG mantienen el calendario de cierre apostando exclusivamente por energías renovables y almacenamiento.", "pesos": {"psoe": -85, "pp": 100, "frente_amplio": -100, "vox": 100, "podemos": -100, "bng": -95}, "matices": {"psoe": "Mantiene el calendario pactado de cierre escalonado de las centrales nucleares entre 2027 y 2035.", "pp": "Extensión inmediata de la vida útil de las centrales nucleares con aval del CSN para abaratar el recibo.", "frente_amplio": "Rechazo total a la nuclear; apuesta por 100% renovables, autoconsumo y almacenamiento.", "vox": "Prolongación de todas las nucleares existentes e impulso a nuevos reactores modulares para soberanía energética.", "podemos": "Cierre nuclear definitivo y nacionalización de las redes eléctricas e hidroeléctricas.", "bng": "Oposición histórica a la energía nuclear y sus residuos."}}, {"id": "MP-22", "eje": "Servicios Públicos", "titulo": "Gratuidad universal de las escuelas infantiles de 0 a 3 años", "meta_descripcion": "Garantizar plazas gratuitas de educación infantil de 0 a 3 años para todas las familias con el fin de fomentar la conciliación y la igualdad temprana.", "tipo": "consenso", "tipo_label": "Consenso Transversal", "analisis_solapamiento": "¡Consenso total en el objetivo, con matiz en el modelo de gestión! El PP presume de haberlo implantado ya en Galicia financiando tanto escuelas públicas como privadas/concertadas; PSOE, Frente Amplio, Podemos y BNG lo apoyan exigiendo que se haga prioritariamente mediante plazas de titularidad pública.", "pesos": {"psoe": 95, "pp": 100, "frente_amplio": 95, "vox": 80, "podemos": 95, "bng": 95}, "matices": {"psoe": "Universalización progresiva del ciclo 0-3 años ampliando plazas en colegios públicos y escuelas municipales.", "pp": "Exportar a toda España el modelo implantado por la Xunta en Galicia: 100% gratuito en centros públicos, de iniciativa social y privados.", "frente_amplio": "Red 100% pública y gratuita de educación de 0 a 3 años acompañada de permisos parentales ampliados.", "vox": "Apoya la gratuidad mediante cheque escolar e incentivos fiscales directos a la natalidad.", "podemos": "Sistema público universal y gratuito de cuidados y escuelas infantiles de gestión directa.", "bng": "Ampliación de la red pública autonómica ('Galiña Azul') para cubrir toda la demanda sin listas de espera."}}, {"id": "MP-23", "eje": "Servicios Públicos", "titulo": "Prohibición de conciertos sanitarios privados y gestión 100% pública", "meta_descripcion": "Blindar la gestión sanitaria directa prohibiendo derivar pacientes o presupuestos públicos a hospitales privados, e incluir dentista y óptica gratis.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Podemos, Frente Amplio y BNG exigen el fin total de los conciertos privados y la derogación de la Ley 15/97; el PSOE prioriza la gestión pública y tiempos máximos por ley (120 días cirugía / 48h primaria) sin prohibir conciertos complementarios. PP y VOX defienden usar todos los recursos públicos y privados disponibles para bajar listas de espera.", "pesos": {"psoe": 55, "pp": -80, "frente_amplio": 100, "vox": -75, "podemos": 100, "bng": 95}, "matices": {"psoe": "Ley de tiempos máximos de espera e incorporación progresiva de salud bucodental y mental en el SNS.", "pp": "Defiende la colaboración público-privada para reducir listas de espera e incentivos para médicos en zonas rurales.", "frente_amplio": "Fin de conciertos privados, dentista y gafas gratuitas y 20 psicólogos por cada 100.000 habitantes.", "vox": "Tarjeta sanitaria única nacional y libre elección de médico y centro (público o concertado).", "podemos": "Derogación de la Ley 15/97, reversión de hospitales privatizados y psicólogos públicos sin sobremedicación.", "bng": "Plan de choque de 2.000 M€ para atención primaria en el Sergas y fin de las derivaciones a la privada."}}, {"id": "MP-24", "eje": "Servicios Públicos", "titulo": "Prestación o ayuda económica universal por cada hijo a cargo", "meta_descripcion": "Apoyar económicamente a las familias con hijos menores mediante una asignación mensual universal o deducciones fiscales directas por nacimiento.", "tipo": "consenso", "tipo_label": "Consenso con Distinta Vía", "analisis_solapamiento": "Todos los partidos coinciden en la urgencia de apoyar la crianza ante el invierno demográfico (crítico en Galicia), pero difieren en la fórmula: la izquierda propone una prestación universal mensual igual para todas las madres/padres (150-200 €/mes), mientras PP y VOX prefieren deducciones crecientes en el IRPF y bonificaciones a familias numerosas.", "pesos": {"psoe": 75, "pp": 80, "frente_amplio": 100, "vox": 90, "podemos": 95, "bng": 85}, "matices": {"psoe": "Extensión de la renta de crianza de 100 €/mes y ampliación de permisos de maternidad y paternidad.", "pp": "Deducciones fiscales en el IRPF actualizadas a la inflación y equiparación de familias monoparentales a numerosas.", "frente_amplio": "Prestación universal por crianza de 150 € mensuales por cada menor hasta los 18 años sin condición de renta.", "vox": "Rebaja de 4 puntos de IRPF por cada hijo y exención total del IRPF para familias con 4 o más hijos.", "podemos": "Renta universal de crianza y permisos retribuidos de 8 semanas al año para cuidados familiares.", "bng": "Ayudas directas universales por crianza y refuerzo de servicios públicos de conciliación en el rural."}}, {"id": "MP-25", "eje": "Seguridad, Inmigración y Justicia", "titulo": "Endurecimiento fronterizo, expulsión de irregulares y fin del arraigo", "meta_descripcion": "Bloquear la entrada irregular con despliegue militar en fronteras, expulsar a inmigrantes sin papeles o que delincan y suprimir la regularización por arraigo.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Eje central del programa de VOX, compartido parcialmente por el PP en lo relativo al control fronterizo y expulsión de reincidentes. PSOE defiende una migración legal y ordenada con acuerdos en origen, y Frente Amplio, Podemos y BNG apuestan por los derechos humanos y la regularización.", "pesos": {"psoe": -40, "pp": 55, "frente_amplio": -95, "vox": 100, "podemos": -100, "bng": -85}, "matices": {"psoe": "Vías de migración regular vinculada al empleo, lucha contra mafias y cooperación con países de origen.", "pp": "Migración legal y ordenada vinculada a contratos en origen y expulsión de extranjeros que cometan delitos graves.", "frente_amplio": "Vías legales y seguras, cierre de los CIE y respeto escrupuloso a los derechos humanos en frontera.", "vox": "Militarización de Ceuta, Melilla y costas, deportación de irregulares, fin del arraigo y prioridad nacional en ayudas.", "podemos": "Regularización administrativa extraordinaria e incondicional de todas las personas migrantes que viven en España.", "bng": "Respeto a los derechos de las personas migrantes y transferencia de competencias de flujos laborales a Galicia."}}, {"id": "MP-26", "eje": "Seguridad, Inmigración y Justicia", "titulo": "Elección directa del CGPJ por los propios jueces", "meta_descripcion": "Reformar la Ley Orgánica del Poder Judicial para que los 12 vocales judiciales sean elegidos directamente por los jueces y magistrados sin voto de los partidos.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Coincidencia plena entre PP y VOX, que acusan al Gobierno de colonizar las instituciones. El PSOE, Frente Amplio, Podemos y BNG defienden que en una democracia todos los poderes emanan de la soberanía popular representada en el Parlamento (dado el sesgo conservador de la cúpula judicial).", "pesos": {"psoe": -85, "pp": 100, "frente_amplio": -85, "vox": 95, "podemos": -100, "bng": -80}, "matices": {"psoe": "Defiende el modelo constitucional de elección parlamentaria por mayoría cualificada.", "pp": "Reforma inmediata para que los jueces elijan directamente a los 12 vocales judiciales y blindaje de la Fiscalía.", "frente_amplio": "Defiende la legitimidad parlamentaria y reformar el acceso a la carrera judicial mediante becas públicas.", "vox": "Elección corporativa por los jueces para sacar a los partidos políticos del órgano de gobierno judicial.", "podemos": "Rechaza el corporativismo judicial; exige democratizar el acceso a la judicatura y renovar por mayoría absoluta.", "bng": "Reclama un Poder Judicial propio de Galicia (Tribunal Superior con plenas competencias de casación) y uso del gallego."}}, {"id": "MP-27", "eje": "Seguridad, Inmigración y Justicia", "titulo": "Freno a las 'puertas giratorias' e inhabilitación de empresas corruptas", "meta_descripcion": "Ampliar de 2 a 8-10 años la prohibición de que exministros entren en consejos de administración y vetar 20 años de contratos públicos a empresas corruptoras.", "tipo": "graduacion", "tipo_label": "Diferencia por Graduación", "analisis_solapamiento": "Bandera regeneracionista de Frente Amplio, Podemos y BNG. El PSOE apoya regular los lobbies y reforzar la Oficina de Conflictos de Intereses (pero con plazos más cortos), y el PP y VOX centran su discurso anticorrupción más en endurecer el delito de malversación y prohibir indultos.", "pesos": {"psoe": 40, "pp": 20, "frente_amplio": 100, "vox": 50, "podemos": 100, "bng": 95}, "matices": {"psoe": "Registro obligatorio de grupos de interés (lobbies) y refuerzo del régimen de incompatibilidades actual.", "pp": "Centra su propuesta en agravar las penas por malversación y prohibir los indultos por corrupción política.", "frente_amplio": "Prohibición de contratar con el Estado durante 20 años a empresas corruptas y veto de 8 años a puertas giratorias.", "vox": "Eliminación de aforamientos políticos y prohibición de indultos por delitos de corrupción o sedición.", "podemos": "Prohibición estricta de 10 años para altos cargos hacia eléctricas/banca e inhabilitación de corruptores.", "bng": "Tolerancia cero con las puertas giratorias hacia el oligopolio energético y financiero."}}, {"id": "MP-28", "eje": "Exterior y Defensa", "titulo": "Aumento del gasto en Defensa y compromiso firme con la OTAN", "meta_descripcion": "Cumplir los compromisos de inversión militar con la Alianza Atlántica y la seguridad europea ante la inestabilidad geopolítica internacional.", "tipo": "polarizacion", "tipo_label": "Bloques Enfrentados", "analisis_solapamiento": "Interesante geometría parlamentaria: aquí coinciden PSOE, PP y (con enfoque nacional) VOX frente al rechazo frontal de sus socios de izquierda (Frente Amplio, Podemos y BNG), que se oponen al rearme militarista.", "pesos": {"psoe": 75, "pp": 100, "frente_amplio": -65, "vox": 80, "podemos": -100, "bng": -95}, "matices": {"psoe": "Cumplimiento fiable de los compromisos con la OTAN y la defensa europea, destacando el empleo industrial (ej. Navantia Ferrol).", "pp": "Fidelidad atlántica sin fisuras, aumento presupuestario en Defensa y apoyo a las Fuerzas Armadas.", "frente_amplio": "Rechaza aumentar el gasto militar a costa del gasto social; pide autonomía estratégica europea pacífica.", "vox": "Refuerzo del presupuesto militar para garantizar la soberanía y defensa de las fronteras nacionales.", "podemos": "Lema 'Paz': rechazo absoluto al rearme, salida de la OTAN y cierre de las bases de Rota y Morón.", "bng": "Posición histórica pacifista y antiimperialista; rechazo a la OTAN y al incremento del gasto militar."}}, {"id": "MP-29", "eje": "Exterior y Defensa", "titulo": "Cláusulas espejo a las importaciones agrícolas y pesqueras", "meta_descripcion": "Exigir en las aduanas que ningún producto agroalimentario o pesquero de terceros países entre en el mercado si no cumple las mismas normas que los productores locales.", "tipo": "consenso", "tipo_label": "Consenso Transversal", "analisis_solapamiento": "¡Otra sorprendente coincidencia transversal! Desde el soberanismo de derechas (VOX, PP) hasta el nacionalismo gallego de izquierdas (BNG) y Podemos coinciden en proteger al campo y al mar frente a la competencia desleal de tratados de libre comercio.", "pesos": {"psoe": 55, "pp": 85, "frente_amplio": 70, "vox": 100, "podemos": 80, "bng": 95}, "matices": {"psoe": "Defiende incluir cláusulas de reciprocidad ambiental y fitosanitaria dentro de los acuerdos comerciales de la UE.", "pp": "Exigencia de controles en frontera y reciprocidad normativa para proteger la rentabilidad de agricultores y ganaderos.", "frente_amplio": "Revisión de tratados comerciales para garantizar estándares laborales y ecológicos justos.", "vox": "Suspensión inmediata de acuerdos con terceros países (como Marruecos o Mercosur) que hundan al productor nacional.", "podemos": "Soberanía alimentaria, precios justos en origen y freno a los tratados de libre comercio especulativos.", "bng": "Defensa férrea del sector lácteo, cárnico y pesquero gallego frente a importaciones sin controles equivalentes."}}, {"id": "MP-30", "eje": "Exterior y Defensa", "titulo": "Embargo total de armas a Israel y defensa del Estado palestino", "meta_descripcion": "Aprobar por ley el embargo integral de compraventa y tránsito de armamento con Israel por la vulneración de derechos humanos y respaldar a Palestina.", "tipo": "polarizacion", "tipo_label": "Graduación / Polarización", "analisis_solapamiento": "Frente Amplio, Podemos y BNG exigen un embargo total por ley y ruptura de relaciones; el PSOE defiende el reconocimiento del Estado palestino y la suspensión de licencias de exportación de armas; PP y VOX se oponen a medidas unilaterales contra Israel.", "pesos": {"psoe": 65, "pp": -60, "frente_amplio": 100, "vox": -95, "podemos": 100, "bng": 100}, "matices": {"psoe": "Reconocimiento oficial del Estado palestino, apoyo a la ONU/UNRWA y no concesión de licencias de venta de armas.", "pp": "Defiende la solución de dos Estados en consenso con la UE pero rechaza romper relaciones o embargos unilaterales.", "frente_amplio": "Embargo total de compraventa y tránsito de armas por Real Decreto-ley y sanciones internacionales.", "vox": "Respaldo sin matices a Israel en su lucha contra el terrorismo y rechazo frontal al embargo.", "podemos": "Ruptura inmediata de relaciones diplomáticas, comerciales y militares con Israel y embargo integral.", "bng": "Solidaridad internacionalista activa con Palestina, embargo total de armas y sanciones."}}];
+
+    const partyKeys = ["psoe", "pp", "frente_amplio", "vox", "podemos", "bng"];
+    const parties = {
+      psoe: { name: "PSOE", short: "PSOE", colorVar: "--c-psoe", hex: "#D92B2B" },
+      pp: { name: "PP", short: "PP", colorVar: "--c-pp", hex: "#165B9E" },
+      frente_amplio: { name: "Frente Amplio", short: "FA", colorVar: "--c-frente_amplio", hex: "#C82874" },
+      vox: { name: "VOX", short: "VOX", colorVar: "--c-vox", hex: "#5E8C1E" },
+      podemos: { name: "Podemos", short: "POD", colorVar: "--c-podemos", hex: "#7030A0" },
+      bng: { name: "BNG", short: "BNG", colorVar: "--c-bng", hex: "#2578B5" }
+    };
+
+    let activeParties = new Set(partyKeys);
+    let currentTypeFilter = "all";
+    let expandedRows = new Set(["MP-01", "MP-14"]); // Desplegar dos de muestra inicialmente
+
+    function getPartyColor(pk) {
+      const isDark = document.body.classList.contains("dark-gallery");
+      const darkMap = {
+        psoe: "#F25252", pp: "#4696E6", frente_amplio: "#F05FA3",
+        vox: "#8BD435", podemos: "#A864DB", bng: "#56A8E8"
+      };
+      return isDark ? darkMap[pk] : parties[pk].hex;
+    }
+
+    function toggleGalleryTheme() {
+      document.body.classList.toggle("dark-gallery");
+      const isDark = document.body.classList.contains("dark-gallery");
+      document.getElementById("themeBtn").textContent = isDark ? "☀ Modo Papel Museo" : "◐ Modo Galería Oscura";
+      renderAll();
+    }
+
+    function setTypeFilter(type, cardEl) {
+      currentTypeFilter = type;
+      document.querySelectorAll(".type-card").forEach(el => el.classList.remove("active"));
+      cardEl.classList.add("active");
+      renderAll();
+    }
+
+    function renderPartyPills() {
+      const container = document.getElementById("partyPillsContainer");
+      container.innerHTML = partyKeys.map(pk => {
+        const isActive = activeParties.has(pk);
+        const col = getPartyColor(pk);
+        return `
+          <div class="party-ink-pill ${isActive ? '' : 'dimmed'}" onclick="toggleParty('${pk}')">
+            <span class="ink-dot" style="background:${col}"></span>
+            <span>${parties[pk].name}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleParty(pk) {
+      if (activeParties.has(pk)) {
+        if (activeParties.size > 1) activeParties.delete(pk);
+      } else {
+        activeParties.add(pk);
+      }
+      renderAll();
+    }
+
+    // Compute statistical spread (standard deviation) for sorting
+    function getSpreadMetrics(mp) {
+      const vals = partyKeys.map(k => mp.pesos[k]);
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const variance = vals.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / vals.length;
+      return { mean, std: Math.sqrt(variance) };
+    }
+
+    function getFilteredList() {
+      const axisVal = document.getElementById("axisSelect").value;
+      const sortVal = document.getElementById("sortSelect").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      let list = metaPropuestas.filter(mp => {
+        if (currentTypeFilter !== "all" && mp.tipo !== currentTypeFilter) return false;
+        if (axisVal !== "all" && mp.eje !== axisVal) return false;
+        if (q) {
+          const hay = (mp.titulo + " " + mp.meta_descripcion + " " + mp.analisis_solapamiento + " " + mp.eje).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortVal === "consensus_desc") {
+        list.sort((a, b) => getSpreadMetrics(a).std - getSpreadMetrics(b).std);
+      } else if (sortVal === "polarization_desc") {
+        list.sort((a, b) => getSpreadMetrics(b).std - getSpreadMetrics(a).std);
+      } else if (sortVal === "support_desc") {
+        list.sort((a, b) => getSpreadMetrics(b).mean - getSpreadMetrics(a).mean);
+      }
+      return list;
+    }
+
+    // Build SVG for the 1D horizontal stave (-100 to +100)
+    function buildStaveSVG(mp) {
+      const width = 380;
+      const height = 54;
+      const padX = 18;
+      const usableW = width - padX * 2;
+      const midX = padX + usableW / 2;
+      const cy = height / 2;
+
+      const isDark = document.body.classList.contains("dark-gallery");
+      const trackColor = isDark ? "#383530" : "#CFC8B8";
+      const zeroColor = isDark ? "#6E6A63" : "#8C8577";
+
+      const activeKeys = partyKeys.filter(k => activeParties.has(k));
+      const xPositions = activeKeys.map(k => {
+        const val = mp.pesos[k]; // -100 to +100
+        return padX + ((val + 100) / 200) * usableW;
+      });
+
+      const minX = Math.min(...xPositions);
+      const maxX = Math.max(...xPositions);
+
+      // Band color depending on typology
+      let bandFill = isDark ? "rgba(255,255,255,0.07)" : "rgba(22,21,20,0.07)";
+      if (mp.tipo === "consenso") bandFill = isDark ? "rgba(117, 224, 167, 0.16)" : "rgba(21, 87, 52, 0.12)";
+      else if (mp.tipo === "graduacion") bandFill = isDark ? "rgba(247, 200, 106, 0.16)" : "rgba(180, 115, 0, 0.12)";
+
+      // Resolve vertical jitter when two parties have very close values
+      const placed = [];
+      const nodesSvg = activeKeys.map(pk => {
+        const val = mp.pesos[pk];
+        const cx = padX + ((val + 100) / 200) * usableW;
+        let offsetY = 0;
+        for (const prev of placed) {
+          if (Math.abs(prev.cx - cx) < 11 && Math.abs(prev.oy - offsetY) < 6) {
+            offsetY = prev.oy >= 0 ? -7 : 7;
+          }
+        }
+        placed.push({ cx, oy: offsetY });
+        const col = getPartyColor(pk);
+        const yPos = cy + offsetY;
+
+        return `
+          <g>
+            <circle cx="${cx.toFixed(1)}" cy="${yPos.toFixed(1)}" r="7.5" fill="${col}" fill-opacity="0.88" stroke="${isDark ? '#111' : '#FAF7F0'}" stroke-width="1.5">
+              <title>${parties[pk].name}: ${val > 0 ? '+' + val : val}</title>
+            </circle>
+            <text x="${cx.toFixed(1)}" y="${(yPos + 2.5).toFixed(1)}" text-anchor="middle" fill="#fff" font-family="Calibri, sans-serif" font-size="7" font-weight="700" pointer-events="none">
+              ${parties[pk].short.substring(0, 2)}
+            </text>
+          </g>
+        `;
+      }).join("");
+
+      return `
+        <svg class="stave-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+          <!-- Staff lines (-100, -50, 0, +50, +100) -->
+          <line x1="${padX}" y1="${cy}" x2="${width - padX}" y2="${cy}" stroke="${trackColor}" stroke-width="1.5" />
+          <line x1="${padX}" y1="${cy - 8}" x2="${padX}" y2="${cy + 8}" stroke="${trackColor}" stroke-width="1" />
+          <line x1="${midX}" y1="${cy - 12}" x2="${midX}" y2="${cy + 12}" stroke="${zeroColor}" stroke-width="1.5" stroke-dasharray="2,2" />
+          <line x1="${width - padX}" y1="${cy - 8}" x2="${width - padX}" y2="${cy + 8}" stroke="${trackColor}" stroke-width="1" />
+
+          <!-- Connecting Range Capsule -->
+          <rect x="${minX.toFixed(1)}" y="${cy - 9}" width="${Math.max(4, maxX - minX).toFixed(1)}" height="18" rx="9" fill="${bandFill}" />
+
+          ${nodesSvg}
+        </svg>
+      `;
+    }
+
+    // Build SVG Glyph for a single party cell in the 6-column barcode
+    function buildGlyphCell(pk, weight) {
+      const isVisible = activeParties.has(pk);
+      const col = getPartyColor(pk);
+      const absW = Math.abs(weight);
+      const r = 3 + (absW / 100) * 9.5; // radius 3 to 12.5
+
+      let shapeSvg = "";
+      if (weight > 10) {
+        // Solid circle for agreement
+        shapeSvg = `<circle cx="15" cy="15" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${(0.35 + (absW / 100) * 0.65).toFixed(2)}" />`;
+      } else if (weight < -10) {
+        // Hollow ring with diagonal cross for opposition
+        shapeSvg = `
+          <circle cx="15" cy="15" r="${r.toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.8" stroke-dasharray="2,1.5" />
+          <line x1="${(15 - r*0.55).toFixed(1)}" y1="${(15 - r*0.55).toFixed(1)}" x2="${(15 + r*0.55).toFixed(1)}" y2="${(15 + r*0.55).toFixed(1)}" stroke="${col}" stroke-width="1.5" />
+        `;
+      } else {
+        // Small neutral diamond
+        shapeSvg = `<rect x="12" y="12" width="6" height="6" transform="rotate(45 15 15)" fill="none" stroke="${col}" stroke-width="1.5" />`;
+      }
+
+      return `
+        <div class="glyph-cell" style="opacity:${isVisible ? 1 : 0.2}">
+          <svg width="30" height="30" viewBox="0 0 30 30">${shapeSvg}</svg>
+          <span class="glyph-val" style="color:${col}">${weight > 0 ? '+' + weight : weight}</span>
+        </div>
+      `;
+    }
+
+    function toggleRow(id) {
+      if (expandedRows.has(id)) expandedRows.delete(id);
+      else expandedRows.add(id);
+      renderMatrix();
+    }
+
+    function renderMatrix() {
+      const container = document.getElementById("staveMatrixContainer");
+      const list = getFilteredList();
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="padding:40px; text-align:center; color:var(--ink-muted);">No hay meta-propuestas que coincidan con el filtro actual.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(mp => {
+        const isExp = expandedRows.has(mp.id);
+        const badgeClass = mp.tipo === "consenso" ? "badge-consenso" : (mp.tipo === "graduacion" ? "badge-graduacion" : "badge-polarizacion");
+
+        const glyphsHtml = partyKeys.map(pk => buildGlyphCell(pk, mp.pesos[pk])).join("");
+
+        const drawerCardsHtml = partyKeys.map(pk => {
+          const w = mp.pesos[pk];
+          const pct = Math.round((w + 100) / 2); // 0% to 100%
+          const col = getPartyColor(pk);
+          const stanceText = w >= 80 ? "Bandera / Total" : (w >= 40 ? "A favor (con matices)" : (w > -40 ? "Ambivalente / Condicionado" : (w > -80 ? "En contra" : "Rechazo frontal")));
+          return `
+            <div class="drawer-party-card" style="border-top-color:${col}">
+              <div class="drawer-party-head">
+                <span class="drawer-party-name" style="color:${col}">${parties[pk].name}</span>
+                <span class="drawer-party-score">${w > 0 ? '+' + w : w} (${pct}% afinidad)</span>
+              </div>
+              <div style="font-size:0.75rem; font-weight:600; color:var(--ink-muted);">${stanceText}</div>
+              <div class="drawer-bar-track">
+                <div class="drawer-bar-fill" style="width:${pct}%; background:${col};"></div>
+              </div>
+              <div class="drawer-party-nuance">${mp.matices[pk]}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="meta-row ${isExp ? 'expanded' : ''}" id="row-${mp.id}">
+            <div class="meta-row-summary" onclick="toggleRow('${mp.id}')">
+              <div class="meta-info-col">
+                <div class="meta-top-tags">
+                  <span class="meta-id-code">${mp.id}</span>
+                  <span class="meta-axis-tag">${mp.eje}</span>
+                  <span class="meta-type-badge ${badgeClass}">${mp.tipo_label}</span>
+                </div>
+                <h3 class="meta-title">${mp.titulo}</h3>
+                <p class="meta-short-desc">${mp.meta_descripcion}</p>
+              </div>
+
+              <div class="stave-col">
+                ${buildStaveSVG(mp)}
+              </div>
+
+              <div class="glyphs-col">
+                ${glyphsHtml}
+              </div>
+            </div>
+
+            <div class="meta-detail-drawer">
+              <div class="drawer-synthesis">
+                <strong>🔍 Diagnóstico de Solapamiento y Graduación</strong>
+                ${mp.analisis_solapamiento}
+              </div>
+              <div class="drawer-party-grid">
+                ${drawerCardsHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Artistic Radial Iris Visualization on HTML5 Canvas
+    function drawRadialIris() {
+      const canvas = document.getElementById("radialCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const cx = W / 2;
+      const cy = H / 2;
+      const innerR = 70;
+      const outerR = 305;
+      const zeroR = (innerR + outerR) / 2;
+
+      const isDark = document.body.classList.contains("dark-gallery");
+      ctx.clearRect(0, 0, W, H);
+
+      // Concentric reference rings (-100, -50, 0, +50, +100)
+      const rings = [
+        { r: innerR, label: "-100" },
+        { r: (innerR + zeroR) / 2, label: "-50" },
+        { r: zeroR, label: "0", dashed: true },
+        { r: (zeroR + outerR) / 2, label: "+50" },
+        { r: outerR, label: "+100" }
+      ];
+
+      rings.forEach(ring => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, ring.r, 0, Math.PI * 2);
+        ctx.strokeStyle = isDark ? "rgba(255,255,255,0.12)" : "rgba(22,21,20,0.14)";
+        ctx.lineWidth = ring.dashed ? 2 : 1;
+        ctx.setLineDash(ring.dashed ? [5, 5] : []);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      const N = metaPropuestas.length;
+      // Draw radial spokes for each of the 30 Meta-Proposals
+      metaPropuestas.forEach((mp, idx) => {
+        const angle = (idx / N) * Math.PI * 2 - Math.PI / 2;
+        const x1 = cx + Math.cos(angle) * innerR;
+        const y1 = cy + Math.sin(angle) * innerR;
+        const x2 = cx + Math.cos(angle) * outerR;
+        const y2 = cy + Math.sin(angle) * outerR;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = isDark ? "rgba(255,255,255,0.08)" : "rgba(22,21,20,0.08)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Outer label (MP-01..MP-30)
+        const lx = cx + Math.cos(angle) * (outerR + 24);
+        const ly = cy + Math.sin(angle) * (outerR + 24);
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.font = "700 14px Calibri, 'Segoe UI', sans-serif";
+        ctx.fillStyle = isDark ? "#A39E93" : "#5C5953";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(mp.id.replace("MP-", ""), 0, 0);
+        ctx.restore();
+      });
+
+      // Draw continuous closed curve for each active party
+      partyKeys.forEach(pk => {
+        if (!activeParties.has(pk)) return;
+        const col = getPartyColor(pk);
+
+        const pts = metaPropuestas.map((mp, idx) => {
+          const angle = (idx / N) * Math.PI * 2 - Math.PI / 2;
+          const w = mp.pesos[pk]; // -100 to +100
+          const r = innerR + ((w + 100) / 200) * (outerR - innerR);
+          return {
+            x: cx + Math.cos(angle) * r,
+            y: cy + Math.sin(angle) * r
+          };
+        });
+
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const p0 = pts[i];
+          const p1 = pts[(i + 1) % N];
+          const midX = (p0.x + p1.x) / 2;
+          const midY = (p0.y + p1.y) / 2;
+          if (i === 0) ctx.moveTo(midX, midY);
+          else ctx.quadraticCurveTo(p0.x, p0.y, midX, midY);
+        }
+        const firstMidX = (pts[0].x + pts[1].x) / 2;
+        const firstMidY = (pts[0].y + pts[1].y) / 2;
+        ctx.quadraticCurveTo(pts[0].x, pts[0].y, firstMidX, firstMidY);
+        ctx.closePath();
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.fillStyle = col + "14";
+        ctx.fill();
+
+        // Dots on vertices
+        pts.forEach(pt => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+        });
+      });
+
+      // Center emblem
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR - 6, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? "#1A1918" : "#FAF7F0";
+      ctx.fill();
+      ctx.font = "700 24px Calibri, 'Segoe UI', sans-serif";
+      ctx.fillStyle = isDark ? "#F2EFE9" : "#161514";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("29·N", cx, cy - 6);
+      ctx.font = "600 13px Calibri, 'Segoe UI', sans-serif";
+      ctx.fillStyle = isDark ? "#A39E93" : "#5C5953";
+      ctx.fillText("30 EJES", cx, cy + 16);
+    }
+
+    function updateCounts() {
+      document.getElementById("count-all").textContent = metaPropuestas.length;
+      document.getElementById("count-consenso").textContent = metaPropuestas.filter(m => m.tipo === "consenso").length;
+      document.getElementById("count-graduacion").textContent = metaPropuestas.filter(m => m.tipo === "graduacion").length;
+      document.getElementById("count-polarizacion").textContent = metaPropuestas.filter(m => m.tipo === "polarizacion").length;
+    }
+
+    function renderAll() {
+      renderPartyPills();
+      renderMatrix();
+      drawRadialIris();
+    }
+
+    updateCounts();
+    renderAll();
+  </script>
+</body>
+</html>

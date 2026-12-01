@@ -1,0 +1,76 @@
+{
+  "id": "vox",
+  "partido": "VOX",
+  "siglas": "VOX",
+  "candidato_presidencia": "Santiago Abascal",
+  "lema": "Es sentido común",
+  "elecciones": "Generales 29N 2026",
+  "espectro": "Derecha soberanista / Conservadurismo nacional",
+  "documento_oficial": "Es sentido común (115 medidas, 13 bloques)",
+  "ejes": {
+    "vivienda": {
+      "titular": "Desalojo de okupas en 24 horas, penas de cárcel y liberalización total del suelo",
+      "medidas_clave": [
+        "Desalojo policial inmediato de okupaciones ilegales en un plazo máximo de 24 horas y agravamiento penal a mafias.",
+        "Liberalización prácticamente total del suelo (todo suelo no especialmente protegido será urbanizable) para rebajar precios.",
+        "Prioridad absoluta a los españoles en la adjudicación de vivienda de protección pública y ayudas al alquiler.",
+        "Derogación integral de la Ley de Vivienda y supresión de topes de precios."
+      ]
+    },
+    "economia_y_fiscalidad": {
+      "titular": "IRPF simplificado en dos tramos (15% y 25%), Sociedades al 15% y tijera al gasto político",
+      "medidas_clave": [
+        "Reducción del IRPF a dos tipos: 15% (hasta 70.000 €) y 25% (más de 70.000 €), con rebaja de 4 puntos por hijo.",
+        "Impuesto de Sociedades al 15% para atraer inversiones y repatriación de empresas.",
+        "Cuota cero a la Seguridad Social para autónomos con rendimientos netos inferiores al Salario Mínimo.",
+        "Supresión de subvenciones a partidos políticos, patronales, sindicatos y observatorios ideológicos."
+      ]
+    },
+    "empleo_y_trabajo": {
+      "titular": "Prioridad nacional en el empleo y derogación de la reforma laboral",
+      "medidas_clave": [
+        "Preferencia para los trabajadores españoles en contrataciones públicas y ofertas de empleo.",
+        "Derogación de la legislación laboral actual para flexibilizar la contratación y reducir costes no salariales a las empresas."
+      ]
+    },
+    "servicios_publicos": {
+      "titular": "Recentralización de Sanidad y Educación y prioridad para los españoles",
+      "medidas_clave": [
+        "Devolución inmediata al Estado central de las competencias de Sanidad y Educación para garantizar un currículo único y tarjeta sanitaria única.",
+        "Exclusión de personas en situación migratoria irregular de la sanidad gratuita (salvo emergencias vitales y partos) y del Ingreso Mínimo Vital.",
+        "Cheque escolar para que las familias elijan libremente entre educación pública, concertada o privada."
+      ]
+    },
+    "galicia_y_modelo_territorial": {
+      "titular": "Supresión del Estado autonómico, fin de la imposición lingüística y defensa del sector primario",
+      "medidas_clave": [
+        "Desmantelamiento gradual de los parlamentos autonómicos hacia un Estado unitario centralizado.",
+        "Garantía del derecho a estudiar y trabajar exclusivamente en español en Galicia sin trabas lingüísticas.",
+        "Eliminación de peajes abusivos en autopistas de interés general como la AP-9 mediante gestión unificada estatal.",
+        "Defensa férrea de las flotas pesqueras gallegas y agricultores frente a imposiciones ambientales foráneas."
+      ]
+    },
+    "energia_y_medio_ambiente": {
+      "titular": "Derogación del Pacto Verde, soberanía energética y abandono de la Agenda 2030",
+      "medidas_clave": [
+        "Ruptura con los acuerdos climáticos de la Agenda 2030 y el Pacto Verde europeo que asfixian la industria y al sector primario.",
+        "Apostar por la energía nuclear, hidroeléctrica y recursos autóctonos para lograr la soberanía energética."
+      ]
+    },
+    "seguridad_y_justicia": {
+      "titular": "Militarización de fronteras, expulsión de irregulares y cadena perpetua efectiva",
+      "medidas_clave": [
+        "Despliegue de las Fuerzas Armadas en las fronteras de Ceuta, Melilla y costas contra la inmigración ilegal.",
+        "Expulsión inmediata de cualquier extranjero en situación irregular o que cometa delitos.",
+        "Implantación de la cadena perpetua no revisable para delitos de terrorismo y asesinatos con agravantes."
+      ]
+    },
+    "politica_exterior": {
+      "titular": "Soberanía nacional, alianza con fuerzas patriotas y control aduanero estricto",
+      "medidas_clave": [
+        "Primacía de la Constitución Española y la soberanía del Congreso sobre cualquier imposición de la burocracia de Bruselas.",
+        "Cláusulas espejo en fronteras comerciales: prohibición de importar alimentos o pescado que no cumplan la normativa nacional."
+      ]
+    }
+  }
+}

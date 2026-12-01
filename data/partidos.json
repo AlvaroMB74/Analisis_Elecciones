@@ -1,0 +1,74 @@
+[
+  {
+    "id": "psoe",
+    "nombre": "Partido Socialista Obrero Español",
+    "siglas": "PSOE",
+    "candidato": "Pedro Sánchez",
+    "referente_galicia": "José Ramón Gómez Besteiro",
+    "lema": "Avanzar con certezas y proteger lo que importa",
+    "color": "#E30613",
+    "espectro": "Centroizquierda",
+    "ideologia": ["Socialdemocracia", "Proeuropeísmo", "Progresismo"],
+    "resumen": "Defensa de la continuidad del escudo social, incremento progresivo de salarios y reducción de jornada a 36h en 2030, préstamos ICO para vivienda y blindaje de pensiones al IPC."
+  },
+  {
+    "id": "pp",
+    "nombre": "Partido Popular",
+    "siglas": "PP",
+    "candidato": "Alberto Núñez Feijóo",
+    "referente_galicia": "Alfonso Rueda Valenzuela (Presidente da Xunta)",
+    "lema": "Una España de certezas y crecimiento / La Reconstrucción Nacional",
+    "color": "#0055A5",
+    "espectro": "Centroderecha",
+    "ideologia": ["Conservadurismo liberal", "Constitucionalismo", "Democracia cristiana"],
+    "resumen": "Programa «La Reconstrucción Nacional» de 249 medidas: auditoría en 100 días, IRPF 0% a jóvenes de 18-35 años en su primer año, 1 millón de viviendas liberando suelo y desalojo de okupas en 24h."
+  },
+  {
+    "id": "frente_amplio",
+    "nombre": "Frente Amplio",
+    "siglas": "Frente Amplio",
+    "candidato": "Ada Colau",
+    "referente_galicia": "Confluencia Sumar Galicia - Esquerda Unida",
+    "lema": "Un voto como una casa",
+    "color": "#E6007E",
+    "espectro": "Izquierda transformadora",
+    "ideologia": ["Ecosocialismo", "Feminismo", "Plurinacionalidad", "Derecho a la vivienda"],
+    "resumen": "Emergencia habitacional como bandera: 1% del PIB a vivienda pública, contratos indefinidos de alquiler, jornada de 32h, jubilación a los 65 años e impuestos a banca y grandes fortunas (10.000 M€)."
+  },
+  {
+    "id": "vox",
+    "nombre": "VOX",
+    "siglas": "VOX",
+    "candidato": "Santiago Abascal",
+    "referente_galicia": "Candidaturas provinciales de VOX Galicia",
+    "lema": "Es sentido común",
+    "color": "#63BE21",
+    "espectro": "Derecha soberanista / Conservadurismo nacional",
+    "ideologia": ["Nacionalismo español", "Soberanismo", "Centralismo", "Antiglobalismo"],
+    "resumen": "115 medidas bajo el principio de «Prioridad Nacional»: militarización de fronteras y deportación de inmigrantes irregulares, IRPF simplificado (15% y 25%), desalojo de okupas en 24h y recentralización de Sanidad y Educación."
+  },
+  {
+    "id": "podemos",
+    "nombre": "Podemos",
+    "siglas": "Podemos",
+    "candidato": "Irene Montero",
+    "referente_galicia": "Podemos Galicia",
+    "lema": "Paz, casa y trabajo",
+    "color": "#6B2C84",
+    "espectro": "Izquierda transformadora",
+    "ideologia": ["Anticapitalismo", "Feminismo radical", "Pacifismo", "Soberanismo popular"],
+    "resumen": "Campaña «Paz, casa y trabajo»: intervención directa bajando alquileres un 40%, SMI a 1.800 €, semana laboral de 30h, tope a la cesta de la compra y salida inmediata de la OTAN con cierre de bases de Rota y Morón."
+  },
+  {
+    "id": "bng",
+    "nombre": "Bloque Nacionalista Galego",
+    "siglas": "BNG",
+    "candidato": "Néstor Rego (Congreso) / Ana Pontón (Portavoz Nacional)",
+    "referente_galicia": "Ana Pontón, Néstor Rego, Carme da Silva, Olalla Rodil, Noa Presas",
+    "lema": "¡Agora con máis forza! Galicia decide en Madrid",
+    "color": "#4A90E2",
+    "espectro": "Nacionalismo gallego / Izquierda soberanista",
+    "ideologia": ["Nacionalismo gallego", "Soberanismo", "Izquierda", "Defensa de los sectores productivos"],
+    "resumen": "Grupo parlamentario gallego propio en Madrid: rescate público y supresión inmediata de peajes de la AP-9 y AP-53, concierto económico propio para Galicia, tarifa eléctrica gallega (descuento 30-50%) y tren de cercanías."
+  }
+]

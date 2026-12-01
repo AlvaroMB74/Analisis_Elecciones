@@ -1,0 +1,77 @@
+{
+  "id": "frente_amplio",
+  "partido": "Frente Amplio (Sumar, IU, Comuns, Más Madrid y aliados)",
+  "siglas": "Frente Amplio",
+  "candidato_presidencia": "Ada Colau",
+  "directores_campana": ["Jordi Martí", "Pablo Bustinduy"],
+  "confluencia_galicia": "Frente Amplio Galicia / Sumar Galicia - Esquerda Unida",
+  "lema": "Un voto como una casa",
+  "elecciones": "Generales 29N 2026",
+  "espectro": "Izquierda transformadora / Ecosocialismo",
+  "ejes": {
+    "vivienda": {
+      "titular": "El 1% del PIB para parque público, contratos indefinidos y expropiación de pisos vacíos de fondos",
+      "medidas_clave": [
+        "Inversión obligatoria y garantizada por ley del 1% del PIB anual en vivienda pública hasta alcanzar un parque social del 15%.",
+        "Traspaso forzoso e íntegro de los activos residenciales de la Sareb y expropiación temporal del uso de pisos vacíos a fondos de inversión y grandes tenedores.",
+        "Contratos de alquiler con prórroga indefinida por defecto e indemnización preceptiva por no renovación no justificada.",
+        "Moratoria y reducción del 50% de licencias turísticas en municipios tensionados."
+      ]
+    },
+    "economia_y_fiscalidad": {
+      "titular": "Fondo de 10.000 millones € a cargo de banca y grandes fortunas y fin del régimen SOCIMIs",
+      "medidas_clave": [
+        "Recaudación extraordinaria de 10.000 millones € anuales mediante impuestos estructurales a banca, energéticas y patrimonios superiores a 3 M€.",
+        "Eliminación definitiva del régimen tributario privilegiado de las SOCIMIs.",
+        "IVA del 4% en transportes públicos, energía básica y alimentos saludables, y sobretasa del 30% a bienes de ultralujo."
+      ]
+    },
+    "empleo_y_trabajo": {
+      "titular": "Jornada laboral de 32 horas y jubilación blindada a los 65 años",
+      "medidas_clave": [
+        "Reducción por ley de la jornada a 32 horas semanales (semana laboral de 4 días) sin reducción de sueldo.",
+        "Jubilación ordinaria a los 65 años financiada con cotizaciones por automatización empresarial y cotizaciones patronales máximas.",
+        "Pensión mínima contributiva y no contributiva fijada en el 100% del Salario Mínimo Interprofesional."
+      ]
+    },
+    "servicios_publicos": {
+      "titular": "Prohibición de privatizaciones sanitarias, dentista/psicólogo público y renta universal por crianza",
+      "medidas_clave": [
+        "Fin de los conciertos y externalizaciones sanitarias privadas en toda España.",
+        "Incorporación obligatoria en el SNS de servicios odontológicos gratuitos, gafas/lentillas y ratio de 20 psicólogos por 100.000 habitantes.",
+        "Prestación universal de crianza de 150 euros mensuales por menor a cargo hasta los 18 años.",
+        "Universidad pública 100% gratuita y sin tasas de matrícula."
+      ]
+    },
+    "galicia_y_modelo_territorial": {
+      "titular": "Rescate público inmediato y peajes cero en la AP-9, red de cercanías y tarifa eléctrica gallega",
+      "medidas_clave": [
+        "Rescate público estatal e inmediata supresión de las barreras de peaje en la AP-9 y AP-53.",
+        "Creación de la red de cercanías ferroviarias de Galicia conectando A Coruña-Ferrol y Vigo-Pontevedra-Santiago.",
+        "Tarifa eléctrica diferenciada y rebajada para Galicia por ser productora neta excedentaria de energía renovable.",
+        "Freno a megaproyectos de celulosa o minería a cielo abierto que pongan en peligro acuíferos y rías gallegas."
+      ]
+    },
+    "energia_y_medio_ambiente": {
+      "titular": "Soberanía energética comunitaria y descarbonización urgente",
+      "medidas_clave": [
+        "Creación de una Empresa Pública de Energía para gestionar saltos hidroeléctricos revertidos e instalaciones fotovoltaicas.",
+        "Comunidades energéticas locales y autoconsumo obligatorio en edificios públicos e industriales."
+      ]
+    },
+    "seguridad_y_justicia": {
+      "titular": "Inhabilitación de 20 años a empresas corruptas y cerrojazo a las puertas giratorias",
+      "medidas_clave": [
+        "Prohibición durante 20 años de contratación pública para corporaciones sancionadas por corrupción.",
+        "Periodo de incompatibilidad estricta de 8 años en sectores estratégicos para expresidentes, ministros y secretarios de Estado."
+      ]
+    },
+    "politica_exterior": {
+      "titular": "Paz internacional, embargo armamentístico y soberanía europea",
+      "medidas_clave": [
+        "Embargo total e inmediato del comercio de armas con Israel y países agresores en derecho internacional.",
+        "Prioridad de la diplomacia para la resolución del conflicto ucraniano y rechazo a escaladas militaristas."
+      ]
+    }
+  }
+}

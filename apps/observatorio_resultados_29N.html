@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observatorio de Resultados 29-N 2026 — España y Galicia</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="../data/resultados/web/core_bundle.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --card: #1a2234;
+      --card-hover: #243047;
+      --border: #2a3750;
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #10b981;
+      --mod: #eab308;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .pill.live { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; background: rgba(245, 158, 11, 0.12); }
+    .pill.ok { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+
+    /* Congress Summary Bar */
+    .summary-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .summary-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .summary-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+    .summary-kpis strong { color: var(--text); }
+    .seat-bar-wrap {
+      position: relative;
+      height: 22px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+    .seat-seg {
+      height: 100%;
+      transition: opacity 0.15s;
+      cursor: pointer;
+    }
+    .seat-seg:hover { opacity: 0.85; }
+    .majority-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.85);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .party-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .p-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+    .p-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .delta-pos { color: #34d399; font-weight: 600; font-size: 0.74rem; }
+    .delta-neg { color: #f87171; font-weight: 600; font-size: 0.74rem; }
+    .delta-eq  { color: var(--muted); font-size: 0.74rem; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn:hover { background: var(--card); color: var(--text); }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+    .tab-badge {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+    .tab-btn.active .tab-badge { background: var(--accent); color: #082f49; }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; }
+
+    /* Map Module Layout */
+    .map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1050px) {
+      .map-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--card-hover); border-color: #475569; }
+    .btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    .btn.galicia { border-color: rgba(74, 144, 226, 0.6); color: #93c5fd; }
+    .btn.galicia.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+    select, input[type="text"] {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus { border-color: var(--accent); }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0;
+    }
+    .breadcrumb button:hover { text-decoration: underline; }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      background: #0d1322;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .map-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .geo-path {
+      stroke: #0b0f19;
+      stroke-width: 0.7;
+      cursor: pointer;
+      transition: opacity 0.12s, stroke-width 0.12s;
+    }
+    .geo-path:hover {
+      stroke: #ffffff;
+      stroke-width: 1.6;
+      opacity: 0.95;
+    }
+    .geo-path.selected {
+      stroke: #38bdf8;
+      stroke-width: 2.2;
+    }
+    .geo-frame {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.45);
+      stroke-width: 1;
+      stroke-dasharray: 4 3;
+      pointer-events: none;
+    }
+    .map-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      max-width: 280px;
+      pointer-events: none;
+    }
+    .map-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(11, 15, 25, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .tooltip {
+      position: fixed;
+      z-index: 999;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--text);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      display: none;
+      min-width: 200px;
+      max-width: 290px;
+    }
+    .tooltip h4 { font-size: 0.88rem; margin-bottom: 4px; }
+
+    /* Inspector Panel */
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .inspector-header h2 { font-size: 1.2rem; font-weight: 800; }
+    .inspector-sub { font-size: 0.8rem; color: var(--muted); }
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi-mini {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kpi-mini .lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .kpi-mini .val { font-size: 1.02rem; font-weight: 700; margin-top: 2px; }
+
+    .party-row {
+      margin-bottom: 9px;
+    }
+    .party-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.83rem;
+      margin-bottom: 3px;
+    }
+    .party-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+    .party-label {
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.45);
+      cursor: help;
+    }
+    .party-nums {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .party-bar-bg {
+      height: 7px;
+      background: #0f172a;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .party-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+    .seat-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .cera-box {
+      margin-top: 14px;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 9px;
+      padding: 11px 12px;
+    }
+    .cera-box.ALTO { background: rgba(245, 158, 11, 0.09); border-color: rgba(245, 158, 11, 0.4); }
+    .cera-box.MODERADO { background: rgba(234, 179, 8, 0.08); border-color: rgba(234, 179, 8, 0.35); }
+    .cera-box.BAJO { background: rgba(16, 185, 129, 0.07); border-color: rgba(16, 185, 129, 0.3); }
+
+    /* Cierre Censal */
+    .census-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+    .census-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+    .census-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-bottom: 8px;
+    }
+    .census-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px 12px;
+      font-size: 0.77rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .census-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .census-item .c-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+    }
+    .base-toggle {
+      display: inline-flex;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .base-toggle button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .base-toggle button.active {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .risk-CRÍTICO { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .risk-ALTO { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.5); }
+    .risk-MODERADO { background: rgba(234, 179, 8, 0.18); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); }
+    .risk-BAJO { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+
+    /* Radar CERA Module */
+    .cera-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .cera-kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .cera-kpi-card .k-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .cera-kpi-card .k-val { font-size: 1.7rem; font-weight: 800; margin: 4px 0 2px; }
+    .cera-kpi-card .k-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .sim-cera-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .sim-controls input[type="range"] {
+      width: 240px;
+      accent-color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--text); }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(42, 55, 80, 0.55);
+      vertical-align: middle;
+    }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    .num { text-align: right; }
+
+    .mun-search-box {
+      margin-top: 10px;
+      display: none;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .mun-search-box.visible { display: flex; }
+
+    .placeholder-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .placeholder-box h3 { color: var(--text); margin-bottom: 8px; }
+
+    /* Simulador de Repartos */
+    .sim-top-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.95fr) minmax(0, 1.55fr);
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1050px) {
+      .sim-top-grid { grid-template-columns: 1fr; }
+    }
+    .philosophy-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(15, 23, 42, 0.6));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-top: 12px;
+    }
+    .philosophy-card .ph-country {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+      margin-bottom: 5px;
+    }
+    .philosophy-card p {
+      font-size: 0.83rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .adhoc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .field-grp {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.79rem;
+    }
+    .field-grp label {
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .field-grp label strong { color: var(--accent); }
+    .field-grp input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .sim-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sim-metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .sim-metric .m-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .sim-metric .m-val { font-size: 1.25rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .sim-metric .m-sub { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+
+    /* Animador paso a paso */
+    .anim-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .anim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .anim-narration {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      border-radius: 7px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .seat-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .seat-slot {
+      min-width: 68px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px dashed var(--border);
+      background: #0d1322;
+      text-align: center;
+      font-size: 0.74rem;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .seat-slot.filled {
+      border-style: solid;
+      color: #fff;
+      font-weight: 700;
+    }
+    .seat-slot.current {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(56, 189, 248, 0.7);
+      z-index: 2;
+    }
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #0d1322;
+    }
+    .q-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.18s;
+      white-space: nowrap;
+    }
+    .q-cell.won {
+      background: rgba(56, 189, 248, 0.16);
+      font-weight: 700;
+      color: #fff;
+    }
+    .q-cell.active-step {
+      background: rgba(56, 189, 248, 0.42) !important;
+      outline: 2px solid #38bdf8;
+      color: #fff;
+      font-weight: 800;
+    }
+    .q-cell.runner-up {
+      background: rgba(245, 158, 11, 0.2) !important;
+      outline: 1px dashed #f59e0b;
+      color: #fcd34d;
+    }
+    .q-badge {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+    }
+    .pedagogy-box {
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .pedagogy-box h4 {
+      font-size: 0.86rem;
+      color: #6ee7b7;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pedagogy-box ul {
+      margin: 6px 0 6px 18px;
+      color: #cbd5e1;
+    }
+    .pedagogy-box li { margin-bottom: 3px; }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .glossary-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+    }
+    .glossary-item strong { color: #e2e8f0; display: block; margin-bottom: 3px; }
+    .seats-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .seats-input-row input[type="number"] {
+      width: 74px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>Observatorio Electoral 29-N 2026 <span style="font-size:0.85rem;font-weight:500;color:var(--accent)">España &amp; Galicia</span></h1>
+      <p id="subtitle-meta">Cargando metadatos oficiales del Ministerio del Interior...</p>
+    </div>
+    <div class="meta-pills" id="meta-pills"></div>
+  </header>
+
+  <!-- National Summary Strip -->
+  <section class="summary-strip" id="summary-strip"></section>
+
+  <!-- Extensible Navigation -->
+  <nav class="nav-tabs" id="nav-tabs">
+    <button class="tab-btn active" data-tab="mapa">Mapa Multinivel <span class="tab-badge">8.132 mun.</span></button>
+    <button class="tab-btn" data-tab="cera">Radar CERA (Escaños en Disputa) <span class="tab-badge" id="badge-criticos">0</span></button>
+    <button class="tab-btn" data-tab="reparto">Simulador de Reparto <span class="tab-badge">10+ modelos</span></button>
+    <!-- Módulos futuros ocultos para publicación actual -->
+    <button class="tab-btn" data-tab="estadistica" style="display:none">Laboratorio Estadístico <span class="tab-badge">Próximo</span></button>
+    <button class="tab-btn" data-tab="pactometro" style="display:none">Pactómetro Programático <span class="tab-badge">Próximo</span></button>
+  </nav>
+
+  <!-- MODULE 1: MAPA MULTINIVEL -->
+  <section class="module-panel active" id="panel-mapa">
+    <div class="map-grid">
+      <div class="panel-box">
+        <div class="controls-bar">
+          <div class="btn-group">
+            <button class="btn active" id="btn-lvl-prov">Provincias (52)</button>
+            <button class="btn" id="btn-lvl-ccaa">CCAA (19)</button>
+            <button class="btn galicia" id="btn-zoom-galicia">Foco Galicia</button>
+          </div>
+          <div class="btn-group">
+            <select id="sel-color-mode" title="Variable de coloreado">
+              <option value="winner">Color: Partido ganador</option>
+              <option value="cera">Color: Riesgo vuelco CERA</option>
+              <option value="turnout">Color: Participación (%)</option>
+              <option value="abstencion">Color: Abstención (%)</option>
+              <option value="party:PP">Fuerza: PP (%)</option>
+              <option value="party:PSOE">Fuerza: PSOE (%)</option>
+              <option value="party:VOX">Fuerza: VOX (%)</option>
+              <option value="party:FA">Fuerza: Frente Amplio (%)</option>
+              <option value="party:BNG">Fuerza: BNG (%)</option>
+              <option value="party:ERC">Fuerza: ERC (%)</option>
+              <option value="party:EH BILDU">Fuerza: EH Bildu (%)</option>
+            </select>
+            <select id="sel-jump-prov" title="Ir directamente a municipios de una provincia">
+              <option value="">Ir a municipios de provincia...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="breadcrumb" id="map-breadcrumb"></div>
+
+        <div class="mun-search-box" id="mun-search-box">
+          <input type="text" id="inp-mun-search" placeholder="Buscar municipio en esta provincia..." style="flex:1;min-width:220px;">
+          <span id="mun-search-count" style="font-size:0.78rem;color:var(--muted)"></span>
+        </div>
+
+        <div class="map-stage" id="map-stage">
+          <svg id="map-svg"></svg>
+          <div class="map-legend" id="map-legend"></div>
+          <div class="map-hint" id="map-hint">Haz clic en una provincia para explorar sus municipios</div>
+        </div>
+      </div>
+
+      <!-- Inspector Side Panel -->
+      <aside class="panel-box" id="inspector-panel">
+        <p style="color:var(--muted)">Selecciona un territorio en el mapa.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MODULE 2: RADAR CERA -->
+  <section class="module-panel" id="panel-cera">
+    <div class="cera-kpi-row" id="cera-kpis"></div>
+
+    <div class="sim-cera-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <strong style="font-size:0.95rem;">Simulador de Sensibilidad al Voto CERA</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">
+            Estima qué escaños volcarían si el partido aspirante lograse una ventaja neta equivalente a un porcentaje del volumen real de voto CERA del 23-J 2023 en cada provincia.
+          </p>
+        </div>
+        <div id="sim-flip-summary" style="font-size:0.86rem;font-weight:700;color:var(--accent)"></div>
+      </div>
+      <div class="sim-controls">
+        <label style="font-size:0.82rem;">Ventaja neta del aspirante sobre el CERA 23-J:
+          <strong id="sim-pct-label" style="color:#fcd34d;margin-left:4px;">25%</strong>
+        </label>
+        <input type="range" id="sim-cera-slider" min="5" max="100" step="5" value="25">
+        <div class="btn-group">
+          <button class="btn" data-preset="15">Conservador (15%)</button>
+          <button class="btn active" data-preset="25">Realista (25%)</button>
+          <button class="btn" data-preset="45">Fuerte (45%)</button>
+        </div>
+      </div>
+      <div id="sim-flipped-list" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+
+    <div class="panel-box" style="margin-bottom:12px;padding:12px 16px;">
+      <div class="controls-bar" style="margin-bottom:0;">
+        <div class="btn-group">
+          <button class="btn active" data-risk="ALL">Todas (52)</button>
+          <button class="btn" data-risk="CRÍTICO">Crítico</button>
+          <button class="btn" data-risk="ALTO">Alto</button>
+          <button class="btn" data-risk="MODERADO">Moderado</button>
+          <button class="btn galicia" data-risk="GALICIA">Solo Galicia (4)</button>
+        </div>
+        <div class="btn-group">
+          <input type="text" id="inp-cera-filter" placeholder="Filtrar provincia o partido (ej. PSOE, BNG, VOX)...">
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="nombre">Provincia</th>
+            <th data-sort="cargos" class="num">Escaños</th>
+            <th data-sort="defensor_siglas">Último escaño (Defensor)</th>
+            <th data-sort="aspirante_siglas">Aspirante más cercano</th>
+            <th data-sort="votos_faltantes" class="num">Votos faltantes</th>
+            <th data-sort="pct_validos_faltante" class="num">% Válidos</th>
+            <th data-sort="cera_neto_23j" class="num">CERA neto 23-J</th>
+            <th data-sort="ratio_sobre_cera_23j" class="num">Ratio Falt./CERA</th>
+            <th data-sort="riesgo_cera">Riesgo</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="cera-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MODULE 3: SIMULADOR DE REPARTO -->
+  <section class="module-panel" id="panel-reparto">
+    <div class="sim-top-grid">
+      <!-- Panel izquierdo: Selector de sistema + Filosofía + Ad-Hoc -->
+      <div class="panel-box">
+        <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:6px;">
+          Sistema Electoral del Congreso
+        </div>
+        <select id="sim-preset-select" style="width:100%;font-size:0.9rem;padding:9px 11px;font-weight:600;"></select>
+
+        <div class="philosophy-card" id="sim-philosophy-card"></div>
+
+        <!-- Panel Ad-Hoc (se despliega al elegir Ad-Hoc o al pulsar Personalizar) -->
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.76rem;color:var(--muted);">Parámetros del modelo activo</span>
+          <button class="btn" id="btn-toggle-adhoc" style="padding:4px 10px;font-size:0.76rem;">Editar parámetros (Ad-Hoc)</button>
+        </div>
+
+        <div class="adhoc-grid" id="sim-adhoc-panel" style="display:none;">
+          <div class="field-grp">
+            <label for="ah-formula">Fórmula matemática</label>
+            <select id="ah-formula">
+              <option value="dhondt">D'Hondt (1, 2, 3, 4...)</option>
+              <option value="sainte_lague">Sainte-Laguë puro (1, 3, 5, 7...)</option>
+              <option value="sainte_lague_mod">Sainte-Laguë mod. (1,4, 3, 5...)</option>
+              <option value="imperiali">Imperiali divisores (2, 3, 4, 5...)</option>
+              <option value="hare">Cociente Hare (Restos mayores)</option>
+              <option value="droop">Cociente Droop (Restos mayores)</option>
+              <option value="fptp">Mayoritario (Winner-takes-all)</option>
+              <option value="custom_div">Divisores personalizados...</option>
+            </select>
+          </div>
+          <div class="field-grp" id="ah-custom-div-wrap" style="display:none;">
+            <label for="ah-custom-div">Secuencia de divisores (coma)</label>
+            <input type="text" id="ah-custom-div" value="1, 1.5, 2, 2.5, 3" placeholder="ej. 1, 2, 4, 8">
+          </div>
+          <div class="field-grp">
+            <label for="ah-geo">Circunscripción</label>
+            <select id="ah-geo">
+              <option value="prov">52 Provincias (actual)</option>
+              <option value="ccaa">19 CCAA y Ciudades Autónomas</option>
+              <option value="national">Circunscripción Única (España)</option>
+            </select>
+          </div>
+          <div class="field-grp" id="ah-prov-model-wrap">
+            <label for="ah-prov-model">Diputados por provincia</label>
+            <select id="ah-prov-model">
+              <option value="loreg">Oficial 29-N (Mín. 2 + Ceuta/Melilla 1)</option>
+              <option value="min1">Mínimo 1 por provincia + Censo CER</option>
+              <option value="pure">Proporcional puro por Censo (Mín. 0)</option>
+              <option value="min3">Mínimo 3 por provincia + Censo CER</option>
+            </select>
+          </div>
+          <div class="field-grp">
+            <label for="ah-seats-num">Tamaño del Congreso <strong id="ah-seats-val">350</strong></label>
+            <div class="seats-input-row">
+              <input type="range" id="ah-seats" min="200" max="500" step="1" value="350" style="flex:1">
+              <input type="number" id="ah-seats-num" min="50" max="600" step="1" value="350" title="Introduce cualquier número exacto de diputados">
+            </div>
+          </div>
+          <div class="field-grp">
+            <label>Barrera electoral <strong id="ah-thr-val">3,0%</strong></label>
+            <input type="range" id="ah-thr" min="0" max="10" step="0.5" value="3">
+          </div>
+          <div class="field-grp">
+            <label for="ah-thr-scope">Ámbito de la barrera</label>
+            <select id="ah-thr-scope">
+              <option value="district">Por circunscripción</option>
+              <option value="national">Estatal (toda España)</option>
+            </select>
+          </div>
+          <div class="field-grp">
+            <label>Prima al ganador (estilo Grecia) <strong id="ah-bonus-val">0 esc.</strong></label>
+            <input type="range" id="ah-bonus" min="0" max="50" step="5" value="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel derecho: Resultados simulados vs Real 29-N + Métricas -->
+      <div class="panel-box">
+        <div class="sim-metrics-grid" id="sim-metrics-grid"></div>
+
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);margin-bottom:4px;">
+            <span><strong style="color:var(--text)" id="sim-bar-label">Reparto simulado</strong></span>
+            <span id="sim-maj-label">Mayoría absoluta: 176</span>
+          </div>
+          <div class="seat-bar-wrap" id="sim-seat-bar"></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);margin:6px 0 3px;">
+            <span>Referencia real 29-N (LOREG · 350 escaños)</span>
+            <span>Gallagher real: 4,97</span>
+          </div>
+          <div class="seat-bar-wrap" id="sim-real-bar" style="height:12px;opacity:0.75;"></div>
+        </div>
+
+        <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidatura</th>
+                <th class="num">Votos 29-N</th>
+                <th class="num">% Votos</th>
+                <th class="num">Real 29-N</th>
+                <th class="num">Simulado</th>
+                <th class="num">Diferencia</th>
+                <th class="num">% Escaños</th>
+                <th class="num">Votos / Escaño</th>
+              </tr>
+            </thead>
+            <tbody id="sim-results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque inferior: Explicación Pedagógica + Animación Paso a Paso -->
+    <div class="anim-section">
+      <div class="anim-toolbar">
+        <div>
+          <strong style="font-size:1rem;">Animación Pedagógica: Cómo se reparten los escaños paso a paso</strong>
+          <p style="font-size:0.79rem;color:var(--muted);" id="anim-subtitle">Observa cómo la fórmula seleccionada adjudica cada escaño uno por uno en la circunscripción elegida.</p>
+        </div>
+        <div class="btn-group" style="align-items:center;">
+          <select id="anim-scope-select" title="Circunscripción a animar"></select>
+          <button class="btn" id="anim-btn-reset" title="Reiniciar">⏮</button>
+          <button class="btn" id="anim-btn-prev" title="Paso anterior">◀</button>
+          <button class="btn active" id="anim-btn-play">▶ Reproducir</button>
+          <button class="btn" id="anim-btn-next" title="Paso siguiente">▶</button>
+          <button class="btn" id="anim-btn-end" title="Ver final">⏭</button>
+          <select id="anim-speed" title="Velocidad de animación">
+            <option value="1300">Lenta</option>
+            <option value="700" selected>Normal</option>
+            <option value="280">Rápida</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pedagogy-box" id="sim-pedagogy-box"></div>
+
+      <div class="anim-narration" id="anim-narration"></div>
+      <div class="seat-slots" id="anim-seat-slots"></div>
+      <div class="matrix-wrap" id="anim-matrix-wrap"></div>
+    </div>
+  </section>
+  <section class="module-panel" id="panel-estadistica">
+    <div class="placeholder-box">
+      <h3>Laboratorio Estadístico &amp; Cruce INE (Siguiente fase)</h3>
+      <p>Correlaciones ecológicas por municipio (renta media, tamaño poblacional, edad) y comparativa de volatilidad 23-J 2023 vs. 29-N 2026.</p>
+    </div>
+  </section>
+  <section class="module-panel" id="panel-pactometro">
+    <div class="placeholder-box">
+      <h3>Pactómetro Programático (Siguiente fase)</h3>
+      <p>Cruce del hemiciclo real del 29-N (350 escaños) con las matrices de afinidad y líneas rojas ya calculadas en el estudio de programas.</p>
+    </div>
+  </section>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+(function() {
+  const CORE = window.ELEC29N_CORE;
+  if (!CORE) {
+    document.body.innerHTML = '<div style="padding:40px;color:#fca5a5;">Error: No se cargó <code>data/resultados/web/core_bundle.js</code>. Ejecuta <code>python etl/04_build_web_bundles.py</code>.</div>';
+    return;
+  }
+
+  // Registro dinámico de módulos municipales bajo demanda (100% compatible con file://)
+  const provMunCache = {};
+  const provMunPending = {};
+  window.__registerProvMun = function(codProv, payload) {
+    provMunCache[codProv] = payload;
+    if (provMunPending[codProv]) {
+      provMunPending[codProv].forEach(res => res(payload));
+      delete provMunPending[codProv];
+    }
+  };
+
+  function loadProvMun(codProv) {
+    if (provMunCache[codProv]) return Promise.resolve(provMunCache[codProv]);
+    return new Promise((resolve, reject) => {
+      if (!provMunPending[codProv]) {
+        provMunPending[codProv] = [];
+        const s = document.createElement('script');
+        s.src = `../data/resultados/web/prov_mun/prov_${codProv}.js`;
+        s.onerror = () => reject(new Error(`No se pudo cargar prov_${codProv}.js`));
+        document.head.appendChild(s);
+      }
+      provMunPending[codProv].push(resolve);
+    });
+  }
+
+  // Helpers
+  const fmtInt = n => (n == null ? '—' : Number(n).toLocaleString('es-ES'));
+  const fmtPct = n => (n == null ? '—' : Number(n).toFixed(2).replace('.', ',') + '%');
+  const fmtDelta = (n, isPct=false) => {
+    if (n == null) return '';
+    const v = Number(n);
+    if (v === 0) return `<span class="delta-eq">=</span>`;
+    const cls = v > 0 ? 'delta-pos' : 'delta-neg';
+    const sign = v > 0 ? '+' : '';
+    return `<span class="${cls}">${sign}${isPct ? v.toFixed(2).replace('.', ',') + ' pp' : v}</span>`;
+  };
+
+  // Índices rápidos por scope_id
+  const ccaaByScope = {};
+  Object.values(CORE.ccaas).forEach(c => { ccaaByScope[c.scope_id] = c; });
+  const provByScope = {};
+  Object.values(CORE.provincias).forEach(p => { provByScope[p.scope_id] = p; });
+
+  const GALICIA_PROVS = new Set(['15', '27', '32', '36']);
+  const RISK_COLORS = {
+    'CRÍTICO': '#ef4444',
+    'ALTO': '#f59e0b',
+    'MODERADO': '#eab308',
+    'BAJO': '#1e293b'
+  };
+
+  // Estado global
+  const state = {
+    level: 'prov',         // 'ccaa' | 'prov' | 'mun'
+    activeProv: null,      // cod_prov si level === 'mun'
+    zoomGalicia: false,
+    colorMode: 'winner',   // 'winner' | 'cera' | 'turnout' | 'party:SIGLAS'
+    selectedScopeId: null,
+    ceraFilterRisk: 'ALL',
+    ceraFilterText: '',
+    ceraSortKey: 'ratio_sobre_cera_23j',
+    ceraSortAsc: true,
+    simPct: 25,
+    pctBase: 'validos',    // 'validos' | 'censo'
+    lastInspector: { ent: null, level: 'espana' }
+  };
+
+  // 1. Render Header & National Summary
+  function renderHeader() {
+    const m = CORE.metadata;
+    const v = CORE.validation;
+    const es = CORE.espana;
+    document.getElementById('subtitle-meta').textContent =
+      `Fuente oficial: Ministerio del Interior (envío #${m.envio_congreso}) · Actualizado: ${m.fecha_escrutinio_congreso?.slice(0,16).replace('T',' ')} UTC · Escrutinio provisional sin voto CERA`;
+
+    const critCount = CORE.radar_cera.filter(r => r.riesgo_cera === 'CRÍTICO').length;
+    document.getElementById('badge-criticos').textContent = `${critCount} críticos`;
+
+    document.getElementById('meta-pills').innerHTML = `
+      <span class="pill live">Provisional ${fmtPct(es.porc_escrutado)}</span>
+      <span class="pill ok">D'Hondt verificado: ${v.total_provinces - v.dhondt_seat_mismatches}/${v.total_provinces}</span>
+      <span class="pill">Mesas: ${fmtInt(es.mesas_escrutadas)} / ${fmtInt(es.mesas_total)}</span>
+    `;
+
+    // Congress bar
+    const withSeats = es.congreso.filter(p => p.escanos > 0);
+    const barSegs = withSeats.map(p => {
+      const w = (p.escanos / 350) * 100;
+      return `<div class="seat-seg" style="width:${w}%;background:${p.color}" title="${p.siglas}: ${p.escanos} escaños (${fmtPct(p.porc)})"></div>`;
+    }).join('');
+
+    const chips = withSeats.map(p => `
+      <div class="p-chip" data-ptip-name="${(p.nombre || p.siglas).replace(/"/g, '&quot;')}" data-ptip-siglas="${p.siglas}" data-ptip-local="${p.siglas_local || ''}" style="cursor:help">
+        <span class="p-dot" style="background:${p.color}"></span>
+        <strong>${p.siglas}</strong>
+        <span>${p.escanos}</span>
+        ${fmtDelta(p.delta_escanos, false)}
+        <span style="color:var(--muted);font-size:0.72rem">(${fmtPct(p.porc)})</span>
+      </div>
+    `).join('');
+
+    document.getElementById('summary-strip').innerHTML = `
+      <div class="summary-top">
+        <span class="summary-title">Congreso de los Diputados · 350 Escaños (Mayoría absoluta: 176)</span>
+        <div class="summary-kpis">
+          <span>Participación: <strong>${fmtPct(es.participacion)}</strong></span>
+          <span>Votos totales: <strong>${fmtInt(es.votos_totales)}</strong></span>
+          <span>Blancos: <strong>${fmtInt(es.votos_blancos)}</strong></span>
+          <span>Nulos: <strong>${fmtInt(es.votos_nulos)}</strong></span>
+        </div>
+      </div>
+      <div class="seat-bar-wrap">${barSegs}<div class="majority-line" title="Mayoría absoluta (176)"></div></div>
+      <div class="party-chips">${chips}</div>
+    `;
+
+    // Poblar selector rápido de provincias
+    const sel = document.getElementById('sel-jump-prov');
+    Object.values(CORE.provincias)
+      .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+      .forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.cod_prov;
+        opt.textContent = `${p.nombre} (${p.cargos} esc.)`;
+        sel.appendChild(opt);
+      });
+  }
+
+  // 2. Color calculation for map polygons
+  function getFeatureColor(entity, level) {
+    if (!entity) return '#1e293b';
+    const mode = state.colorMode;
+
+    if (mode === 'cera') {
+      if (level === 'prov' && entity.cera) return RISK_COLORS[entity.cera.riesgo_cera] || '#1e293b';
+      if (level === 'ccaa') {
+        const ps = Object.values(CORE.provincias).filter(p => p.cod_ccaa === entity.cod_ccaa);
+        if (ps.some(p => p.cera?.riesgo_cera === 'CRÍTICO')) return RISK_COLORS['CRÍTICO'];
+        if (ps.some(p => p.cera?.riesgo_cera === 'ALTO')) return RISK_COLORS['ALTO'];
+        if (ps.some(p => p.cera?.riesgo_cera === 'MODERADO')) return RISK_COLORS['MODERADO'];
+        return RISK_COLORS['BAJO'];
+      }
+      return '#1e293b';
+    }
+
+    if (mode === 'turnout') {
+      const t = entity.participacion;
+      if (t == null) return '#334155';
+      const norm = Math.max(0, Math.min(1, (t - 60) / 28));
+      return d3.interpolateYlGnBu(norm);
+    }
+
+    if (mode === 'abstencion') {
+      const t = entity.participacion;
+      if (t == null) return '#334155';
+      const abstPct = 100 - t;
+      const norm = Math.max(0, Math.min(1, (abstPct - 10) / 30));
+      return d3.interpolateOrRd(norm);
+    }
+
+    if (mode.startsWith('party:')) {
+      const target = mode.split(':')[1];
+      const plist = entity.partidos || [];
+      const found = plist.find(p => p.siglas === target || (target === 'PSOE' && (p.siglas || '').includes('PSOE')) || (target === 'FA' && (p.siglas === 'FA' || p.siglas === 'SUMAR')));
+      const pct = found ? found.porc : 0;
+      const baseColor = found ? found.color : '#38bdf8';
+      const intensity = Math.max(0.08, Math.min(1, pct / 50));
+      return d3.interpolateRgb('#141c2f', baseColor)(intensity);
+    }
+
+    // Default: winner
+    if (level === 'mun') {
+      const col = entity.color || '#64748b';
+      const pct = entity.ganador_porc || 30;
+      const intensity = Math.max(0.42, Math.min(1, (pct - 15) / 45));
+      return d3.interpolateRgb('#131b2e', col)(intensity);
+    } else {
+      const w = entity.ganador;
+      if (!w) return '#334155';
+      const intensity = Math.max(0.45, Math.min(1, (w.porc - 15) / 40));
+      return d3.interpolateRgb('#131b2e', w.color || '#64748b')(intensity);
+    }
+  }
+
+  // Corrección de orientación de anillos (RFC 7946 -> D3 esférico)
+  function rewindRing(ring, desiredClockwise) {
+    let area = 0;
+    for (let i = 0, n = ring.length - 1; i < n; i++) {
+      area += (ring[i + 1][0] - ring[i][0]) * (ring[i + 1][1] + ring[i][1]);
+    }
+    const isClockwise = area > 0;
+    if (isClockwise !== desiredClockwise) ring.reverse();
+  }
+
+  function normalizeForD3(features) {
+    return features.map(f => {
+      if (!f.geometry) return f;
+      const fixPoly = rings => {
+        rings.forEach((r, idx) => rewindRing(r, idx === 0));
+      };
+      if (f.geometry.type === 'Polygon') {
+        fixPoly(f.geometry.coordinates);
+      } else if (f.geometry.type === 'MultiPolygon') {
+        f.geometry.coordinates.forEach(fixPoly);
+      }
+      // Salvaguarda extra con d3.geoArea: si D3 aún interpreta el polígono como > media esfera, invertir
+      if ((f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon') && d3.geoArea(f) > 2 * Math.PI) {
+        if (f.geometry.type === 'Polygon') {
+          f.geometry.coordinates.forEach(r => r.reverse());
+        } else {
+          f.geometry.coordinates.forEach(poly => poly.forEach(r => r.reverse()));
+        }
+      }
+      return f;
+    });
+  }
+
+  // 3. Render Map (D3 + Official TopoJSON)
+  async function renderMap() {
+    const svg = d3.select('#map-svg');
+    svg.selectAll('*').remove();
+
+    const stage = document.getElementById('map-stage');
+    const width = stage.clientWidth || 800;
+    const height = stage.clientHeight || 580;
+
+    let topoData, features, lookupFn, entityLevel = state.level;
+    const munSearchBox = document.getElementById('mun-search-box');
+
+    if (state.level === 'ccaa') {
+      munSearchBox.classList.remove('visible');
+      topoData = CORE.topo.ccaa;
+      features = normalizeForD3(topojson.feature(topoData, topoData.objects.collection).features);
+      lookupFn = f => ccaaByScope[f.properties.name];
+      document.getElementById('map-hint').textContent = 'Haz clic en una Comunidad Autónoma para ver su detalle';
+    } else if (state.level === 'prov') {
+      munSearchBox.classList.remove('visible');
+      topoData = CORE.topo.prov;
+      features = normalizeForD3(topojson.feature(topoData, topoData.objects.collection).features);
+      if (state.zoomGalicia) {
+        features = features.filter(f => {
+          const p = provByScope[f.properties.name];
+          return p && GALICIA_PROVS.has(p.cod_prov);
+        });
+      }
+      lookupFn = f => provByScope[f.properties.name];
+      document.getElementById('map-hint').textContent = state.zoomGalicia
+        ? 'Galicia: haz clic en A Coruña, Lugo, Ourense o Pontevedra para ver sus municipios'
+        : 'Haz clic en cualquier provincia para abrir el mapa municipal oficial';
+    } else if (state.level === 'mun' && state.activeProv) {
+      munSearchBox.classList.add('visible');
+      document.getElementById('map-hint').textContent = 'Nivel municipal · Pasa el ratón o haz clic en cualquier municipio';
+      try {
+        const pm = await loadProvMun(state.activeProv);
+        topoData = pm.topo;
+        features = normalizeForD3(topojson.feature(topoData, topoData.objects.collection).features);
+        lookupFn = f => pm.municipios[f.properties.name];
+        document.getElementById('mun-search-count').textContent = `${Object.keys(pm.municipios).length} municipios`;
+      } catch (err) {
+        svg.append('text').attr('x', 30).attr('y', 50).attr('fill', '#fca5a5').text(err.message);
+        return;
+      }
+    }
+
+    const fc = { type: 'FeatureCollection', features };
+    const projection = d3.geoMercator().fitExtent([[18, 18], [width - 18, height - 18]], fc);
+    const path = d3.geoPath().projection(projection);
+
+    const g = svg.append('g');
+    const tooltip = document.getElementById('tooltip');
+
+    g.selectAll('path')
+      .data(features)
+      .join('path')
+      .attr('d', path)
+      .attr('class', f => {
+        const ent = lookupFn(f);
+        if (!ent) return 'geo-frame';
+        return 'geo-path' + (state.selectedScopeId === f.properties.name ? ' selected' : '');
+      })
+      .attr('fill', f => {
+        const ent = lookupFn(f);
+        return ent ? getFeatureColor(ent, entityLevel) : 'none';
+      })
+      .on('mousemove', (event, f) => {
+        const ent = lookupFn(f);
+        if (!ent) return;
+        tooltip.style.display = 'block';
+        tooltip.style.left = Math.min(window.innerWidth - 300, event.clientX + 14) + 'px';
+        tooltip.style.top = Math.min(window.innerHeight - 170, event.clientY + 14) + 'px';
+        tooltip.innerHTML = buildTooltipHtml(ent, entityLevel);
+      })
+      .on('mouseleave', () => { tooltip.style.display = 'none'; })
+      .on('click', (event, f) => {
+        const ent = lookupFn(f);
+        if (!ent) return;
+        state.selectedScopeId = f.properties.name;
+        if (entityLevel === 'prov') {
+          renderInspector(ent, 'prov');
+          // Drill down directo a municipios al hacer clic en provincia
+          enterProvinceMunicipalities(ent.cod_prov);
+        } else if (entityLevel === 'ccaa') {
+          renderInspector(ent, 'ccaa');
+          renderMap();
+        } else if (entityLevel === 'mun') {
+          renderInspector(ent, 'mun');
+          g.selectAll('.geo-path').classed('selected', d => d.properties.name === state.selectedScopeId);
+        }
+      });
+
+    // Zoom suave con rueda
+    const zoom = d3.zoom().scaleExtent([1, 8]).on('zoom', e => g.attr('transform', e.transform));
+    svg.call(zoom);
+
+    updateBreadcrumb();
+    updateLegend();
+  }
+
+  function buildTooltipHtml(ent, level) {
+    if (level === 'mun') {
+      const top3 = (ent.partidos || []).slice(0, 3).map(p =>
+        `<div style="display:flex;justify-content:space-between;gap:12px;">
+          <span><span class="p-dot" style="display:inline-block;background:${p.color};margin-right:5px"></span>${p.siglas}</span>
+          <strong>${fmtPct(p.porc)}</strong>
+        </div>`
+      ).join('');
+      const metaLine = ent.censo_noche != null
+        ? `INE ${ent.cod_mun} · Censo: ${fmtInt(ent.censo_noche)} · Part.: ${fmtPct(ent.participacion)}`
+        : `INE ${ent.cod_mun} · ${fmtInt(ent.votos_sum)} votos`;
+      return `<h4>${ent.nombre}</h4><div style="color:var(--muted);font-size:0.73rem;margin-bottom:5px">${metaLine}</div>${top3}`;
+    }
+    const top3 = (ent.partidos || []).slice(0, 3).map(p =>
+      `<div style="display:flex;justify-content:space-between;gap:12px;">
+        <span><span class="p-dot" style="display:inline-block;background:${p.color};margin-right:5px"></span>${p.siglas}</span>
+        <span><strong>${fmtPct(p.porc)}</strong> ${p.escanos > 0 ? `(${p.escanos} esc.)` : ''}</span>
+      </div>`
+    ).join('');
+    let extra = '';
+    if (level === 'prov' && ent.cera) {
+      extra = `<div style="margin-top:6px;padding-top:5px;border-top:1px solid #334155;font-size:0.74rem;">
+        CERA: <span class="risk-badge risk-${ent.cera.riesgo_cera}">${ent.cera.riesgo_cera}</span>
+        · Faltan <strong>${fmtInt(ent.cera.votos_faltantes)}</strong> votos (${ent.cera.aspirante_siglas} → ${ent.cera.defensor_siglas})
+      </div>`;
+    }
+    return `<h4>${ent.nombre}</h4><div style="color:var(--muted);font-size:0.73rem;margin-bottom:5px">Participación: ${fmtPct(ent.participacion)} · ${ent.cargos} escaños</div>${top3}${extra}`;
+  }
+
+  function updateBreadcrumb() {
+    const bc = document.getElementById('map-breadcrumb');
+    if (state.level === 'ccaa') {
+      bc.innerHTML = `<button id="bc-root">España</button> › <span>Comunidades Autónomas (19)</span>`;
+    } else if (state.level === 'prov') {
+      bc.innerHTML = state.zoomGalicia
+        ? `<button id="bc-root">España</button> › <strong>Galicia (4 provincias)</strong>`
+        : `<button id="bc-root">España</button> › <span>Provincias (52 circunscripciones)</span>`;
+    } else if (state.level === 'mun' && state.activeProv) {
+      const p = CORE.provincias[state.activeProv];
+      bc.innerHTML = `<button id="bc-root">España</button> › <button id="bc-prov">${p.nombre_ccaa}</button> › <strong>${p.nombre} (Municipios)</strong>`;
+    }
+    const r = document.getElementById('bc-root');
+    if (r) r.onclick = () => {
+      state.level = 'prov';
+      state.activeProv = null;
+      state.zoomGalicia = false;
+      syncLevelButtons();
+      renderMap();
+      renderInspector(null, 'espana');
+    };
+    const bp = document.getElementById('bc-prov');
+    if (bp) bp.onclick = () => {
+      state.level = 'prov';
+      state.activeProv = null;
+      syncLevelButtons();
+      renderMap();
+    };
+  }
+
+  function updateLegend() {
+    const leg = document.getElementById('map-legend');
+    if (state.colorMode === 'cera') {
+      leg.innerHTML = `
+        <div style="font-weight:700;margin-bottom:4px">Riesgo de vuelco CERA</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span><span class="p-dot" style="display:inline-block;background:#ef4444"></span> Crítico</span>
+          <span><span class="p-dot" style="display:inline-block;background:#f59e0b"></span> Alto</span>
+          <span><span class="p-dot" style="display:inline-block;background:#eab308"></span> Moderado</span>
+          <span><span class="p-dot" style="display:inline-block;background:#1e293b;border:1px solid #475569"></span> Bajo</span>
+        </div>`;
+    } else if (state.colorMode === 'turnout') {
+      leg.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Participación (%)</div>
+        <div style="height:8px;width:160px;border-radius:4px;background:linear-gradient(90deg,#ffffd9,#41b6c4,#081d58)"></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted)"><span>60%</span><span>74%</span><span>88%</span></div>`;
+    } else if (state.colorMode === 'abstencion') {
+      leg.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Abstención (% sobre censo)</div>
+        <div style="height:8px;width:160px;border-radius:4px;background:linear-gradient(90deg,#fff7ec,#fc8d59,#7f0000)"></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted)"><span>10%</span><span>25%</span><span>40%</span></div>`;
+    } else if (state.colorMode.startsWith('party:')) {
+      const p = state.colorMode.split(':')[1];
+      leg.innerHTML = `<div style="font-weight:700">Intensidad de voto: ${p}</div><div style="color:var(--muted)">Más intenso = mayor % de voto válido</div>`;
+    } else {
+      leg.innerHTML = `<div style="font-weight:700;margin-bottom:3px">Partido ganador</div><div style="color:var(--muted)">Intensidad proporcional al % de voto</div>`;
+    }
+  }
+
+  function enterProvinceMunicipalities(codProv) {
+    state.level = 'mun';
+    state.activeProv = codProv;
+    document.getElementById('sel-jump-prov').value = codProv;
+    document.getElementById('inp-mun-search').value = '';
+    syncLevelButtons();
+    renderInspector(CORE.provincias[codProv], 'prov');
+    renderMap();
+  }
+
+  // 4. Bloque de Cierre Completo del Censo (100% del censo CER)
+  function renderCensusClosure(ent) {
+    const censo = ent.censo_noche ?? ent.censo_escrutado;
+    if (!censo || censo <= 0) return '';
+    const vPart = ent.votos_partidos ?? ((ent.votos_validos ?? 0) - (ent.votos_blancos ?? 0));
+    const vBlan = ent.votos_blancos ?? 0;
+    const vNul = ent.votos_nulos ?? 0;
+    const abst = ent.abstencion ?? 0;
+    const pend = ent.censo_pendiente ?? Math.max(0, censo - (vPart + vBlan + vNul + abst));
+    const pct = v => (v / censo) * 100;
+
+    const segs = [
+      { lbl: 'A candidaturas', val: vPart, color: '#38bdf8' },
+      { lbl: 'En blanco', val: vBlan, color: '#cbd5e1' },
+      { lbl: 'Nulos', val: vNul, color: '#f59e0b' },
+      { lbl: 'Abstención', val: abst, color: '#475569' },
+    ];
+    if (pend > 0) segs.push({ lbl: 'Pend. escrutar', val: pend, color: '#a855f7' });
+
+    const barHtml = segs.map(s =>
+      `<div style="width:${pct(s.val).toFixed(3)}%;background:${s.color}" title="${s.lbl}: ${fmtInt(s.val)} (${fmtPct(pct(s.val))})"></div>`
+    ).join('');
+
+    const itemsHtml = segs.map(s => `
+      <div class="census-item">
+        <span class="c-lbl"><span class="p-dot" style="background:${s.color}"></span>${s.lbl}</span>
+        <span><strong>${fmtInt(s.val)}</strong> <span style="color:var(--muted)">(${fmtPct(pct(s.val))})</span></span>
+      </div>
+    `).join('');
+
+    return `
+      <div class="census-card">
+        <div class="census-head">
+          <span style="text-transform:uppercase;font-weight:700;color:var(--muted);letter-spacing:0.03em">Cierre Completo del Censo (CER)</span>
+          <span><strong>${fmtInt(censo)}</strong> electores (100%)</span>
+        </div>
+        <div class="census-bar">${barHtml}</div>
+        <div class="census-grid">${itemsHtml}</div>
+      </div>
+    `;
+  }
+
+  function renderPartyHeader(titleText) {
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+        <span style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;font-weight:700">${titleText}</span>
+        <div class="base-toggle">
+          <button type="button" data-base="validos" class="${state.pctBase === 'validos' ? 'active' : ''}">% s/ válidos</button>
+          <button type="button" data-base="censo" class="${state.pctBase === 'censo' ? 'active' : ''}">% s/ censo</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindBaseToggle(box) {
+    box.querySelectorAll('[data-base]').forEach(btn => {
+      btn.onclick = () => {
+        state.pctBase = btn.dataset.base;
+        renderInspector(state.lastInspector.ent, state.lastInspector.level);
+      };
+    });
+  }
+
+  function partyLabelHtml(p) {
+    const full = (p.nombre || p.siglas || '').replace(/"/g, '&quot;');
+    const local = (p.siglas_local && p.siglas_local !== p.siglas) ? p.siglas_local : '';
+    const display = p.siglas_local || p.siglas;
+    return `<span class="party-label" title="${full}" data-ptip-name="${full}" data-ptip-siglas="${p.siglas || ''}" data-ptip-local="${local}">${display}</span>`;
+  }
+
+  function partyPctVal(p, censo) {
+    if (state.pctBase === 'censo' && censo > 0) {
+      return (p.votos / censo) * 100;
+    }
+    return p.porc;
+  }
+
+  // 4b. Inspector Panel
+  function renderInspector(ent, level) {
+    state.lastInspector = { ent, level };
+    const box = document.getElementById('inspector-panel');
+    if (level === 'espana' || !ent) {
+      const es = CORE.espana;
+      const censo = es.censo_noche || es.censo_ine;
+      const rows = es.congreso.slice(0, 13).map(p => {
+        const pv = partyPctVal(p, censo);
+        return `
+        <div class="party-row">
+          <div class="party-row-top">
+            <span class="party-name"><span class="p-dot" style="background:${p.color}"></span>${partyLabelHtml(p)}</span>
+            <span class="party-nums">
+              <span class="seat-pill">${p.escanos} esc. ${fmtDelta(p.delta_escanos)}</span>
+              <strong>${fmtPct(pv)}</strong>
+              <span style="color:var(--muted);font-size:0.75rem">${fmtInt(p.votos)}</span>
+            </span>
+          </div>
+          <div class="party-bar-bg"><div class="party-bar-fill" style="width:${Math.min(100, pv * 2.4)}%;background:${p.color}"></div></div>
+        </div>
+      `;
+      }).join('');
+
+      const senChips = es.senado.map(s => `
+        <span class="p-chip" data-ptip-name="${(s.nombre || s.siglas).replace(/"/g, '&quot;')}" data-ptip-siglas="${s.siglas}" style="cursor:help"><span class="p-dot" style="background:${s.color}"></span><strong>${s.siglas}</strong> ${s.escanos}</span>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="inspector-header">
+          <div>
+            <h2>España (Total Nacional)</h2>
+            <div class="inspector-sub">Congreso: 350 escaños · Senado electo: ${es.cargos_senado} senadores</div>
+          </div>
+        </div>
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini"><div class="lbl">Censo CER</div><div class="val">${(censo/1e6).toFixed(2)}M</div></div>
+          <div class="kpi-mini"><div class="lbl">Participación</div><div class="val">${fmtPct(es.participacion)}</div></div>
+          <div class="kpi-mini"><div class="lbl">Escrutado</div><div class="val">${fmtPct(es.porc_escrutado)}</div></div>
+        </div>
+        ${renderCensusClosure(es)}
+        ${renderPartyHeader('Congreso por candidaturas')}
+        ${rows}
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;font-weight:700">Senado (escaños electos)</div>
+          <div class="party-chips">${senChips}</div>
+        </div>
+      `;
+      bindBaseToggle(box);
+      return;
+    }
+
+    if (level === 'mun') {
+      const pParent = CORE.provincias[state.activeProv];
+      const censo = ent.censo_noche || ent.censo_escrutado;
+      const rows = (ent.partidos || []).map(p => {
+        const pv = partyPctVal(p, censo);
+        return `
+        <div class="party-row">
+          <div class="party-row-top">
+            <span class="party-name"><span class="p-dot" style="background:${p.color}"></span>${partyLabelHtml(p)}</span>
+            <span class="party-nums">
+              <strong>${fmtPct(pv)}</strong>
+              <span style="color:var(--muted);font-size:0.76rem">${fmtInt(p.votos)} votos</span>
+            </span>
+          </div>
+          <div class="party-bar-bg"><div class="party-bar-fill" style="width:${Math.min(100, pv * 1.5)}%;background:${p.color}"></div></div>
+        </div>
+      `;
+      }).join('');
+      box.innerHTML = `
+        <div class="inspector-header">
+          <div>
+            <h2>${ent.nombre}</h2>
+            <div class="inspector-sub">Municipio · Código INE ${ent.cod_mun} · ${pParent ? pParent.nombre : ''}</div>
+          </div>
+          <button class="btn" id="btn-back-prov-info">Ver provincia</button>
+        </div>
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini"><div class="lbl">Censo CER</div><div class="val">${fmtInt(censo)}</div></div>
+          <div class="kpi-mini"><div class="lbl">Participación</div><div class="val">${fmtPct(ent.participacion)}</div></div>
+          <div class="kpi-mini"><div class="lbl">Ganador</div><div class="val" style="color:${ent.color}">${ent.ganador}</div></div>
+        </div>
+        ${renderCensusClosure(ent)}
+        ${renderPartyHeader('Principales fuerzas en el municipio')}
+        ${rows}
+      `;
+      bindBaseToggle(box);
+      document.getElementById('btn-back-prov-info').onclick = () => renderInspector(pParent, 'prov');
+      return;
+    }
+
+    // CCAA o Provincia
+    const censo = ent.censo_noche || ent.censo_ine;
+    const rows = (ent.partidos || []).slice(0, 12).map(p => {
+      const pv = partyPctVal(p, censo);
+      return `
+      <div class="party-row">
+        <div class="party-row-top">
+          <span class="party-name"><span class="p-dot" style="background:${p.color}"></span>${partyLabelHtml(p)}</span>
+          <span class="party-nums">
+            ${p.escanos > 0 ? `<span class="seat-pill">${p.escanos} esc. ${fmtDelta(p.delta_escanos)}</span>` : ''}
+            <strong>${fmtPct(pv)}</strong>
+            <span style="color:var(--muted);font-size:0.75rem">${fmtInt(p.votos)}</span>
+          </span>
+        </div>
+        <div class="party-bar-bg"><div class="party-bar-fill" style="width:${Math.min(100, pv * 1.8)}%;background:${p.color}"></div></div>
+      </div>
+    `;
+    }).join('');
+
+    let ceraBlock = '';
+    if (level === 'prov' && ent.cera) {
+      const c = ent.cera;
+      ceraBlock = `
+        <div class="cera-box ${c.riesgo_cera}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:0.84rem;">Radar Último Escaño (CERA)</strong>
+            <span class="risk-badge risk-${c.riesgo_cera}">${c.riesgo_cera}</span>
+          </div>
+          <div style="font-size:0.81rem;line-height:1.5;">
+            Defiende: <strong style="color:${c.defensor_color}">${c.defensor_siglas}</strong> (escaño #${c.defensor_escanos})<br>
+            Aspirante: <strong style="color:${c.aspirante_color}">${c.aspirante_siglas}</strong> a solo <strong>${fmtInt(c.votos_faltantes)} votos</strong> (${c.pct_validos_faltante}% válidos)<br>
+            Referencia CERA 23-J 2023: <strong>${fmtInt(c.cera_neto_23j)}</strong> votos (Ratio: <strong>${c.ratio_sobre_cera_23j ?? '—'}</strong>)
+          </div>
+        </div>
+      `;
+    }
+
+    const drillBtn = (level === 'prov' && state.level !== 'mun')
+      ? `<button class="btn active" id="btn-drill-mun">Ver municipios</button>`
+      : (level === 'prov' ? `<button class="btn" id="btn-back-es">Volver a España</button>` : '');
+
+    box.innerHTML = `
+      <div class="inspector-header">
+        <div>
+          <h2>${ent.nombre}</h2>
+          <div class="inspector-sub">${level === 'prov' ? `Circunscripción · ${ent.nombre_ccaa}` : 'Comunidad Autónoma'} · ${ent.cargos} escaños</div>
+        </div>
+        ${drillBtn}
+      </div>
+      <div class="kpi-mini-grid">
+        <div class="kpi-mini"><div class="lbl">Censo CER</div><div class="val">${fmtInt(censo)}</div></div>
+        <div class="kpi-mini"><div class="lbl">Participación</div><div class="val">${fmtPct(ent.participacion)}</div></div>
+        <div class="kpi-mini"><div class="lbl">Escrutado</div><div class="val">${fmtPct(ent.porc_escrutado)}</div></div>
+      </div>
+      ${renderCensusClosure(ent)}
+      ${renderPartyHeader('Resultados por candidatura')}
+      ${rows}
+      ${ceraBlock}
+    `;
+
+    bindBaseToggle(box);
+    const bDrill = document.getElementById('btn-drill-mun');
+    if (bDrill) bDrill.onclick = () => enterProvinceMunicipalities(ent.cod_prov);
+    const bBack = document.getElementById('btn-back-es');
+    if (bBack) bBack.onclick = () => {
+      state.level = 'prov'; state.activeProv = null; state.zoomGalicia = false;
+      syncLevelButtons(); renderMap(); renderInspector(null, 'espana');
+    };
+  }
+
+  // 5. Render Radar CERA Module
+  function renderCeraModule() {
+    const data = CORE.radar_cera;
+    const crit = data.filter(r => r.riesgo_cera === 'CRÍTICO');
+    const alto = data.filter(r => r.riesgo_cera === 'ALTO');
+    const mod = data.filter(r => r.riesgo_cera === 'MODERADO');
+    const minProv = [...data].sort((a,b) => (a.votos_faltantes||9e9) - (b.votos_faltantes||9e9))[0];
+
+    document.getElementById('cera-kpis').innerHTML = `
+      <div class="cera-kpi-card">
+        <div class="k-lbl">Riesgo Crítico (ratio ≤ 0,45)</div>
+        <div class="k-val" style="color:#f87171">${crit.length} escaños</div>
+        <div class="k-sub">${crit.map(x => x.nombre).slice(0,4).join(', ')}...</div>
+      </div>
+      <div class="cera-kpi-card">
+        <div class="k-lbl">Riesgo Alto (ratio ≤ 1,00)</div>
+        <div class="k-val" style="color:#fbbf24">${alto.length} escaños</div>
+        <div class="k-sub">Margen inferior al total CERA 23-J</div>
+      </div>
+      <div class="cera-kpi-card">
+        <div class="k-lbl">Escaño más ajustado</div>
+        <div class="k-val" style="color:#38bdf8">${fmtInt(minProv.votos_faltantes)} votos</div>
+        <div class="k-sub">${minProv.nombre}: ${minProv.aspirante_siglas} → ${minProv.defensor_siglas}</div>
+      </div>
+      <div class="cera-kpi-card">
+        <div class="k-lbl">Galicia en alerta</div>
+        <div class="k-val" style="color:#60a5fa">${data.filter(r => GALICIA_PROVS.has(r.cod_prov) && (r.riesgo_cera === 'CRÍTICO' || r.riesgo_cera === 'ALTO')).length} / 4 prov.</div>
+        <div class="k-sub">A Coruña: BNG vs PSOE (1.619 votos)</div>
+      </div>
+    `;
+
+    renderCeraSim();
+    renderCeraTable();
+  }
+
+  function renderCeraSim() {
+    const pct = state.simPct;
+    document.getElementById('sim-pct-label').textContent = pct + '%';
+    const threshold = pct / 100;
+    const flipped = CORE.radar_cera.filter(r => r.ratio_sobre_cera_23j != null && r.ratio_sobre_cera_23j <= threshold);
+
+    const netDelta = {};
+    flipped.forEach(f => {
+      netDelta[f.defensor_siglas] = (netDelta[f.defensor_siglas] || 0) - 1;
+      netDelta[f.aspirante_siglas] = (netDelta[f.aspirante_siglas] || 0) + 1;
+    });
+
+    const netStr = Object.entries(netDelta)
+      .filter(([,v]) => v !== 0)
+      .sort((a,b) => b[1] - a[1])
+      .map(([k,v]) => `${k}: ${v > 0 ? '+'+v : v}`)
+      .join(' · ');
+
+    document.getElementById('sim-flip-summary').textContent =
+      flipped.length > 0 ? `${flipped.length} escaños volcarían (${netStr})` : 'Ningún escaño volcaría en este escenario';
+
+    document.getElementById('sim-flipped-list').innerHTML = flipped.map(f => `
+      <div class="p-chip" style="border-color:rgba(245,158,11,0.45)">
+        <strong>${f.nombre}</strong>:
+        <span style="color:${f.defensor_color}">${f.defensor_siglas}</span> →
+        <span style="color:${f.aspirante_color};font-weight:700">${f.aspirante_siglas}</span>
+        <span style="color:var(--muted);font-size:0.72rem">(${fmtInt(f.votos_faltantes)} v.)</span>
+      </div>
+    `).join('');
+  }
+
+  function renderCeraTable() {
+    let rows = [...CORE.radar_cera];
+    if (state.ceraFilterRisk === 'GALICIA') {
+      rows = rows.filter(r => GALICIA_PROVS.has(r.cod_prov));
+    } else if (state.ceraFilterRisk !== 'ALL') {
+      rows = rows.filter(r => r.riesgo_cera === state.ceraFilterRisk);
+    }
+    if (state.ceraFilterText) {
+      const q = state.ceraFilterText.toLowerCase();
+      rows = rows.filter(r =>
+        (r.nombre || '').toLowerCase().includes(q) ||
+        (r.defensor_siglas || '').toLowerCase().includes(q) ||
+        (r.aspirante_siglas || '').toLowerCase().includes(q) ||
+        (r.nombre_ccaa || '').toLowerCase().includes(q)
+      );
+    }
+
+    const k = state.ceraSortKey;
+    rows.sort((a, b) => {
+      const va = a[k] ?? (typeof a[k] === 'string' ? '' : 9e9);
+      const vb = b[k] ?? (typeof b[k] === 'string' ? '' : 9e9);
+      if (typeof va === 'string') return state.ceraSortAsc ? va.localeCompare(vb, 'es') : vb.localeCompare(va, 'es');
+      return state.ceraSortAsc ? va - vb : vb - va;
+    });
+
+    const tbody = document.getElementById('cera-tbody');
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.nombre}</strong><div style="font-size:0.72rem;color:var(--muted)">${r.nombre_ccaa}</div></td>
+        <td class="num">${r.cargos}</td>
+        <td><span class="p-dot" style="display:inline-block;background:${r.defensor_color};margin-right:6px"></span><strong>${r.defensor_siglas}</strong> <span style="color:var(--muted)">(#${r.defensor_escanos})</span></td>
+        <td><span class="p-dot" style="display:inline-block;background:${r.aspirante_color};margin-right:6px"></span><strong>${r.aspirante_siglas}</strong></td>
+        <td class="num"><strong>${fmtInt(r.votos_faltantes)}</strong></td>
+        <td class="num">${r.pct_validos_faltante != null ? r.pct_validos_faltante.toFixed(2).replace('.', ',') + '%' : '—'}</td>
+        <td class="num">${fmtInt(r.cera_neto_23j)}</td>
+        <td class="num"><strong>${r.ratio_sobre_cera_23j != null ? r.ratio_sobre_cera_23j.toFixed(3).replace('.', ',') : '—'}</strong></td>
+        <td><span class="risk-badge risk-${r.riesgo_cera}">${r.riesgo_cera}</span></td>
+        <td><button class="btn" data-goto-prov="${r.cod_prov}" style="padding:4px 9px;font-size:0.75rem">Ver mapa</button></td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-goto-prov]').forEach(btn => {
+      btn.onclick = () => {
+        switchTab('mapa');
+        enterProvinceMunicipalities(btn.dataset.gotoProv);
+      };
+    });
+  }
+
+  // 6. UI Events
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.module-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
+    if (tabId === 'mapa') setTimeout(renderMap, 30);
+  }
+
+  function syncLevelButtons() {
+    document.getElementById('btn-lvl-prov').classList.toggle('active', state.level === 'prov' && !state.zoomGalicia);
+    document.getElementById('btn-lvl-ccaa').classList.toggle('active', state.level === 'ccaa');
+    document.getElementById('btn-zoom-galicia').classList.toggle('active', state.level === 'prov' && state.zoomGalicia);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.onclick = () => switchTab(b.dataset.tab);
+  });
+
+  document.getElementById('btn-lvl-prov').onclick = () => {
+    state.level = 'prov'; state.activeProv = null; state.zoomGalicia = false;
+    document.getElementById('sel-jump-prov').value = '';
+    syncLevelButtons(); renderMap(); renderInspector(null, 'espana');
+  };
+  document.getElementById('btn-lvl-ccaa').onclick = () => {
+    state.level = 'ccaa'; state.activeProv = null; state.zoomGalicia = false;
+    document.getElementById('sel-jump-prov').value = '';
+    syncLevelButtons(); renderMap(); renderInspector(null, 'espana');
+  };
+  document.getElementById('btn-zoom-galicia').onclick = () => {
+    state.level = 'prov'; state.activeProv = null; state.zoomGalicia = true;
+    document.getElementById('sel-jump-prov').value = '';
+    syncLevelButtons(); renderMap(); renderInspector(CORE.ccaas['11'] || Object.values(CORE.ccaas).find(c => c.nombre.includes('Galicia')), 'ccaa');
+  };
+  document.getElementById('sel-color-mode').onchange = e => {
+    state.colorMode = e.target.value;
+    renderMap();
+  };
+  document.getElementById('sel-jump-prov').onchange = e => {
+    if (e.target.value) enterProvinceMunicipalities(e.target.value);
+  };
+
+  // Búsqueda de municipio dentro de la provincia activa
+  document.getElementById('inp-mun-search').oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    const pm = provMunCache[state.activeProv];
+    if (!pm) return;
+    const svg = d3.select('#map-svg');
+    if (!q) {
+      svg.selectAll('.geo-path').style('opacity', 1).classed('selected', false);
+      return;
+    }
+    let matches = 0, firstMatch = null;
+    svg.selectAll('.geo-path').each(function(f) {
+      const m = pm.municipios[f.properties.name];
+      const hit = m && m.nombre.toLowerCase().includes(q);
+      d3.select(this).style('opacity', hit ? 1 : 0.16).classed('selected', hit);
+      if (hit) {
+        matches++;
+        if (!firstMatch) firstMatch = m;
+      }
+    });
+    document.getElementById('mun-search-count').textContent = `${matches} coincidencia(s)`;
+    if (matches === 1 && firstMatch) renderInspector(firstMatch, 'mun');
+  };
+
+  // Eventos Radar CERA
+  document.querySelectorAll('[data-risk]').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('[data-risk]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.ceraFilterRisk = b.dataset.risk;
+      renderCeraTable();
+    };
+  });
+  document.getElementById('inp-cera-filter').oninput = e => {
+    state.ceraFilterText = e.target.value;
+    renderCeraTable();
+  };
+  document.querySelectorAll('th[data-sort]').forEach(th => {
+    th.onclick = () => {
+      const k = th.dataset.sort;
+      if (state.ceraSortKey === k) state.ceraSortAsc = !state.ceraSortAsc;
+      else { state.ceraSortKey = k; state.ceraSortAsc = true; }
+      renderCeraTable();
+    };
+  });
+  document.getElementById('sim-cera-slider').oninput = e => {
+    state.simPct = Number(e.target.value);
+    document.querySelectorAll('[data-preset]').forEach(x => x.classList.toggle('active', Number(x.dataset.preset) === state.simPct));
+    renderCeraSim();
+  };
+  document.querySelectorAll('[data-preset]').forEach(b => {
+    b.onclick = () => {
+      state.simPct = Number(b.dataset.preset);
+      document.getElementById('sim-cera-slider').value = state.simPct;
+      document.querySelectorAll('[data-preset]').forEach(x => x.classList.toggle('active', x === b));
+      renderCeraSim();
+    };
+  });
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('panel-mapa').classList.contains('active')) renderMap();
+  });
+
+  // Tooltip instantáneo con nombre oficial completo de cualquier candidatura
+  document.addEventListener('mousemove', e => {
+    const el = e.target.closest('[data-ptip-name]');
+    if (!el) return;
+    const tip = document.getElementById('tooltip');
+    const full = el.dataset.ptipName;
+    const sig = el.dataset.ptipSiglas;
+    const loc = el.dataset.ptipLocal;
+    let html = `<div style="font-weight:700;font-size:0.84rem">${full}</div>`;
+    if (loc && sig && loc !== sig) {
+      html += `<div style="color:var(--muted);font-size:0.74rem;margin-top:2px">Papeleta: <strong>${loc}</strong> · Agrupación estatal: <strong>${sig}</strong></div>`;
+    } else if (sig) {
+      html += `<div style="color:var(--muted);font-size:0.74rem;margin-top:2px">Siglas oficiales: <strong>${sig}</strong></div>`;
+    }
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    tip.style.left = Math.min(window.innerWidth - 310, e.clientX + 14) + 'px';
+    tip.style.top = Math.min(window.innerHeight - 100, e.clientY + 14) + 'px';
+  });
+  document.addEventListener('mouseout', e => {
+    if (e.target.closest && e.target.closest('[data-ptip-name]')) {
+      document.getElementById('tooltip').style.display = 'none';
+    }
+  });
+
+  // 7. SIMULADOR DE MODELOS DE REPARTO (Congreso)
+  const SIM_PRESETS = [
+    {
+      id: 'es_loreg',
+      label: '🇪🇸 España actual (LOREG — D\'Hondt, 52 prov., 3%)',
+      country: '🇪🇸 España (Referencia real 29-N)',
+      philosophy: 'Diseñado en 1977 para evitar la fragmentación parlamentaria y garantizar representación territorial a la España interior despoblada. Combina D\'Hondt con 52 provincias (mínimo 2 por provincia) y barrera del 3%: prima moderadamente a las dos primeras fuerzas y a los partidos territoriales concentrados, penalizando a terceras y cuartas fuerzas estatales dispersas.',
+      cfg: { formula: 'dhondt', geo: 'prov', provModel: 'loreg', seats: 350, thr: 3.0, thrScope: 'district', bonus: 0, customDiv: '1, 2, 3, 4, 5' }
+    },
+    {
+      id: 'pt_dhondt',
+      label: '🇵🇹 Portugal (D\'Hondt sin barrera ni mínimo provincial)',
+      country: '🇵🇹 Portugal (Proximidad ibérica)',
+      philosophy: 'Aplica exactamente la misma fórmula D\'Hondt por distritos que España, pero sin barrera legal del 3% y repartiendo los diputados de cada circunscripción de forma estrictamente proporcional al censo (sin mínimo fijo de 2). Permite aislar cuánto del sesgo español viene de D\'Hondt y cuánto del mínimo provincial.',
+      cfg: { formula: 'dhondt', geo: 'prov', provModel: 'pure', seats: 350, thr: 0.0, thrScope: 'district', bonus: 0, customDiv: '1, 2, 3, 4, 5' }
+    },
+    {
+      id: 'de_sl_prov',
+      label: '🇩🇪 Sainte-Laguë puro (Alemania / N. Zelanda — en 52 prov.)',
+      country: '🇩🇪 Alemania / 🇳🇿 Nueva Zelanda (Fórmula pura)',
+      philosophy: 'Usa divisores impares (1, 3, 5, 7...) para lograr la máxima neutralidad matemática entre partidos grandes y medianos. Aplicado sobre las mismas 52 provincias españolas, muestra el efecto puro de sustituir D\'Hondt sin tocar el mapa provincial.',
+      cfg: { formula: 'sainte_lague', geo: 'prov', provModel: 'loreg', seats: 350, thr: 3.0, thrScope: 'district', bonus: 0, customDiv: '1, 3, 5, 7, 9' }
+    },
+    {
+      id: 'se_sl_mod',
+      label: '🇸🇪 Suecia / Noruega (Sainte-Laguë mod. 1,4 · barrera 4%)',
+      country: '🇸🇪 Suecia / 🇳🇴 Noruega (Consenso nórdico)',
+      philosophy: 'Tradición escandinava de consenso: mantiene la proporcionalidad de Sainte-Laguë, pero eleva el primer divisor a 1,4 y fija una barrera del 4% para exigir un respaldo mínimo sólido antes del primer escaño, evitando la entrada de micro-partidos.',
+      cfg: { formula: 'sainte_lague_mod', geo: 'prov', provModel: 'min1', seats: 350, thr: 4.0, thrScope: 'national', bonus: 0, customDiv: '1.4, 3, 5, 7, 9' }
+    },
+    {
+      id: 'at_hare',
+      label: '🇦🇹 Austria / Italia (Cociente Hare — Restos Mayores)',
+      country: '🇦🇹 Austria / 🇮🇹 Italia (Cuotas y restos)',
+      philosophy: 'En vez de dividir por sucesiones, calcula el «precio exacto» de un escaño (Votos / Escaños). Asigna primero escaños enteros y reparte los sobrantes por mayores restos: es el sistema más intuitivo para el votante y tiende a favorecer a fuerzas medianas y pequeñas.',
+      cfg: { formula: 'hare', geo: 'prov', provModel: 'loreg', seats: 350, thr: 3.0, thrScope: 'district', bonus: 0, customDiv: '1, 2, 3, 4, 5' }
+    },
+    {
+      id: 'es_ccaa',
+      label: '🇪🇸 Reforma Autonómica (19 CCAA · D\'Hondt 3%)',
+      country: '🇪🇸 Propuesta de reforma autonómica española',
+      philosophy: 'Eleva la circunscripción de la provincia a la Comunidad Autónoma manteniendo el anclaje territorial descentralizado. Al aumentar el tamaño medio de cada distrito, reduce drásticamente los «votos perdidos» sin eliminar la pluralidad territorial.',
+      cfg: { formula: 'dhondt', geo: 'ccaa', provModel: 'loreg', seats: 350, thr: 3.0, thrScope: 'district', bonus: 0, customDiv: '1, 2, 3, 4, 5' }
+    },
+    {
+      id: 'nl_unica',
+      label: '🇳🇱 Países Bajos (Circunscripción Única Pura)',
+      country: '🇳🇱 Países Bajos (Proporcionalidad máxima)',
+      philosophy: '«Una persona, un voto, mismo valor viva donde viva». Todo el país actúa como un único distrito sin barrera artificial (basta con 1/350 ≈ 0,29%). Produce una fotografía casi exacta de la sociedad, a cambio de cámaras muy fragmentadas que exigen coaliciones amplias.',
+      cfg: { formula: 'dhondt', geo: 'national', provModel: 'pure', seats: 350, thr: 0.0, thrScope: 'national', bonus: 0, customDiv: '1, 2, 3, 4, 5' }
+    },
+    {
+      id: 'de_bundestag',
+      label: '🇩🇪 Alemania (Bundestag — Nacional 5% Sainte-Laguë)',
+      country: '🇩🇪 Alemania (Proporcionalidad con filtro anti-fragmentación)',
+      philosophy: 'Nacido tras la inestabilidad de Weimar: proporcionalidad casi exacta a escala estatal mediante Sainte-Laguë, pero con una barrera nacional estricta del 5% para impedir la fragmentación extrema. En España, una barrera estatal del 5% dejaría fuera a todos los partidos autonómicos y nacionalistas.',
+      cfg: { formula: 'sainte_lague', geo: 'national', provModel: 'pure', seats: 350, thr: 5.0, thrScope: 'national', bonus: 0, customDiv: '1, 3, 5, 7, 9' }
+    },
+    {
+      id: 'gr_bonus',
+      label: '🇬🇷 Grecia (Proporcionalidad Reforzada · +30 prima ganador)',
+      country: '🇬🇷 Grecia (Gobernabilidad reforzada)',
+      philosophy: 'Asume que el fin prioritario de unas elecciones es producir un gobierno estable. Reparte la cámara de forma proporcional (barrera 3%), pero concede una prima directa de escaños al partido más votado para acercarlo a la mayoría absoluta.',
+      cfg: { formula: 'dhondt', geo: 'prov', provModel: 'min1', seats: 350, thr: 3.0, thrScope: 'national', bonus: 30, customDiv: '1, 2, 3, 4, 5' }
+    },
+    {
+      id: 'uk_fptp',
+      label: '🇬🇧 Reino Unido (Sesgo Mayoritario — Winner-takes-all)',
+      country: '🇬🇧 Reino Unido / 🇺🇸 EE. UU. (Lógica mayoritaria)',
+      philosophy: 'Prioriza mayorías absolutas claras y rendición de cuentas de un solo partido por encima de la proporcionalidad. Simulado aquí a escala provincial: el partido más votado en cada provincia se lleva todos sus escaños, mostrando el enorme efecto amplificador del sistema mayoritario.',
+      cfg: { formula: 'fptp', geo: 'prov', provModel: 'loreg', seats: 350, thr: 0.0, thrScope: 'district', bonus: 0, customDiv: '1, 2, 3, 4, 5' }
+    },
+    {
+      id: 'adhoc',
+      label: '🛠️ Modelo Ad-Hoc (Laboratorio Personalizado)',
+      country: '🛠️ Diseño propio (Ad-Hoc)',
+      philosophy: 'Combina libremente fórmula matemática (o tu propia sucesión de divisores), circunscripción, modelo de reparto de diputados provinciales, tamaño del Congreso, barrera electoral y prima al ganador para explorar cómo cada palanca altera el hemiciclo.',
+      cfg: { formula: 'dhondt', geo: 'prov', provModel: 'min1', seats: 400, thr: 3.0, thrScope: 'district', bonus: 0, customDiv: '1, 1.5, 2, 2.5, 3' }
+    }
+  ];
+
+  // Datos base nacionales por agrupación (para Gallagher, costes y comparativa)
+  const NAT_PARTIES = {};
+  let NAT_PARTY_VOTES_TOTAL = 0;
+  let NAT_VALID_VOTES_TOTAL = 0;
+  Object.values(CORE.provincias).forEach(p => {
+    NAT_VALID_VOTES_TOTAL += (p.votos_validos || 0);
+    (p.partidos || []).forEach(pt => {
+      const k = pt.siglas;
+      if (!NAT_PARTIES[k]) {
+        NAT_PARTIES[k] = { siglas: k, nombre: pt.nombre || k, color: pt.color || '#64748b', votos: 0, realSeats: 0 };
+      }
+      NAT_PARTIES[k].votos += pt.votos;
+      NAT_PARTIES[k].realSeats += pt.escanos;
+      NAT_PARTY_VOTES_TOTAL += pt.votos;
+    });
+  });
+
+  const simState = {
+    presetId: 'es_loreg',
+    cfg: { ...SIM_PRESETS[0].cfg },
+    adhocOpen: false,
+    animScopeCode: '15', // A Coruña por defecto
+    animStep: 0,
+    animTimer: null,
+    lastSimResult: null
+  };
+
+  function parseDivisors(formula, customStr, seats) {
+    if (formula === 'dhondt') return Array.from({ length: seats }, (_, i) => i + 1);
+    if (formula === 'sainte_lague') return Array.from({ length: seats }, (_, i) => 2 * i + 1);
+    if (formula === 'sainte_lague_mod') return Array.from({ length: seats }, (_, i) => (i === 0 ? 1.4 : 2 * i + 1));
+    if (formula === 'imperiali') return Array.from({ length: seats }, (_, i) => i + 2);
+    if (formula === 'custom_div') {
+      const parsed = (customStr || '').split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
+      const base = parsed.length > 0 ? parsed : [1, 2, 3];
+      const out = [...base];
+      const step = out.length >= 2 ? Math.max(0.1, out[out.length - 1] - out[out.length - 2]) : 1;
+      while (out.length < seats) out.push(Number((out[out.length - 1] + step).toFixed(2)));
+      return out.slice(0, seats);
+    }
+    return Array.from({ length: seats }, (_, i) => i + 1);
+  }
+
+  function apportionByCensus(items, totalSeats, fixedMin, ceutaMelillaFixed) {
+    const out = {};
+    let remaining = totalSeats;
+    const variableItems = [];
+
+    items.forEach(it => {
+      if (ceutaMelillaFixed && (it.code === '51' || it.code === '52')) {
+        out[it.code] = 1;
+        remaining -= 1;
+      } else {
+        out[it.code] = fixedMin;
+        remaining -= fixedMin;
+        variableItems.push(it);
+      }
+    });
+
+    if (remaining <= 0) return out;
+    const totalCensus = variableItems.reduce((acc, it) => acc + (it.censo || 1), 0);
+    const quota = totalCensus / remaining;
+    const rems = [];
+    let assigned = 0;
+
+    variableItems.forEach(it => {
+      const exact = (it.censo || 1) / quota;
+      const whole = Math.floor(exact);
+      out[it.code] += whole;
+      assigned += whole;
+      rems.push({ code: it.code, rem: exact - whole, censo: it.censo || 1 });
+    });
+
+    rems.sort((a, b) => b.rem - a.rem || b.censo - a.censo);
+    for (let i = 0; i < Math.max(0, remaining - assigned); i++) {
+      out[rems[i].code] += 1;
+    }
+    return out;
+  }
+
+  function allocateDistrict(parties, seats, validVotes, cfg, nationalEligibleSet) {
+    if (seats <= 0) return { seatCounts: {}, steps: [], runnerUp: null, mode: cfg.formula, divisors: [], quota: null };
+
+    // Agrupar votos por siglas estatales dentro de la circunscripción
+    const aggMap = {};
+    parties.forEach(p => {
+      const k = p.siglas;
+      if (!aggMap[k]) aggMap[k] = { siglas: k, siglas_local: p.siglas_local || k, nombre: p.nombre || k, color: p.color || '#64748b', votos: 0 };
+      aggMap[k].votos += p.votos;
+    });
+    const list = Object.values(aggMap).sort((a, b) => b.votos - a.votos);
+
+    const minDistVotes = validVotes * (cfg.thr / 100);
+    const eligible = list.filter(p => {
+      if (p.votos <= 0) return false;
+      if (cfg.thrScope === 'national') return nationalEligibleSet.has(p.siglas);
+      return p.votos >= minDistVotes;
+    });
+
+    const seatCounts = {};
+    const steps = [];
+    if (eligible.length === 0) return { seatCounts, steps, runnerUp: null, mode: cfg.formula, divisors: [], quota: null, list };
+
+    if (cfg.formula === 'fptp') {
+      const w = eligible[0];
+      seatCounts[w.siglas] = seats;
+      for (let i = 1; i <= seats; i++) {
+        steps.push({ seatNum: i, party: w, value: w.votos, divisor: null, phase: 'mayoritario', note: `Gana la circunscripción (${fmtInt(w.votos)} votos)` });
+      }
+      const ru = eligible[1] ? { party: eligible[1], value: eligible[1].votos } : null;
+      return { seatCounts, steps, runnerUp: ru, mode: 'fptp', divisors: [], quota: null, list: eligible };
+    }
+
+    if (cfg.formula === 'hare' || cfg.formula === 'droop') {
+      const totElig = eligible.reduce((a, p) => a + p.votos, 0);
+      const quota = cfg.formula === 'hare' ? (totElig / seats) : (Math.floor(totElig / (seats + 1)) + 1);
+      const rows = eligible.map(p => {
+        const whole = Math.floor(p.votos / quota);
+        const rem = p.votos - whole * quota;
+        seatCounts[p.siglas] = whole;
+        return { party: p, whole, rem };
+      });
+      let sNum = 1;
+      // Fase 1: cuotas enteras
+      rows.forEach(r => {
+        for (let i = 0; i < r.whole && sNum <= seats; i++) {
+          steps.push({
+            seatNum: sNum++,
+            party: r.party,
+            value: quota,
+            divisor: i + 1,
+            phase: 'cuota',
+            note: `Cuota entera #${i + 1} (cuota = ${fmtInt(Math.round(quota))} votos)`
+          });
+        }
+      });
+      // Fase 2: restos mayores
+      const sortedRems = [...rows].sort((a, b) => b.rem - a.rem || b.party.votos - a.party.votos);
+      let remIdx = 0;
+      while (sNum <= seats && remIdx < sortedRems.length) {
+        const r = sortedRems[remIdx++];
+        seatCounts[r.party.siglas] = (seatCounts[r.party.siglas] || 0) + 1;
+        steps.push({
+          seatNum: sNum++,
+          party: r.party,
+          value: r.rem,
+          divisor: 'Resto',
+          phase: 'resto',
+          note: `Mayor resto sobrante (${fmtInt(Math.round(r.rem))} votos)`
+        });
+      }
+      const ru = sortedRems[remIdx] ? { party: sortedRems[remIdx].party, value: sortedRems[remIdx].rem, phase: 'resto' } : null;
+      return { seatCounts, steps, runnerUp: ru, mode: cfg.formula, divisors: [], quota, quotaRows: rows, list: eligible };
+    }
+
+    // Métodos de divisores (D'Hondt, Sainte-Laguë, mod, Imperiali, custom)
+    const divisors = parseDivisors(cfg.formula, cfg.customDiv, seats);
+    const allCells = [];
+    eligible.forEach(p => {
+      divisors.forEach((d, idx) => {
+        allCells.push({ party: p, divIdx: idx, divisor: d, value: p.votos / d, votos: p.votos });
+      });
+    });
+    allCells.sort((a, b) => b.value - a.value || b.votos - a.votos);
+
+    for (let i = 0; i < Math.min(seats, allCells.length); i++) {
+      const c = allCells[i];
+      seatCounts[c.party.siglas] = (seatCounts[c.party.siglas] || 0) + 1;
+      steps.push({
+        seatNum: i + 1,
+        party: c.party,
+        value: c.value,
+        divisor: c.divisor,
+        divIdx: c.divIdx,
+        phase: 'divisor',
+        note: `Cociente ${fmtInt(Math.round(c.value))} (${fmtInt(c.votos)} ÷ ${c.divisor})`
+      });
+    }
+    const runnerUp = allCells[seats] || null;
+    return { seatCounts, steps, runnerUp, mode: 'divisor', divisors, quota: null, list: eligible };
+  }
+
+  function runFullSimulation(cfg) {
+    const baseSeats = Math.max(50, cfg.seats - cfg.bonus);
+    const natThrVotes = NAT_VALID_VOTES_TOTAL * (cfg.thr / 100);
+    const nationalEligibleSet = new Set(
+      Object.values(NAT_PARTIES).filter(p => p.votos >= natThrVotes).map(p => p.siglas)
+    );
+
+    const districtResults = {};
+    const totalSeatsByParty = {};
+
+    if (cfg.geo === 'national') {
+      const partiesArr = Object.values(NAT_PARTIES);
+      const r = allocateDistrict(partiesArr, baseSeats, NAT_VALID_VOTES_TOTAL, cfg, nationalEligibleSet);
+      districtResults['ES'] = { code: 'ES', nombre: 'España (Circunscripción Única)', seats: baseSeats, ...r };
+      Object.entries(r.seatCounts).forEach(([k, v]) => { totalSeatsByParty[k] = (totalSeatsByParty[k] || 0) + v; });
+    } else if (cfg.geo === 'ccaa') {
+      const ccaaList = Object.values(CORE.ccaas);
+      let seatMap = {};
+      if (baseSeats === 350) {
+        ccaaList.forEach(c => { seatMap[c.cod_ccaa] = c.cargos; });
+      } else {
+        seatMap = apportionByCensus(ccaaList.map(c => ({ code: c.cod_ccaa, censo: c.censo_noche })), baseSeats, 1, false);
+      }
+      ccaaList.forEach(c => {
+        const r = allocateDistrict(c.partidos || [], seatMap[c.cod_ccaa], c.votos_validos, cfg, nationalEligibleSet);
+        districtResults[c.cod_ccaa] = { code: c.cod_ccaa, nombre: c.nombre, seats: seatMap[c.cod_ccaa], ...r };
+        Object.entries(r.seatCounts).forEach(([k, v]) => { totalSeatsByParty[k] = (totalSeatsByParty[k] || 0) + v; });
+      });
+    } else {
+      // 52 Provincias
+      const provList = Object.values(CORE.provincias);
+      let seatMap = {};
+      if (cfg.provModel === 'loreg' && baseSeats === 350) {
+        provList.forEach(p => { seatMap[p.cod_prov] = p.cargos; });
+      } else if (cfg.provModel === 'loreg') {
+        seatMap = apportionByCensus(provList.map(p => ({ code: p.cod_prov, censo: p.censo_noche })), baseSeats, 2, true);
+      } else if (cfg.provModel === 'min1') {
+        seatMap = apportionByCensus(provList.map(p => ({ code: p.cod_prov, censo: p.censo_noche })), baseSeats, 1, true);
+      } else if (cfg.provModel === 'min3') {
+        seatMap = apportionByCensus(provList.map(p => ({ code: p.cod_prov, censo: p.censo_noche })), baseSeats, 3, true);
+      } else {
+        // pure proportional by census (Portugal style)
+        seatMap = apportionByCensus(provList.map(p => ({ code: p.cod_prov, censo: p.censo_noche })), baseSeats, 0, false);
+      }
+      provList.forEach(p => {
+        const r = allocateDistrict(p.partidos || [], seatMap[p.cod_prov] || 0, p.votos_validos, cfg, nationalEligibleSet);
+        districtResults[p.cod_prov] = { code: p.cod_prov, nombre: p.nombre, seats: seatMap[p.cod_prov] || 0, ...r };
+        Object.entries(r.seatCounts).forEach(([k, v]) => { totalSeatsByParty[k] = (totalSeatsByParty[k] || 0) + v; });
+      });
+    }
+
+    // Prima al ganador (estilo Grecia)
+    let bonusWinner = null;
+    if (cfg.bonus > 0) {
+      const topParty = Object.values(NAT_PARTIES).sort((a, b) => b.votos - a.votos)[0];
+      if (topParty) {
+        bonusWinner = topParty.siglas;
+        totalSeatsByParty[bonusWinner] = (totalSeatsByParty[bonusWinner] || 0) + cfg.bonus;
+      }
+    }
+
+    const totalAssigned = Object.values(totalSeatsByParty).reduce((a, b) => a + b, 0) || 1;
+
+    // Métricas politológicas
+    let sumSq = 0, sumAbs = 0, sumSeatSq = 0, wastedVotes = 0;
+    const allKeys = new Set([...Object.keys(NAT_PARTIES), ...Object.keys(totalSeatsByParty)]);
+    allKeys.forEach(k => {
+      const v = NAT_PARTIES[k]?.votos || 0;
+      const s = totalSeatsByParty[k] || 0;
+      const vp = (v / NAT_PARTY_VOTES_TOTAL) * 100;
+      const sp = (s / totalAssigned) * 100;
+      sumSq += (vp - sp) ** 2;
+      sumAbs += Math.abs(vp - sp);
+      if (s > 0) sumSeatSq += (s / totalAssigned) ** 2;
+      else wastedVotes += v;
+    });
+
+    return {
+      totalSeats: totalAssigned,
+      majority: Math.floor(totalAssigned / 2) + 1,
+      seatsByParty: totalSeatsByParty,
+      districtResults,
+      bonusWinner,
+      gallagher: Math.sqrt(0.5 * sumSq),
+      loosemoreHanby: 0.5 * sumAbs,
+      enpp: sumSeatSq > 0 ? 1 / sumSeatSq : 0,
+      partiesIn: Object.values(totalSeatsByParty).filter(v => v > 0).length,
+      wastedPct: (wastedVotes / NAT_PARTY_VOTES_TOTAL) * 100
+    };
+  }
+
+  const FORMULA_PEDAGOGY = {
+    dhondt: {
+      title: '¿Cómo funciona la fórmula D\'Hondt? (Divisores 1, 2, 3, 4...)',
+      oneliner: 'Cada vez que un partido gana un escaño, sus votos se dividen entre el número de escaños que ya tiene + 1, para hacer más difícil que se lleve el siguiente.',
+      steps: [
+        'Se descartan los partidos que no superen la barrera electoral (en España, el 3% de votos válidos en la provincia).',
+        'Se divide el total de votos de cada partido por 1, 2, 3, 4... hasta el número de escaños de la provincia (es la tabla que ves debajo).',
+        'Se eligen los cocientes más altos de toda la tabla uno por uno hasta repartir todos los escaños.'
+      ],
+      effect: 'Al dividir el 2.º escaño solo entre 2 (y no entre 3), un partido grande mantiene cocientes altos y tiende a llevarse los últimos escaños frente a partidos medianos o pequeños. Cuantos menos escaños reparta una provincia, más fuerte es este efecto.'
+    },
+    sainte_lague: {
+      title: '¿Cómo funciona Sainte-Laguë puro? (Divisores impares 1, 3, 5, 7...)',
+      oneliner: 'Funciona igual que D\'Hondt, pero castiga mucho más el repetir escaño: tras ganar el primero, los votos del partido se dividen entre 3 en lugar de entre 2.',
+      steps: [
+        'Se construye la tabla dividiendo los votos de cada partido elegible entre los números impares: 1, 3, 5, 7, 9...',
+        'Se asignan los escaños a los cocientes más altos de la tabla, paso a paso.',
+        'El salto de ÷1 a ÷3 hace que el segundo escaño de un partido grande compita en igualdad real con el primer escaño de un partido mediano.'
+      ],
+      effect: 'Es el estándar de referencia en ciencia política por su neutralidad: ni premia a los grandes ni infla artificialmente a los pequeños. Reduce drásticamente el Índice de Gallagher.'
+    },
+    sainte_lague_mod: {
+      title: '¿Cómo funciona Sainte-Laguë modificado? (Divisores 1,4 · 3 · 5 · 7...)',
+      oneliner: 'Es la versión nórdica de Sainte-Laguë: exige un poco más de esfuerzo para conseguir el primer escaño (dividiendo entre 1,4 en vez de 1).',
+      steps: [
+        'El primer cociente de cada partido se divide entre 1,4 (en lugar de 1), elevando el listón de entrada.',
+        'A partir del segundo escaño se divide por impares normales: 3, 5, 7, 9...',
+        'Se asignan los escaños a los cocientes más altos de toda la tabla.'
+      ],
+      effect: 'Equilibrio diseñado en Suecia y Noruega: frena a los partidos diminutos sin regalar tanta ventaja a los dos grandes como hace D\'Hondt.'
+    },
+    imperiali: {
+      title: '¿Cómo funciona Imperiali? (Divisores 2, 3, 4, 5...)',
+      oneliner: 'Una versión aún más favorable a los partidos grandes que D\'Hondt: empieza dividiendo entre 2 en lugar de 1.',
+      steps: [
+        'Se dividen los votos de cada partido por 2, 3, 4, 5...',
+        'Como la diferencia relativa entre ÷2 y ÷3 es menor que entre ÷1 y ÷2, el partido más votado conserva ventaja durante varias rondas.',
+        'Se adjudican los escaños a los cocientes más altos.'
+      ],
+      effect: 'Acentúa el sesgo mayoritario: concentra más escaños en la primera y segunda fuerza y dificulta la entrada de partidos pequeños.'
+    },
+    hare: {
+      title: '¿Cómo funciona el Cociente Hare? (Cuota y Restos Mayores)',
+      oneliner: 'Calcula el «precio exacto» de un escaño (Votos ÷ Escaños): primero cada partido compra los escaños enteros que puede pagar y luego los sobrantes van a quienes se quedaron más cerca.',
+      steps: [
+        'Se calcula la cuota Hare: Q = Total de votos elegibles ÷ Escaños de la provincia.',
+        'Fase 1 (Enteros): cada partido recibe tantos escaños como veces enteras quepa la cuota Q en sus votos.',
+        'Fase 2 (Restos mayores): los escaños que sobran se entregan a los partidos que tengan el mayor «resto» de votos sin gastar.'
+      ],
+      effect: 'Es el método más intuitivo para el ciudadano y suele beneficiar a partidos medianos y pequeños gracias a la fase de restos mayores.'
+    },
+    droop: {
+      title: '¿Cómo funciona el Cociente Droop? (Cuota más baja + Restos)',
+      oneliner: 'Igual que Hare, pero abarata ligeramente el «precio» del escaño dividiendo entre (Escaños + 1) en lugar de Escaños.',
+      steps: [
+        'Se calcula la cuota Droop: Q = entero(Votos elegibles ÷ (Escaños + 1)) + 1.',
+        'Fase 1: cada partido se lleva tantos escaños como cuotas enteras alcance.',
+        'Fase 2: los pocos escaños sobrantes se reparten por mayores restos.'
+      ],
+      effect: 'Al bajar la cuota, se reparten más escaños en la Fase 1 y quedan menos para los restos, favoreciendo ligeramente a los partidos más votados frente a Hare.'
+    },
+    fptp: {
+      title: '¿Cómo funciona el sistema Mayoritario? (Winner-takes-all)',
+      oneliner: 'El que gana en la circunscripción, aunque sea por un solo voto de diferencia, se lleva todos los escaños en juego.',
+      steps: [
+        'Se ordenan los partidos por número de votos en la circunscripción.',
+        'El partido en primera posición obtiene el 100% de los escaños del territorio.',
+        'El resto de candidaturas obtiene 0 escaños en esa circunscripción.'
+      ],
+      effect: 'Fabrica mayorías parlamentarias muy amplias y gobiernos estables, pero genera una desproporcionalidad enorme (Índice de Gallagher altísimo) y deja muchos votos sin representación.'
+    },
+    custom_div: {
+      title: '¿Cómo funciona tu secuencia de divisores personalizada?',
+      oneliner: 'Divide los votos de cada partido por los números que tú elijas y adjudica los escaños a los cocientes más altos.',
+      steps: [
+        'Cada columna de la tabla divide los votos del partido por el divisor que has escrito.',
+        'Si los divisores crecen despacio (ej. 1, 1.5, 2, 2.5) favoreces a los partidos grandes; si crecen rápido (ej. 1, 3, 5, 7 o 1, 2, 4, 8) favoreces a los pequeños.',
+        'Se eligen los cocientes más altos de toda la matriz hasta cubrir los escaños.'
+      ],
+      effect: 'Te permite experimentar matemáticamente con el grado exacto de proporcionalidad o prima al ganador que quieras.'
+    }
+  };
+
+  function renderPedagogyBox(formula) {
+    const info = FORMULA_PEDAGOGY[formula] || FORMULA_PEDAGOGY.dhondt;
+    const box = document.getElementById('sim-pedagogy-box');
+    const wasOpen = box.dataset.glossaryOpen === '1';
+    box.innerHTML = `
+      <h4>
+        <span>📘 ${info.title}</span>
+        <button type="button" class="btn" id="btn-toggle-glossary" style="padding:3px 9px;font-size:0.73rem">
+          ${wasOpen ? 'Ocultar glosario rápido' : 'Ver guía rápida de fórmulas y métricas'}
+        </button>
+      </h4>
+      <p style="color:#f1f5f9;font-weight:500;">${info.oneliner}</p>
+      <ul>${info.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+      <div style="color:#94a3b8;font-size:0.79rem;"><strong style="color:#cbd5e1">Efecto práctico:</strong> ${info.effect}</div>
+      <div class="glossary-grid" id="pedagogy-glossary" style="display:${wasOpen ? 'grid' : 'none'}">
+        <div class="glossary-item">
+          <strong>Índice de Gallagher (LSq)</strong>
+          Mide la distancia entre el % de votos y el % de escaños. <strong>0</strong> sería proporcionalidad perfecta; entre <strong>1 y 3</strong> es muy proporcional (Países Bajos, Suecia); en España ronda <strong>4–6</strong>; por encima de <strong>15</strong> es típico de sistemas mayoritarios (Reino Unido).
+        </div>
+        <div class="glossary-item">
+          <strong>Mínimo provincial vs. D'Hondt</strong>
+          En España cada provincia tiene un mínimo de 2 diputados (Ceuta y Melilla 1). Como Soria o Teruel eligen 2–3 escaños y Madrid 37, el tamaño de la circunscripción influye a menudo <em>más</em> que la propia fórmula D'Hondt.
+        </div>
+        <div class="glossary-item">
+          <strong>Divisores vs. Cuotas (Hare/Droop)</strong>
+          Los métodos de <em>divisores</em> (D'Hondt, Sainte-Laguë) asignan escaños uno a uno buscando el cociente más alto. Los de <em>cuotas</em> (Hare, Droop) calculan primero cuántos votos cuesta un escaño y luego reparten los sobrantes por restos.
+        </div>
+        <div class="glossary-item">
+          <strong>Número Efectivo de Partidos (Ns)</strong>
+          Resume en un solo número cómo de fragmentado está el parlamento ponderando el tamaño de cada partido: <strong>2,0</strong> equivale a bipartidismo perfecto; <strong>4–5</strong> indica un parlamento multipartidista.
+        </div>
+      </div>
+    `;
+    document.getElementById('btn-toggle-glossary').onclick = () => {
+      const open = box.dataset.glossaryOpen === '1';
+      box.dataset.glossaryOpen = open ? '0' : '1';
+      document.getElementById('pedagogy-glossary').style.display = open ? 'none' : 'grid';
+      document.getElementById('btn-toggle-glossary').textContent = open ? 'Ver guía rápida de fórmulas y métricas' : 'Ocultar glosario rápido';
+    };
+  }
+
+  function renderSimulator() {
+    const preset = SIM_PRESETS.find(p => p.id === simState.presetId) || SIM_PRESETS[0];
+    const cfg = simState.cfg;
+    renderPedagogyBox(cfg.formula);
+
+    // Philosophy card
+    const bonusNote = cfg.bonus > 0 ? ` · Prima ganador: +${cfg.bonus} esc.` : '';
+    const thrNote = cfg.thr > 0 ? `Barrera ${cfg.thr.toString().replace('.', ',')}% (${cfg.thrScope === 'national' ? 'estatal' : 'circ.'})` : 'Sin barrera legal';
+    document.getElementById('sim-philosophy-card').innerHTML = `
+      <div class="ph-country">${preset.country}</div>
+      <p>${preset.philosophy}</p>
+      <div style="margin-top:8px;font-size:0.74rem;color:var(--muted);">
+        Configuración activa: <strong style="color:var(--text)">${cfg.seats} escaños</strong> · ${thrNote}${bonusNote}
+      </div>
+    `;
+
+    const res = runFullSimulation(cfg);
+    simState.lastSimResult = res;
+
+    // Métricas
+    const galDiff = res.gallagher - 4.97;
+    const galColor = res.gallagher < 3.5 ? '#34d399' : (res.gallagher < 6 ? '#38bdf8' : (res.gallagher < 12 ? '#fbbf24' : '#f87171'));
+    document.getElementById('sim-metrics-grid').innerHTML = `
+      <div class="sim-metric">
+        <div class="m-lbl">Índice Gallagher (LSq)</div>
+        <div class="m-val" style="color:${galColor}">${res.gallagher.toFixed(2).replace('.', ',')}</div>
+        <div class="m-sub">${galDiff === 0 ? 'Igual al 29-N' : (galDiff < 0 ? `${galDiff.toFixed(2).replace('.', ',')} (más prop.)` : `+${galDiff.toFixed(2).replace('.', ',')} (menos prop.)`)}</div>
+      </div>
+      <div class="sim-metric">
+        <div class="m-lbl">Loosemore-Hanby</div>
+        <div class="m-val">${res.loosemoreHanby.toFixed(1).replace('.', ',')}%</div>
+        <div class="m-sub">Desviación total escaños/votos</div>
+      </div>
+      <div class="sim-metric">
+        <div class="m-lbl">Partidos / Nº Efectivo</div>
+        <div class="m-val">${res.partiesIn} <span style="font-size:0.85rem;color:var(--muted)">(Ns ${res.enpp.toFixed(2).replace('.', ',')})</span></div>
+        <div class="m-sub">Real 29-N: 13 partidos</div>
+      </div>
+      <div class="sim-metric">
+        <div class="m-lbl">Votos sin escaño</div>
+        <div class="m-val">${res.wastedPct.toFixed(2).replace('.', ',')}%</div>
+        <div class="m-sub">Sobre votos a candidaturas</div>
+      </div>
+    `;
+
+    // Barras comparativas
+    const rows = Object.values(NAT_PARTIES)
+      .map(p => ({
+        ...p,
+        simSeats: res.seatsByParty[p.siglas] || 0,
+        diff: (res.seatsByParty[p.siglas] || 0) - p.realSeats
+      }))
+      .filter(p => p.simSeats > 0 || p.realSeats > 0)
+      .sort((a, b) => b.simSeats - a.simSeats || b.votos - a.votos);
+
+    document.getElementById('sim-bar-label').textContent = `Reparto simulado (${res.totalSeats} escaños)${res.bonusWinner ? ` · incluye +${cfg.bonus} prima a ${res.bonusWinner}` : ''}`;
+    document.getElementById('sim-maj-label').textContent = `Mayoría absoluta: ${res.majority}`;
+
+    document.getElementById('sim-seat-bar').innerHTML =
+      rows.filter(r => r.simSeats > 0).map(r =>
+        `<div class="seat-seg" style="width:${(r.simSeats / res.totalSeats) * 100}%;background:${r.color}" title="${r.siglas}: ${r.simSeats} escaños (${((r.simSeats/res.totalSeats)*100).toFixed(1)}%)"></div>`
+      ).join('') + '<div class="majority-line"></div>';
+
+    const realRows = [...rows].filter(r => r.realSeats > 0).sort((a, b) => b.realSeats - a.realSeats);
+    document.getElementById('sim-real-bar').innerHTML =
+      realRows.map(r =>
+        `<div class="seat-seg" style="width:${(r.realSeats / 350) * 100}%;background:${r.color}" title="Real 29-N · ${r.siglas}: ${r.realSeats} escaños"></div>`
+      ).join('') + '<div class="majority-line"></div>';
+
+    // Tabla comparativa
+    document.getElementById('sim-results-tbody').innerHTML = rows.map(r => {
+      const vp = (r.votos / NAT_PARTY_VOTES_TOTAL) * 100;
+      const sp = (r.simSeats / res.totalSeats) * 100;
+      const cost = r.simSeats > 0 ? fmtInt(Math.round(r.votos / r.simSeats)) : '—';
+      return `
+        <tr>
+          <td><span class="p-dot" style="display:inline-block;background:${r.color};margin-right:7px"></span><span class="party-label" data-ptip-name="${r.nombre.replace(/"/g, '&quot;')}" data-ptip-siglas="${r.siglas}"><strong>${r.siglas}</strong></span></td>
+          <td class="num">${fmtInt(r.votos)}</td>
+          <td class="num">${fmtPct(vp)}</td>
+          <td class="num" style="color:var(--muted)">${r.realSeats}</td>
+          <td class="num"><strong>${r.simSeats}</strong></td>
+          <td class="num">${fmtDelta(r.diff)}</td>
+          <td class="num">${fmtPct(sp)}</td>
+          <td class="num" style="color:var(--muted)">${cost}</td>
+        </tr>
+      `;
+    }).join('');
+
+    // Actualizar selector de circunscripción del animador
+    populateAnimScopes(res);
+  }
+
+  function populateAnimScopes(res) {
+    const sel = document.getElementById('anim-scope-select');
+    const prev = sel.value || simState.animScopeCode;
+    const entries = Object.values(res.districtResults).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    sel.innerHTML = '';
+    entries.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d.code;
+      opt.textContent = `${d.nombre} (${d.seats} esc.)`;
+      sel.appendChild(opt);
+    });
+    if (res.districtResults[prev]) {
+      sel.value = prev;
+      simState.animScopeCode = prev;
+    } else if (res.districtResults['15']) {
+      sel.value = '15';
+      simState.animScopeCode = '15';
+    } else if (entries.length > 0) {
+      sel.value = entries[0].code;
+      simState.animScopeCode = entries[0].code;
+    }
+    stopAnim();
+    const dist = res.districtResults[simState.animScopeCode];
+    simState.animStep = dist ? Math.min(dist.steps.length, 1) : 0;
+    renderAnimFrame();
+  }
+
+  function stopAnim() {
+    if (simState.animTimer) {
+      clearInterval(simState.animTimer);
+      simState.animTimer = null;
+    }
+    const btn = document.getElementById('anim-btn-play');
+    if (btn) btn.textContent = '▶ Reproducir';
+  }
+
+  function renderAnimFrame() {
+    const res = simState.lastSimResult;
+    if (!res) return;
+    const dist = res.districtResults[simState.animScopeCode];
+    if (!dist) return;
+
+    const total = dist.steps.length;
+    const step = Math.max(0, Math.min(total, simState.animStep));
+    const currentObj = step > 0 ? dist.steps[step - 1] : null;
+
+    document.getElementById('anim-subtitle').textContent =
+      `${dist.nombre} (${dist.seats} escaños) · Paso ${step} de ${total} · Fórmula: ${simState.cfg.formula.toUpperCase()}`;
+
+    // Narración pedagógica
+    const nar = document.getElementById('anim-narration');
+    if (step === 0) {
+      nar.innerHTML = `<span>Pulsa <strong>▶ Reproducir</strong> o <strong>Paso ▶</strong> para ver cómo se adjudican uno a uno los ${dist.seats} escaños de <strong>${dist.nombre}</strong>.</span>`;
+    } else {
+      let extra = '';
+      if (step === total && dist.runnerUp) {
+        extra = `<span style="color:#fcd34d;font-size:0.8rem">Primer aspirante fuera: <strong>${dist.runnerUp.party.siglas_local || dist.runnerUp.party.siglas}</strong> (${fmtInt(Math.round(dist.runnerUp.value))})</span>`;
+      }
+      nar.innerHTML = `
+        <span>
+          <strong>Escaño #${step}${step === total ? ' (Último)' : ''}:</strong>
+          <span class="p-dot" style="display:inline-block;background:${currentObj.party.color};margin:0 5px"></span>
+          <strong style="color:${currentObj.party.color}">${currentObj.party.siglas_local || currentObj.party.siglas}</strong>
+          — ${currentObj.note}
+        </span>
+        ${extra}
+      `;
+    }
+
+    // Slots de escaños animados
+    const slotsEl = document.getElementById('anim-seat-slots');
+    const maxSlotsShow = Math.min(total, 60);
+    let slotsHtml = '';
+    for (let i = 1; i <= maxSlotsShow; i++) {
+      if (i <= step) {
+        const s = dist.steps[i - 1];
+        const cls = 'seat-slot filled' + (i === step ? ' current' : '');
+        slotsHtml += `<div class="${cls}" style="background:${s.party.color};border-color:${s.party.color}">#${i} ${s.party.siglas}</div>`;
+      } else {
+        slotsHtml += `<div class="seat-slot">#${i} ···</div>`;
+      }
+    }
+    if (total > maxSlotsShow) {
+      slotsHtml += `<div class="seat-slot" style="color:var(--muted)">+${total - maxSlotsShow} más</div>`;
+    }
+    slotsEl.innerHTML = slotsHtml;
+
+    // Matriz de cocientes o tabla de cuotas
+    const wrap = document.getElementById('anim-matrix-wrap');
+    if (dist.mode === 'divisor' && dist.divisors.length > 0) {
+      const cols = Math.min(dist.divisors.length, 10);
+      const topParties = (dist.list || []).slice(0, 8);
+      // Mapa de celdas ganadas hasta `step`
+      const wonMap = {};
+      for (let i = 0; i < step; i++) {
+        const st = dist.steps[i];
+        wonMap[`${st.party.siglas}:${st.divIdx}`] = st.seatNum;
+      }
+      const ruKey = (step === total && dist.runnerUp) ? `${dist.runnerUp.party.siglas}:${dist.runnerUp.divIdx}` : null;
+
+      const ths = dist.divisors.slice(0, cols).map(d => `<th class="num">÷ ${d}</th>`).join('');
+      const trs = topParties.map(p => {
+        const wonCount = dist.steps.slice(0, step).filter(s => s.party.siglas === p.siglas).length;
+        const tds = dist.divisors.slice(0, cols).map((d, idx) => {
+          const val = Math.round(p.votos / d);
+          const key = `${p.siglas}:${idx}`;
+          const seatN = wonMap[key];
+          let cls = 'q-cell';
+          if (seatN === step) cls += ' active-step';
+          else if (seatN) cls += ' won';
+          else if (key === ruKey) cls += ' runner-up';
+          const badge = seatN ? `<span class="q-badge">#${seatN}</span>` : (key === ruKey ? `<span class="q-badge" style="background:#f59e0b;color:#000">Fuera</span>` : '');
+          return `<td class="${cls}">${fmtInt(val)}${badge}</td>`;
+        }).join('');
+        return `
+          <tr>
+            <td style="white-space:nowrap"><span class="p-dot" style="display:inline-block;background:${p.color};margin-right:6px"></span><strong>${p.siglas_local || p.siglas}</strong></td>
+            <td class="num" style="color:var(--muted)">${fmtInt(p.votos)}</td>
+            <td class="num"><strong>${wonCount}</strong></td>
+            ${tds}
+          </tr>
+        `;
+      }).join('');
+      wrap.innerHTML = `<table><thead><tr><th>Candidatura</th><th class="num">Votos</th><th class="num">Esc.</th>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    } else if ((dist.mode === 'hare' || dist.mode === 'droop') && dist.quotaRows) {
+      const trs = dist.quotaRows.slice(0, 10).map(r => {
+        const wonCount = dist.steps.slice(0, step).filter(s => s.party.siglas === r.party.siglas).length;
+        const isCurr = currentObj && currentObj.party.siglas === r.party.siglas;
+        const isRu = step === total && dist.runnerUp && dist.runnerUp.party.siglas === r.party.siglas;
+        return `
+          <tr style="${isCurr ? 'background:rgba(56,189,248,0.18)' : (isRu ? 'background:rgba(245,158,11,0.12)' : '')}">
+            <td><span class="p-dot" style="display:inline-block;background:${r.party.color};margin-right:6px"></span><strong>${r.party.siglas_local || r.party.siglas}</strong></td>
+            <td class="num">${fmtInt(r.party.votos)}</td>
+            <td class="num">${(r.party.votos / dist.quota).toFixed(2).replace('.', ',')}</td>
+            <td class="num">${r.whole}</td>
+            <td class="num">${fmtInt(Math.round(r.rem))}</td>
+            <td class="num"><strong>${wonCount}</strong></td>
+          </tr>
+        `;
+      }).join('');
+      wrap.innerHTML = `<table><thead><tr><th>Candidatura</th><th class="num">Votos</th><th class="num">Cuotas (Q=${fmtInt(Math.round(dist.quota))})</th><th class="num">Enteros</th><th class="num">Resto</th><th class="num">Esc. asignados</th></tr></thead><tbody>${trs}</tbody></table>`;
+    } else {
+      wrap.innerHTML = `<div style="padding:14px;font-size:0.82rem;color:var(--muted)">En el sistema mayoritario simple, la candidatura más votada en <strong>${dist.nombre}</strong> obtiene los ${dist.seats} escaños de la circunscripción.</div>`;
+    }
+  }
+
+  function syncAdhocControlsFromCfg() {
+    const c = simState.cfg;
+    document.getElementById('ah-formula').value = c.formula;
+    document.getElementById('ah-custom-div').value = c.customDiv || '1, 1.5, 2, 2.5, 3';
+    document.getElementById('ah-custom-div-wrap').style.display = c.formula === 'custom_div' ? 'flex' : 'none';
+    document.getElementById('ah-geo').value = c.geo;
+    document.getElementById('ah-prov-model').value = c.provModel;
+    document.getElementById('ah-prov-model-wrap').style.display = c.geo === 'prov' ? 'flex' : 'none';
+    document.getElementById('ah-seats').value = Math.max(200, Math.min(500, c.seats));
+    document.getElementById('ah-seats-num').value = c.seats;
+    document.getElementById('ah-seats-val').textContent = c.seats;
+    document.getElementById('ah-thr').value = c.thr;
+    document.getElementById('ah-thr-val').textContent = c.thr.toFixed(1).replace('.', ',') + '%';
+    document.getElementById('ah-thr-scope').value = c.thrScope;
+    document.getElementById('ah-bonus').value = c.bonus;
+    document.getElementById('ah-bonus-val').textContent = c.bonus + ' esc.';
+  }
+
+  function initSimulatorUI() {
+    const sel = document.getElementById('sim-preset-select');
+    SIM_PRESETS.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.label;
+      sel.appendChild(opt);
+    });
+    sel.onchange = () => {
+      simState.presetId = sel.value;
+      const preset = SIM_PRESETS.find(p => p.id === sel.value);
+      if (preset) simState.cfg = { ...preset.cfg };
+      simState.adhocOpen = (sel.value === 'adhoc');
+      document.getElementById('sim-adhoc-panel').style.display = simState.adhocOpen ? 'grid' : 'none';
+      syncAdhocControlsFromCfg();
+      renderSimulator();
+    };
+
+    document.getElementById('btn-toggle-adhoc').onclick = () => {
+      simState.adhocOpen = !simState.adhocOpen;
+      document.getElementById('sim-adhoc-panel').style.display = simState.adhocOpen ? 'grid' : 'none';
+      syncAdhocControlsFromCfg();
+    };
+
+    const onAdhocChange = (srcId) => {
+      simState.presetId = 'adhoc';
+      document.getElementById('sim-preset-select').value = 'adhoc';
+      let seatsVal = Number(document.getElementById(srcId === 'ah-seats-num' ? 'ah-seats-num' : 'ah-seats').value);
+      if (isNaN(seatsVal) || seatsVal < 50) seatsVal = 50;
+      if (seatsVal > 600) seatsVal = 600;
+      seatsVal = Math.round(seatsVal);
+      simState.cfg = {
+        formula: document.getElementById('ah-formula').value,
+        customDiv: document.getElementById('ah-custom-div').value,
+        geo: document.getElementById('ah-geo').value,
+        provModel: document.getElementById('ah-prov-model').value,
+        seats: seatsVal,
+        thr: Number(document.getElementById('ah-thr').value),
+        thrScope: document.getElementById('ah-thr-scope').value,
+        bonus: Number(document.getElementById('ah-bonus').value)
+      };
+      syncAdhocControlsFromCfg();
+      renderSimulator();
+    };
+
+    ['ah-formula', 'ah-custom-div', 'ah-geo', 'ah-prov-model', 'ah-seats', 'ah-seats-num', 'ah-thr', 'ah-thr-scope', 'ah-bonus'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => onAdhocChange(id));
+    });
+
+    // Controles del animador
+    document.getElementById('anim-scope-select').onchange = e => {
+      stopAnim();
+      simState.animScopeCode = e.target.value;
+      simState.animStep = 1;
+      renderAnimFrame();
+    };
+    document.getElementById('anim-btn-reset').onclick = () => { stopAnim(); simState.animStep = 0; renderAnimFrame(); };
+    document.getElementById('anim-btn-prev').onclick = () => { stopAnim(); simState.animStep = Math.max(0, simState.animStep - 1); renderAnimFrame(); };
+    document.getElementById('anim-btn-next').onclick = () => {
+      stopAnim();
+      const d = simState.lastSimResult?.districtResults[simState.animScopeCode];
+      if (d) { simState.animStep = Math.min(d.steps.length, simState.animStep + 1); renderAnimFrame(); }
+    };
+    document.getElementById('anim-btn-end').onclick = () => {
+      stopAnim();
+      const d = simState.lastSimResult?.districtResults[simState.animScopeCode];
+      if (d) { simState.animStep = d.steps.length; renderAnimFrame(); }
+    };
+    document.getElementById('anim-btn-play').onclick = () => {
+      if (simState.animTimer) { stopAnim(); return; }
+      const d = simState.lastSimResult?.districtResults[simState.animScopeCode];
+      if (!d) return;
+      if (simState.animStep >= d.steps.length) simState.animStep = 0;
+      document.getElementById('anim-btn-play').textContent = '⏸ Pausar';
+      const ms = Number(document.getElementById('anim-speed').value) || 700;
+      simState.animTimer = setInterval(() => {
+        if (simState.animStep >= d.steps.length) { stopAnim(); return; }
+        simState.animStep += 1;
+        renderAnimFrame();
+      }, ms);
+    };
+
+    syncAdhocControlsFromCfg();
+    renderSimulator();
+  }
+
+  // Init
+  renderHeader();
+  renderInspector(null, 'espana');
+  renderMap();
+  renderCeraModule();
+  initSimulatorUI();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "id": "pp",
+  "partido": "PP (Partido Popular)",
+  "siglas": "PP",
+  "candidato_presidencia": "Alberto Núñez Feijóo",
+  "lider_galicia": "Alfonso Rueda Valenzuela (Presidente de la Xunta)",
+  "lema": "Una España de certezas y crecimiento / La Reconstrucción Nacional",
+  "elecciones": "Generales 29N 2026",
+  "espectro": "Centroderecha",
+  "documento_oficial": "La Reconstrucción Nacional (249 medidas)",
+  "ejes": {
+    "vivienda": {
+      "titular": "Construcción de 1.000.000 de pisos, suelo libre y desalojo antiokupa en 24h",
+      "medidas_clave": [
+        "Plan nacional de construcción de un millón de viviendas mediante una nueva Ley del Suelo que agilice licencias y libere suelo dotacional.",
+        "Eliminación inmediata de las zonas de mercado residencial tensionado y los topes al precio del alquiler.",
+        "Desgravación en el IRPF de hasta el 70% a los propietarios que saquen viviendas cerradas al alquiler residencial a largo plazo.",
+        "Ley Antiokupación con desalojo forzoso en 24 horas y prohibición del empadronamiento de ocupantes ilegales."
+      ]
+    },
+    "economia_y_fiscalidad": {
+      "titular": "Auditoría de gasto público, IRPF cero para jóvenes y deflactación por inflación",
+      "medidas_clave": [
+        "Auditoría integral del gasto público en los primeros 100 días de mandato y reducción drástica de ministerios y duplicidades.",
+        "Exención del 100% de IRPF el primer año de empleo para jóvenes de 18 a 35 años (con reducciones del 75%, 50% y 25% en los años sucesivos).",
+        "Deflactación inmediata de la escala estatal del IRPF para adaptarla a la subida de precios acumulada.",
+        "Cuota Cero a la Seguridad Social durante dos años para nuevos autónomos.",
+        "Rebaja del IVA de productos del mar, carnes y conservas al 0% o superreducido."
+      ]
+    },
+    "empleo_y_trabajo": {
+      "titular": "Lucha contra el absentismo, activación laboral e incentivos al contrato indefinido",
+      "medidas_clave": [
+        "Creación de la Renta de Activación Única, condicionada a la formación y aceptación obligatoria de ofertas de empleo adecuadas.",
+        "Plan riguroso contra el absentismo laboral injustificado habilitando a las mutuas para emitir altas y bajas médicas.",
+        "Fomento de la compatibilidad entre pensión contributiva y salario laboral para extender voluntariamente la vida laboral activa."
+      ]
+    },
+    "servicios_publicos": {
+      "titular": "Plan de retención médica rural, escuelas infantiles 0-3 gratuitas y rigor en pensiones",
+      "medidas_clave": [
+        "Plan de choque para captar y fidelizar personal médico en centros de salud rurales mediante incentivos económicos y curriculares.",
+        "Extensión del modelo gallego de gratuidad absoluta en la educación infantil de 0 a 3 años a escala estatal.",
+        "Sostenimiento financiero de las pensiones ligado a la creación de empleo de calidad y la productividad económica."
+      ]
+    },
+    "galicia_y_modelo_territorial": {
+      "titular": "AVE a Ferrol y Lugo, enlace con Portugal, traspaso ordenado de AP-9 y blindaje a la cadena mar-industria",
+      "medidas_clave": [
+        "Conclusión y aceleración de los tramos pendientes del Corredor Atlántico, alta velocidad con Oporto y modernización ferroviaria a Ferrol y Lugo.",
+        "Transferencia coordinada y rescate presupuestario progresivo de la autopista AP-9.",
+        "Modificación de la Ley de Costas para blindar los asentamientos históricos de empresas conserveras y marisqueras gallegas.",
+        "Rechazo categórico al concierto económico singular de Cataluña en defensa de la solidaridad y la igualdad de todos los españoles."
+      ]
+    },
+    "energia_y_medio_ambiente": {
+      "titular": "Prórroga nuclear y fomento eólico e industrial sin trabas burocráticas",
+      "medidas_clave": [
+        "Prolongación de la vida útil de las centrales nucleares para abaratar la factura eléctrica de pymes y hogares.",
+        "Impulso a la eólica terrestre y marina con retorno económico y de empleo industrial a las comarcas gallegas."
+      ]
+    },
+    "seguridad_y_justicia": {
+      "titular": "Independencia judicial (elección del CGPJ por jueces) y penas duras por malversación",
+      "medidas_clave": [
+        "Modificación de la LOPJ para que 12 vocales del CGPJ sean elegidos directamente por jueces y magistrados sin injerencia partidista.",
+        "Restauración y endurecimiento de los delitos de malversación de caudales públicos y prohibición de indultos por corrupción política."
+      ]
+    },
+    "politica_exterior": {
+      "titular": "Alianza atlántica firme, centralidad en la Unión Europea e hispanismo activo",
+      "medidas_clave": [
+        "Refuerzo del compromiso estratégico con la OTAN y cumplimiento de las metas de gasto en defensa de la Alianza.",
+        "Fortalecimiento de los lazos diplomáticos y comerciales con los países de América Latina."
+      ]
+    }
+  }
+}

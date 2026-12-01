@@ -1,0 +1,752 @@
+[
+  {
+    "id": "MP-01",
+    "eje": "Vivienda y Ciudad",
+    "titulo": "Control y limitación legal de los precios del alquiler",
+    "meta_descripcion": "Intervenir el mercado de arrendamiento urbano fijando topes o rebajas obligatorias en zonas tensionadas para evitar subidas abusivas.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Existe una escalera clara en la izquierda: el PSOE aplica topes moderados con incentivos fiscales; BNG y Frente Amplio exigen contratos indefinidos y topes estrictos; Podemos pide una bajada forzosa del 40%. PP y VOX se oponen frontalmente por considerar que contrae la oferta.",
+    "pesos": {
+      "psoe": 65,
+      "pp": -85,
+      "frente_amplio": 95,
+      "vox": -100,
+      "podemos": 100,
+      "bng": 85
+    },
+    "matices": {
+      "psoe": "Aplicación de topes en zonas tensionadas bajo la Ley de Vivienda combinada con desgravaciones al casero.",
+      "pp": "Derogación de las zonas tensionadas; apuesta por incentivos fiscales del 70% en IRPF a propietarios.",
+      "frente_amplio": "Topes vinculantes, contratos de alquiler indefinidos por defecto y sanciones por no renovación.",
+      "vox": "Rechazo total a intervenir precios; defensa absoluta de la libertad de contratación entre propietario e inquilino.",
+      "podemos": "Intervención inmediata por decreto para rebajar un 40% todos los alquileres según salario medio del barrio.",
+      "bng": "Regulación estricta de precios máximos en municipios gallegos con presión residencial."
+    }
+  },
+  {
+    "id": "MP-02",
+    "eje": "Vivienda y Ciudad",
+    "titulo": "Ampliación masiva del parque público de vivienda en alquiler",
+    "meta_descripcion": "Incrementar el stock de viviendas de titularidad pública destinadas a alquiler social o asequible mediante compra, rehabilitación o construcción.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Todos los partidos de izquierda y centroizquierda coinciden en el objetivo, diferenciándose sólo en el volumen presupuestario (del 8% de parque público del PSOE al 1% del PIB anual de Frente Amplio) y en el método (construcción vs expropiación de pisos vacíos a fondos).",
+    "pesos": {
+      "psoe": 75,
+      "pp": 25,
+      "frente_amplio": 100,
+      "vox": 10,
+      "podemos": 95,
+      "bng": 90
+    },
+    "matices": {
+      "psoe": "Meta de alcanzar el 8% de parque público en 2030 con suelos del Estado y préstamos ICO.",
+      "pp": "Prefiere colaboración público-privada en suelo dotacional y vivienda en propiedad antes que parque estatal.",
+      "frente_amplio": "Compromiso por ley del 1% del PIB anual para llegar al 15% de parque social y absorción total de Sareb.",
+      "vox": "Prioriza vivienda protegida en propiedad o alquiler con preferencia exclusiva para familias españolas.",
+      "podemos": "Parque público nutrido mediante expropiación forzosa de uso de viviendas vacías de fondos buitre y banca.",
+      "bng": "Parque público gallego prohibiendo vender suelo público y rehabilitando cascos históricos y aldeas."
+    }
+  },
+  {
+    "id": "MP-03",
+    "eje": "Vivienda y Ciudad",
+    "titulo": "Liberalización de suelo y agilización urbanística para construir",
+    "meta_descripcion": "Simplificar trámites municipales y liberar suelo rústico o dotacional para construir cientos de miles de viviendas nuevas y abaratar precios por oferta.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Eje central compartido por PP y VOX (con distinta intensidad desreguladora), mientras que la izquierda y el nacionalismo gallego alertan de un nuevo pelotazo especulativo y apuestan por movilizar la vivienda ya construida.",
+    "pesos": {
+      "psoe": -10,
+      "pp": 100,
+      "frente_amplio": -85,
+      "vox": 100,
+      "podemos": -95,
+      "bng": -80
+    },
+    "matices": {
+      "psoe": "Apoya agilizar licencias pero manteniendo reservas de suelo protegido y control urbanístico.",
+      "pp": "Plan estrella de 1.000.000 de viviendas mediante nueva Ley del Suelo y silencio administrativo positivo.",
+      "frente_amplio": "Rechaza liberalizar suelo; exige rehabilitar y movilizar los millones de viviendas vacías existentes.",
+      "vox": "Declarar urbanizable todo suelo que no tenga un valor ecológico o de defensa nacional acreditado.",
+      "podemos": "Oposición frontal; considera que construir sin topar precios sólo alimenta la burbuja de fondos y promotoras.",
+      "bng": "Rechaza el urbanismo expansivo; prioriza rehabilitar vivienda vacía y núcleos rurales gallegos."
+    }
+  },
+  {
+    "id": "MP-04",
+    "eje": "Vivienda y Ciudad",
+    "titulo": "Desalojo policial exprés (24h) frente a la ocupación ilegal",
+    "meta_descripcion": "Modificar la ley procesal y penal para permitir el desalojo policial de inmuebles ocupados en menos de 24 horas y endurecer las penas de usurpación.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Coincidencia casi idéntica entre PP y VOX. El PSOE mantiene una posición intermedia (agilizar juicios rápidos en allanamientos pero proteger a vulnerables), mientras Frente Amplio, Podemos y BNG rechazan la medida por criminalizar la pobreza.",
+    "pesos": {
+      "psoe": -15,
+      "pp": 100,
+      "frente_amplio": -90,
+      "vox": 100,
+      "podemos": -100,
+      "bng": -75
+    },
+    "matices": {
+      "psoe": "Diferencia entre allanamiento de morada (inmediato) y usurpación de pisos vacíos bancarios con vulnerabilidad.",
+      "pp": "Ley Antiokupación con desalojo en 24h, prohibición de empadronamiento y unidades judiciales específicas.",
+      "frente_amplio": "Prohibición absoluta de desahucios sin alternativa habitacional previa.",
+      "vox": "Desalojo policial en el acto sin orden judicial previa en caso de flagrancia y penas de prisión severas.",
+      "podemos": "Fin por decreto de todos los desahucios sin realojo garantizado; acusa a la derecha de agitar un bulo.",
+      "bng": "Defiende garantías judiciales y alternativa habitacional para familias vulnerables."
+    }
+  },
+  {
+    "id": "MP-05",
+    "eje": "Vivienda y Ciudad",
+    "titulo": "Restricción y moratoria a los pisos turísticos",
+    "meta_descripcion": "Frenar la conversión de viviendas habituales en alojamientos turísticos mediante registros obligatorios, recargos fiscales, cupos máximos o moratorias.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Desde el registro único estatal y veto de vecinos (PSOE) hasta el recorte del 50% de licencias (Frente Amplio) o la moratoria total de 5 años y tope del 2% (Podemos). El PP prefiere regulación municipal caso a caso y VOX defiende la libertad del propietario.",
+    "pesos": {
+      "psoe": 70,
+      "pp": -20,
+      "frente_amplio": 95,
+      "vox": -75,
+      "podemos": 100,
+      "bng": 90
+    },
+    "matices": {
+      "psoe": "Registro único estatal, IVA a pisos turísticos y necesidad de aprobación por la comunidad de propietarios.",
+      "pp": "Dejar la regulación a cada ayuntamiento sin prohibiciones estatales generales que dañen el turismo.",
+      "frente_amplio": "Moratoria inmediata y reducción del 50% de las licencias turísticas en zonas tensionadas.",
+      "vox": "Defensa de la propiedad privada para alquilar por días o meses sin trabas intervencionistas.",
+      "podemos": "Moratoria de 5 años en ciudades >200.000 hab y tope máximo del 2% sobre el parque residencial.",
+      "bng": "Limitación drástica de viviendas de uso turístico en ciudades y villas costeras gallegas."
+    }
+  },
+  {
+    "id": "MP-06",
+    "eje": "Economía y Fiscalidad",
+    "titulo": "Impuestos permanentes a banca, energéticas y grandes fortunas",
+    "meta_descripcion": "Consolidar gravámenes extraordinarios sobre beneficios récord de bancos y eléctricas, y elevar la tributación de los patrimonios multimillonarios.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Eje compartido por las cuatro fuerzas progresistas/nacionalistas, graduado según la cuantía recaudatoria: moderado en PSOE, ambicioso en Frente Amplio (+10.000 M€) y BNG, y máximo en Podemos (impuesto del 50% sobre beneficios bancarios). PP y VOX exigen su derogación.",
+    "pesos": {
+      "psoe": 75,
+      "pp": -90,
+      "frente_amplio": 100,
+      "vox": -100,
+      "podemos": 100,
+      "bng": 90
+    },
+    "matices": {
+      "psoe": "Mantenimiento de los gravámenes a banca y energéticas y subida de IRPF a rentas >300.000 €.",
+      "pp": "Supresión de impuestos que considera confiscatorios y que frenan la inversión y el crédito.",
+      "frente_amplio": "Recaudar 10.000 M€ adicionales gravando patrimonios >3 M€, banca, energéticas y suprimiendo SOCIMIs.",
+      "vox": "Derogación total; propone rebajar Sociedades al 15% e IRPF a dos tramos (15% y 25%).",
+      "podemos": "Impuesto extraordinario permanente del 50% a beneficios de banca y oligopolio energético.",
+      "bng": "Fiscalidad progresiva sobre grandes fortunas y multinacionales extractivas y eléctricas que operan en Galicia."
+    }
+  },
+  {
+    "id": "MP-07",
+    "eje": "Economía y Fiscalidad",
+    "titulo": "Exenciones de IRPF a jóvenes y 'Cuota Cero' para autónomos",
+    "meta_descripcion": "Eximir del pago de IRPF durante los primeros años de empleo a los menores de 35 años y bonificar al 100% la cuota de nuevos autónomos.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Bandera fiscal del PP (IRPF 0% el primer año de 18 a 35 años y cuota cero 2 años) y muy respaldada por VOX (cuota cero bajo el SMI). La izquierda rechaza exenciones por edad sin distinguir renta (porque beneficiaría también a jóvenes de rentas muy altas) y prefiere deducciones por bajos ingresos.",
+    "pesos": {
+      "psoe": -20,
+      "pp": 100,
+      "frente_amplio": -50,
+      "vox": 90,
+      "podemos": -70,
+      "bng": -30
+    },
+    "matices": {
+      "psoe": "Prefiere elevar el mínimo exento de IRPF ligado al SMI para todas las edades y cuotas por ingresos reales.",
+      "pp": "Exención del 100% de IRPF el 1er año (y 75%, 50%, 25% los siguientes) para jóvenes 18-35 y Cuota Cero 2 años.",
+      "frente_amplio": "Defiende cotización progresiva por ingresos reales en vez de exenciones lineales por edad.",
+      "vox": "Cuota cero para todo autónomo cuyos ingresos no superen el SMI y rebaja radical de tramos de IRPF.",
+      "podemos": "Rechaza rebajas fiscales regresivas; propone proteger al autónomo precario mediante derechos sociales.",
+      "bng": "Apoya rebajar cuotas a autónomos de bajos ingresos y pymes comarcales, manteniendo progresividad."
+    }
+  },
+  {
+    "id": "MP-08",
+    "eje": "Economía y Fiscalidad",
+    "titulo": "Rebaja o supresión del IVA en alimentos básicos y productos del mar",
+    "meta_descripcion": "Aplicar un IVA superreducido (0% a 4%) a productos básicos de la cesta de la compra, incluyendo expresamente pescados, mariscos y conservas.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso Transversal",
+    "analisis_solapamiento": "¡Uno de los grandes solapamientos transversales! Tanto PP como BNG, Frente Amplio, Podemos y VOX reclaman rebajar el IVA de productos pesqueros y básicos (muy sensible en Galicia). El PSOE lo apoya de forma coyuntural o selectiva por prudencia recaudatoria.",
+    "pesos": {
+      "psoe": 45,
+      "pp": 95,
+      "frente_amplio": 85,
+      "vox": 90,
+      "podemos": 90,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Rebajas selectivas de IVA en alimentos esenciales sujetas a la evolución de la inflación.",
+      "pp": "Rebaja inmediata del IVA al 0% o superreducido para pescados, mariscos, carnes y conservas.",
+      "frente_amplio": "IVA permanente del 4% en alimentos saludables y suministros básicos, compensado con IVA del 30% al lujo.",
+      "vox": "Supresión permanente del IVA en productos de primera necesidad y rebaja de impuestos a carburantes.",
+      "podemos": "IVA cero en alimentos básicos acompañado de topes legales a los márgenes de las grandes distribuidoras.",
+      "bng": "Rebaja permanente del IVA de los productos del mar y de la factura eléctrica y del gas."
+    }
+  },
+  {
+    "id": "MP-09",
+    "eje": "Economía y Fiscalidad",
+    "titulo": "Auditoría y recorte drástico del gasto político y administrativo",
+    "meta_descripcion": "Realizar una auditoría del sector público para eliminar ministerios, asesores, organismos duplicados y subvenciones a partidos y sindicatos.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Eje compartido por PP y VOX (siendo VOX mucho más radical al incluir el cierre de parlamentos autonómicos y fin de subvenciones a sindicatos/patronal). La izquierda sostiene que bajo el discurso del 'gasto superfluo' la derecha esconde recortes al Estado del bienestar.",
+    "pesos": {
+      "psoe": -60,
+      "pp": 90,
+      "frente_amplio": -80,
+      "vox": 100,
+      "podemos": -85,
+      "bng": -65
+    },
+    "matices": {
+      "psoe": "Defiende la evaluación de políticas públicas (AIReF) pero rechaza recortar la estructura del Estado social.",
+      "pp": "Auditoría integral en los primeros 100 días de gobierno y reducción del número de ministerios y altos cargos.",
+      "frente_amplio": "Defiende ampliar el sector público y auditar más bien los contratos externalizados a grandes empresas.",
+      "vox": "Tijeretazo radical: supresión de subvenciones a partidos, sindicatos, ONGs y desmantelamiento autonómico.",
+      "podemos": "Rechaza recortar administración; pide eliminar gastos de la Casa Real y presupuesto militar.",
+      "bng": "Pide suprimir ministerios estatales con competencias ya transferidas (como Cultura o Sanidad)."
+    }
+  },
+  {
+    "id": "MP-10",
+    "eje": "Empleo y Trabajo",
+    "titulo": "Reducción legal de la jornada laboral sin pérdida de sueldo",
+    "meta_descripcion": "Rebajar por ley el límite máximo de horas de trabajo semanales manteniendo íntegro el salario para repartir la productividad y mejorar la conciliación.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Ejemplo perfecto de diferenciación por graduación en la izquierda: PSOE propone ir a 36h en 2030 mediante diálogo social; BNG apoya avanzar a 35h/32h; Frente Amplio fija 32h (4 días) ya; Podemos exige 30h semanales por ley. PP y VOX se oponen a imponerlo por ley.",
+    "pesos": {
+      "psoe": 70,
+      "pp": -75,
+      "frente_amplio": 95,
+      "vox": -95,
+      "podemos": 100,
+      "bng": 85
+    },
+    "matices": {
+      "psoe": "Hoja de ruta gradual hacia las 36 horas semanales en 2030 priorizando el acuerdo en convenio.",
+      "pp": "Rechaza reducciones impuestas por ley; propone bolsa de horas flexible pactada entre empresa y trabajador.",
+      "frente_amplio": "Reducción inmediata por ley a 32 horas semanales (semana laboral de 4 días) sin merma salarial.",
+      "vox": "Oposición frontal; considera que hunde la competitividad de pymes, campo y hostelería.",
+      "podemos": "Jornada máxima legal de 30 horas semanales sin reducción de salario ('trabajar menos para trabajar todos').",
+      "bng": "Apoya reducir la jornada laboral a 32-35h y transferir la competencia laboral y negociación colectiva a Galicia."
+    }
+  },
+  {
+    "id": "MP-11",
+    "eje": "Empleo y Trabajo",
+    "titulo": "Incremento y blindaje legal del Salario Mínimo (SMI)",
+    "meta_descripcion": "Asegurar subidas continuadas del Salario Mínimo Interprofesional por encima de la inflación para proteger el poder adquisitivo de los sueldos más bajos.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Graduación clara: el PSOE fija el estándar del 60% del salario medio; Frente Amplio y BNG piden subidas superiores indexadas al coste de vida; Podemos exige llevarlo de golpe a 1.800 €/mes. PP y VOX piden moderación para no destruir empleo en pymes.",
+    "pesos": {
+      "psoe": 75,
+      "pp": -45,
+      "frente_amplio": 90,
+      "vox": -75,
+      "podemos": 100,
+      "bng": 85
+    },
+    "matices": {
+      "psoe": "Blindaje por ley del SMI en el 60% del salario medio neto en España.",
+      "pp": "Condiciona cualquier subida a la evolución de la productividad y al acuerdo con la patronal.",
+      "frente_amplio": "Subida del SMI por encima del IPC y vinculación de la pensión mínima al 100% del SMI.",
+      "vox": "Rechaza subidas decretadas que asfixien a autónomos y pequeños negocios familiares.",
+      "podemos": "Elevación urgente del SMI hasta los 1.800 euros mensuales en 14 pagas.",
+      "bng": "Incremento sostenido del SMI y prevalencia de los convenios autonómicos gallegos."
+    }
+  },
+  {
+    "id": "MP-12",
+    "eje": "Empleo y Trabajo",
+    "titulo": "Revalorización de las pensiones públicas ligada al IPC",
+    "meta_descripcion": "Garantizar el mantenimiento del poder adquisitivo de los jubilados actualizando las pensiones conforme a la inflación anual.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso Transversal",
+    "analisis_solapamiento": "Amplísimo consenso declarativo en todos los partidos ante el peso electoral de los pensionistas (especialmente en comunidades envejecidas como Galicia). Las diferencias radican en cómo financiarlo (cotizaciones e impuestos en la izquierda vs crecimiento de empleo y retraso voluntario en la derecha).",
+    "pesos": {
+      "psoe": 100,
+      "pp": 75,
+      "frente_amplio": 100,
+      "vox": 60,
+      "podemos": 100,
+      "bng": 95
+    },
+    "matices": {
+      "psoe": "Compromiso innegociable de revalorización al IPC y nutrición de la 'hucha de las pensiones'.",
+      "pp": "Garantiza actualizar pensiones al IPC apoyándose en creación de empleo y jubilación activa voluntaria.",
+      "frente_amplio": "Blindaje al IPC, jubilación máxima a los 65 años y ninguna pensión por debajo del SMI.",
+      "vox": "Apoya mantener el poder adquisitivo recortando gasto político superfluo para sostener la caja.",
+      "podemos": "Blindaje constitucional al IPC, jubilación a los 65 y financiación vía impuestos a la riqueza.",
+      "bng": "Revalorización al IPC y aumento especial de las pensiones mínimas (las más bajas del Estado están en Galicia)."
+    }
+  },
+  {
+    "id": "MP-13",
+    "eje": "Empleo y Trabajo",
+    "titulo": "Endurecimiento del control sobre el absentismo y las bajas médicas",
+    "meta_descripcion": "Dar mayor capacidad a las mutuas colaboradoras y a la inspección para controlar las bajas laborales y combatir el absentismo fraudulento.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Propuesta impulsada con fuerza por el PP y secundada por VOX en respuesta a las demandas empresariales. El PSOE se muestra cauto (acepta agilizar pruebas diagnósticas con mutuas pero manteniendo el alta en el médico público), y la izquierda alternativa se opone rotundamente.",
+    "pesos": {
+      "psoe": -20,
+      "pp": 100,
+      "frente_amplio": -95,
+      "vox": 90,
+      "podemos": -100,
+      "bng": -90
+    },
+    "matices": {
+      "psoe": "Sólo acepta colaboración de mutuas para reducir listas de espera en pruebas, nunca para dar altas forzosas.",
+      "pp": "Plan nacional contra el absentismo fraudulento y habilitación de mutuas para gestionar altas y bajas.",
+      "frente_amplio": "Rechazo total; sostiene que el aumento de bajas se debe al deterioro de la salud mental y listas de espera.",
+      "vox": "Mano dura contra el fraude en bajas y prestaciones para proteger a pymes y autónomos.",
+      "podemos": "Oposición frontal; califica la medida de acoso patronal contra el trabajador enfermo.",
+      "bng": "Rechaza privatizar el control de bajas en las mutuas; exige reforzar la atención primaria del Sergas."
+    }
+  },
+  {
+    "id": "MP-14",
+    "eje": "Galicia y Territorio",
+    "titulo": "Supresión de peajes y rescate/transferencia de la autopista AP-9",
+    "meta_descripcion": "Poner fin al cobro de peajes en la autopista AP-9 (y AP-53) y transferir su titularidad a Galicia tras décadas de prórrogas concesionales.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso Transversal (con Graduación)",
+    "analisis_solapamiento": "En Galicia todos los partidos coinciden en reclamar una AP-9 libre de peajes o fuertemente bonificada, pero se diferencian en la radicalidad: BNG, Frente Amplio y Podemos exigen anular la prórroga y el rescate gratuito inmediato; el PP pide transferencia y rescate presupuestario del Estado; el PSOE defiende su vía de bonificaciones progresivas.",
+    "pesos": {
+      "psoe": 65,
+      "pp": 80,
+      "frente_amplio": 95,
+      "vox": 70,
+      "podemos": 95,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Pone en valor las bonificaciones históricas actuales (hasta el 75%) y una hoja de ruta de transferencia paulatina.",
+      "pp": "Exige al Gobierno central la transferencia a la Xunta acompañada de los fondos para el rescate de los peajes.",
+      "frente_amplio": "Rescate público estatal inmediato y levantamiento definitivo de las barreras de peaje en AP-9 y AP-53.",
+      "vox": "Eliminación de peajes abusivos bajo una gestión estatal unificada de toda la red nacional de autopistas.",
+      "podemos": "Rescate forzoso e inmediato de la concesión de Audasa sin indemnización multimillonaria.",
+      "bng": "Bandera histórica: anulación de la prórroga ilegal hasta 2048, transferencia y gratuidad total inmediata."
+    }
+  },
+  {
+    "id": "MP-15",
+    "eje": "Galicia y Territorio",
+    "titulo": "Red de tren de Cercanías en Galicia y AVE Vigo-Oporto",
+    "meta_descripcion": "Implantar el servicio ferroviario de proximidad (Cercanías) en las áreas urbanas gallegas, modernizar el tren a Lugo/Ferrol y conectar con Portugal.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso Transversal",
+    "analisis_solapamiento": "Pleno consenso programático entre las fuerzas con presencia en Galicia. Todos llevan en sus programas la salida sur de Vigo, el AVE a Oporto y la modernización de la red interior, variando únicamente en el calendario y los reproches por los retrasos acumulados.",
+    "pesos": {
+      "psoe": 85,
+      "pp": 90,
+      "frente_amplio": 95,
+      "vox": 65,
+      "podemos": 90,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Compromiso con el Corredor Atlántico, la salida sur de Vigo y el estudio de implantación de cercanías.",
+      "pp": "Exige acelerar el AVE con Portugal, el Corredor Atlántico de mercancías y conectar Lugo y Ferrol.",
+      "frente_amplio": "Prioridad absoluta al tren de cercanías (A Coruña-Ferrol y Vigo-Pontevedra-Santiago) frente al avión.",
+      "vox": "Defiende un Plan Nacional Ferroviario que conecte toda España sin dejar aisladas provincias del noroeste.",
+      "podemos": "Creación inmediata del servicio público de cercanías en Galicia con abonos gratuitos.",
+      "bng": "Creación urgente de Cercanías Galegas (GaliTren), modernización Ferrol-A Coruña y Lugo, y conexión con Portugal."
+    }
+  },
+  {
+    "id": "MP-16",
+    "eje": "Galicia y Territorio",
+    "titulo": "Concierto Económico y Soberanía Fiscal propia para Galicia",
+    "meta_descripcion": "Sustituir el régimen común de financiación autonómica por un Concierto Económico o Hacienda propia que recaude el 100% de los impuestos en Galicia.",
+    "tipo": "polarizacion",
+    "tipo_label": "Singular / Polarizante",
+    "analisis_solapamiento": "Propuesta bandera del BNG, apoyada desde la visión confederal por Podemos y con apertura plurinacional en Frente Amplio. En cambio, PSOE, PP y VOX la rechazan de plano en defensa de la caja común y la solidaridad interterritorial.",
+    "pesos": {
+      "psoe": -75,
+      "pp": -100,
+      "frente_amplio": 35,
+      "vox": -100,
+      "podemos": 70,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Rechaza el concierto gallego; propone reformar el sistema común ponderando envejecimiento y dispersión.",
+      "pp": "Oposición categórica tanto al concierto catalán como a fragmentar la Agencia Tributaria; pide igualdad en régimen común.",
+      "frente_amplio": "Apoya una financiación federal asimétrica justa y condonación de deuda, sin llegar al cupo vasco.",
+      "vox": "Rechazo absoluto; pide suprimir incluso los conciertos vasco y navarro y recentralizar toda Hacienda.",
+      "podemos": "Reconoce el derecho de Galicia a decidir su modelo fiscal y político en un marco plurinacional.",
+      "bng": "Eje central: Agencia Tributaria Gallega que recaude todos los impuestos generados en Galicia y pague un cupo al Estado."
+    }
+  },
+  {
+    "id": "MP-17",
+    "eje": "Galicia y Territorio",
+    "titulo": "Recentralización de competencias (Sanidad, Educación, Interior)",
+    "meta_descripcion": "Devolver al Gobierno central las competencias transferidas a las Comunidades Autónomas en Sanidad, Educación y Justicia para unificar normas.",
+    "tipo": "polarizacion",
+    "tipo_label": "Singular / Polarizante",
+    "analisis_solapamiento": "Propuesta exclusiva de VOX. El PP defiende el Estado de las Autonomías (especialmente donde gobierna con mayoría absoluta como en la Xunta de Galicia), aunque pide leyes básicas de coordinación estatal. PSOE, Frente Amplio, Podemos y BNG se oponen radicalmente.",
+    "pesos": {
+      "psoe": -90,
+      "pp": -35,
+      "frente_amplio": -100,
+      "vox": 100,
+      "podemos": -100,
+      "bng": -100
+    },
+    "matices": {
+      "psoe": "Defiende el Estado autonómico federalizante y la cogobernanza.",
+      "pp": "Defiende la autonomía gallega y el modelo Feijóo/Rueda, proponiendo sólo armonización básica (ej. EBAU o tarjeta sanitaria).",
+      "frente_amplio": "Defiende ampliar el autogobierno dentro de un Estado plurinacional.",
+      "vox": "Devolución inmediata al Estado de Sanidad, Educación, Justicia e Interior y supresión de parlamentos autonómicos.",
+      "podemos": "Defiende la plurinacionalidad y el blindaje de las competencias sociales autonómicas.",
+      "bng": "Exige exactamente lo contrario: transferir a Galicia todas las competencias pendientes (Tráfico, Costas, Seguridad Social)."
+    }
+  },
+  {
+    "id": "MP-18",
+    "eje": "Galicia y Territorio",
+    "titulo": "Defensa del sector pesquero gallego y cadena mar-industria ante la UE",
+    "meta_descripcion": "Frenar las restricciones europeas a las artes de pesca gallegas, garantizar la seguridad jurídica de conserveras en la costa y proteger el marisqueo.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso Transversal",
+    "analisis_solapamiento": "Todos los partidos coinciden en defender la pesca gallega en Bruselas, aunque con un matiz importante en la Ley de Costas y medio ambiente: PP y VOX priorizan blindar las industrias conserveras en el litoral sin trabas ambientales, mientras BNG, Frente Amplio y Podemos ponen el foco en la pesca artesanal y el saneamiento de las rías.",
+    "pesos": {
+      "psoe": 75,
+      "pp": 95,
+      "frente_amplio": 80,
+      "vox": 90,
+      "podemos": 80,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Defensa diplomática ante la Comisión Europea contra los vetos al arrastre y ayudas a la flota.",
+      "pp": "Blindaje de la cadena mar-industria en la Ley de Costas y oposición total a los recortes de cuotas de la UE.",
+      "frente_amplio": "Apoyo a la pesca de bajura y marisqueo tradicional, vinculándolo a la regeneración ambiental de las rías.",
+      "vox": "Derogación de las directivas verdes europeas que lastran a la flota y aranceles a pescado extracomunitario.",
+      "podemos": "Protección de las mariscadoras y pescadores artesanales frente a la contaminación industrial en las rías.",
+      "bng": "Exige competencia plena en el litoral, Ministerio/Secretaría de Pesca propia y defensa de la flota de bajura y altura."
+    }
+  },
+  {
+    "id": "MP-19",
+    "eje": "Energía y Medio Ambiente",
+    "titulo": "Tarifa Eléctrica Gallega (descuento del 30-50% por ser región productora)",
+    "meta_descripcion": "Abaratar por ley la factura de la luz a hogares y empresas de las comunidades excedentarias en generación renovable e hidráulica como Galicia.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Reivindicación central del BNG asumida también por Frente Amplio y Podemos (y con guiños del PPdeG en clave de retornos industriales, aunque el PP estatal y VOX defienden la tarifa única nacional). El PSOE prefiere compensaciones municipales puntuales antes que romper la tarifa única.",
+    "pesos": {
+      "psoe": -15,
+      "pp": -20,
+      "frente_amplio": 85,
+      "vox": -80,
+      "podemos": 80,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Defiende la tarifa única estatal, ofreciendo a cambio beneficios locales en concursos de nudos de transición justa.",
+      "pp": "Defiende el principio de tarifa única en España, aunque en Galicia pide que los parques eólicos dejen contratos baratos a la industria local.",
+      "frente_amplio": "Apoya compensar tarifariamente a los territorios exportadores netos de energía limpia.",
+      "vox": "Rechazo total a tarifas regionales diferenciadas; exige una tarifa nacional única y barata para todos los españoles.",
+      "podemos": "Apoya abaratar la tarifa en zonas productoras y crear una empresa pública de energía.",
+      "bng": "Bandera programática: descuento del 30% al 50% en el recibo gallego por soportar los costes ambientales de producir energía."
+    }
+  },
+  {
+    "id": "MP-20",
+    "eje": "Energía y Medio Ambiente",
+    "titulo": "Freno a macroproyectos industriales y eólicos invasivos (Caso Altri / Ence)",
+    "meta_descripcion": "Paralizar la implantación de macrocelulosas y macroparques eólicos en montes y caladeros si comprometen el caudal de los ríos, las rías o el paisaje.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Choque directo en Galicia: BNG, Frente Amplio y Podemos lideran el rechazo social a la macrocelulosa de Altri en Palas de Rei y a la eólica depredadora. PP y VOX defienden estos proyectos como inversiones estratégicas generadoras de empleo industrial. El PSOE mantiene una posición ambivalente condicionada a los informes técnicos.",
+    "pesos": {
+      "psoe": 15,
+      "pp": -85,
+      "frente_amplio": 95,
+      "vox": -80,
+      "podemos": 100,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Supedita las ayudas europeas (PERTE) al cumplimiento estricto de los criterios ambientales de la UE.",
+      "pp": "Respalda la implantación de proyectos industriales como Altri y el desarrollo eólico si cumplen la ley ambiental.",
+      "frente_amplio": "Oposición rotunda a Altri y a megaproyectos que pongan en riesgo el río Ulla y el marisqueo en la ría de Arousa.",
+      "vox": "Apoya la reindustrialización y la explotación de recursos naturales sin bloqueos del ecologismo.",
+      "podemos": "Exige paralizar Altri y sacar a Ence de la ría de Pontevedra, prohibiendo macroeólicos marinos en caladeros.",
+      "bng": "Oposición frontal a la bomba ambiental de Altri en la Ulloa, moratoria al eucalipto y ordenación eólica pública."
+    }
+  },
+  {
+    "id": "MP-21",
+    "eje": "Energía y Medio Ambiente",
+    "titulo": "Prórroga de la vida útil de las centrales nucleares",
+    "meta_descripcion": "Revertir el calendario de cierre nuclear en España para mantener operativas las centrales existentes y garantizar energía de base estable y barata.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "División simétrica entre bloques: PP y VOX coinciden al 100% en prorrogar las nucleares, mientras PSOE, Frente Amplio, Podemos y BNG mantienen el calendario de cierre apostando exclusivamente por energías renovables y almacenamiento.",
+    "pesos": {
+      "psoe": -85,
+      "pp": 100,
+      "frente_amplio": -100,
+      "vox": 100,
+      "podemos": -100,
+      "bng": -95
+    },
+    "matices": {
+      "psoe": "Mantiene el calendario pactado de cierre escalonado de las centrales nucleares entre 2027 y 2035.",
+      "pp": "Extensión inmediata de la vida útil de las centrales nucleares con aval del CSN para abaratar el recibo.",
+      "frente_amplio": "Rechazo total a la nuclear; apuesta por 100% renovables, autoconsumo y almacenamiento.",
+      "vox": "Prolongación de todas las nucleares existentes e impulso a nuevos reactores modulares para soberanía energética.",
+      "podemos": "Cierre nuclear definitivo y nacionalización de las redes eléctricas e hidroeléctricas.",
+      "bng": "Oposición histórica a la energía nuclear y sus residuos."
+    }
+  },
+  {
+    "id": "MP-22",
+    "eje": "Servicios Públicos",
+    "titulo": "Gratuidad universal de las escuelas infantiles de 0 a 3 años",
+    "meta_descripcion": "Garantizar plazas gratuitas de educación infantil de 0 a 3 años para todas las familias con el fin de fomentar la conciliación y la igualdad temprana.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso Transversal",
+    "analisis_solapamiento": "¡Consenso total en el objetivo, con matiz en el modelo de gestión! El PP presume de haberlo implantado ya en Galicia financiando tanto escuelas públicas como privadas/concertadas; PSOE, Frente Amplio, Podemos y BNG lo apoyan exigiendo que se haga prioritariamente mediante plazas de titularidad pública.",
+    "pesos": {
+      "psoe": 95,
+      "pp": 100,
+      "frente_amplio": 95,
+      "vox": 80,
+      "podemos": 95,
+      "bng": 95
+    },
+    "matices": {
+      "psoe": "Universalización progresiva del ciclo 0-3 años ampliando plazas en colegios públicos y escuelas municipales.",
+      "pp": "Exportar a toda España el modelo implantado por la Xunta en Galicia: 100% gratuito en centros públicos, de iniciativa social y privados.",
+      "frente_amplio": "Red 100% pública y gratuita de educación de 0 a 3 años acompañada de permisos parentales ampliados.",
+      "vox": "Apoya la gratuidad mediante cheque escolar e incentivos fiscales directos a la natalidad.",
+      "podemos": "Sistema público universal y gratuito de cuidados y escuelas infantiles de gestión directa.",
+      "bng": "Ampliación de la red pública autonómica ('Galiña Azul') para cubrir toda la demanda sin listas de espera."
+    }
+  },
+  {
+    "id": "MP-23",
+    "eje": "Servicios Públicos",
+    "titulo": "Prohibición de conciertos sanitarios privados y gestión 100% pública",
+    "meta_descripcion": "Blindar la gestión sanitaria directa prohibiendo derivar pacientes o presupuestos públicos a hospitales privados, e incluir dentista y óptica gratis.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Podemos, Frente Amplio y BNG exigen el fin total de los conciertos privados y la derogación de la Ley 15/97; el PSOE prioriza la gestión pública y tiempos máximos por ley (120 días cirugía / 48h primaria) sin prohibir conciertos complementarios. PP y VOX defienden usar todos los recursos públicos y privados disponibles para bajar listas de espera.",
+    "pesos": {
+      "psoe": 55,
+      "pp": -80,
+      "frente_amplio": 100,
+      "vox": -75,
+      "podemos": 100,
+      "bng": 95
+    },
+    "matices": {
+      "psoe": "Ley de tiempos máximos de espera e incorporación progresiva de salud bucodental y mental en el SNS.",
+      "pp": "Defiende la colaboración público-privada para reducir listas de espera e incentivos para médicos en zonas rurales.",
+      "frente_amplio": "Fin de conciertos privados, dentista y gafas gratuitas y 20 psicólogos por cada 100.000 habitantes.",
+      "vox": "Tarjeta sanitaria única nacional y libre elección de médico y centro (público o concertado).",
+      "podemos": "Derogación de la Ley 15/97, reversión de hospitales privatizados y psicólogos públicos sin sobremedicación.",
+      "bng": "Plan de choque de 2.000 M€ para atención primaria en el Sergas y fin de las derivaciones a la privada."
+    }
+  },
+  {
+    "id": "MP-24",
+    "eje": "Servicios Públicos",
+    "titulo": "Prestación o ayuda económica universal por cada hijo a cargo",
+    "meta_descripcion": "Apoyar económicamente a las familias con hijos menores mediante una asignación mensual universal o deducciones fiscales directas por nacimiento.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso con Distinta Vía",
+    "analisis_solapamiento": "Todos los partidos coinciden en la urgencia de apoyar la crianza ante el invierno demográfico (crítico en Galicia), pero difieren en la fórmula: la izquierda propone una prestación universal mensual igual para todas las madres/padres (150-200 €/mes), mientras PP y VOX prefieren deducciones crecientes en el IRPF y bonificaciones a familias numerosas.",
+    "pesos": {
+      "psoe": 75,
+      "pp": 80,
+      "frente_amplio": 100,
+      "vox": 90,
+      "podemos": 95,
+      "bng": 85
+    },
+    "matices": {
+      "psoe": "Extensión de la renta de crianza de 100 €/mes y ampliación de permisos de maternidad y paternidad.",
+      "pp": "Deducciones fiscales en el IRPF actualizadas a la inflación y equiparación de familias monoparentales a numerosas.",
+      "frente_amplio": "Prestación universal por crianza de 150 € mensuales por cada menor hasta los 18 años sin condición de renta.",
+      "vox": "Rebaja de 4 puntos de IRPF por cada hijo y exención total del IRPF para familias con 4 o más hijos.",
+      "podemos": "Renta universal de crianza y permisos retribuidos de 8 semanas al año para cuidados familiares.",
+      "bng": "Ayudas directas universales por crianza y refuerzo de servicios públicos de conciliación en el rural."
+    }
+  },
+  {
+    "id": "MP-25",
+    "eje": "Seguridad, Inmigración y Justicia",
+    "titulo": "Endurecimiento fronterizo, expulsión de irregulares y fin del arraigo",
+    "meta_descripcion": "Bloquear la entrada irregular con despliegue militar en fronteras, expulsar a inmigrantes sin papeles o que delincan y suprimir la regularización por arraigo.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Eje central del programa de VOX, compartido parcialmente por el PP en lo relativo al control fronterizo y expulsión de reincidentes. PSOE defiende una migración legal y ordenada con acuerdos en origen, y Frente Amplio, Podemos y BNG apuestan por los derechos humanos y la regularización.",
+    "pesos": {
+      "psoe": -40,
+      "pp": 55,
+      "frente_amplio": -95,
+      "vox": 100,
+      "podemos": -100,
+      "bng": -85
+    },
+    "matices": {
+      "psoe": "Vías de migración regular vinculada al empleo, lucha contra mafias y cooperación con países de origen.",
+      "pp": "Migración legal y ordenada vinculada a contratos en origen y expulsión de extranjeros que cometan delitos graves.",
+      "frente_amplio": "Vías legales y seguras, cierre de los CIE y respeto escrupuloso a los derechos humanos en frontera.",
+      "vox": "Militarización de Ceuta, Melilla y costas, deportación de irregulares, fin del arraigo y prioridad nacional en ayudas.",
+      "podemos": "Regularización administrativa extraordinaria e incondicional de todas las personas migrantes que viven en España.",
+      "bng": "Respeto a los derechos de las personas migrantes y transferencia de competencias de flujos laborales a Galicia."
+    }
+  },
+  {
+    "id": "MP-26",
+    "eje": "Seguridad, Inmigración y Justicia",
+    "titulo": "Elección directa del CGPJ por los propios jueces",
+    "meta_descripcion": "Reformar la Ley Orgánica del Poder Judicial para que los 12 vocales judiciales sean elegidos directamente por los jueces y magistrados sin voto de los partidos.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Coincidencia plena entre PP y VOX, que acusan al Gobierno de colonizar las instituciones. El PSOE, Frente Amplio, Podemos y BNG defienden que en una democracia todos los poderes emanan de la soberanía popular representada en el Parlamento (dado el sesgo conservador de la cúpula judicial).",
+    "pesos": {
+      "psoe": -85,
+      "pp": 100,
+      "frente_amplio": -85,
+      "vox": 95,
+      "podemos": -100,
+      "bng": -80
+    },
+    "matices": {
+      "psoe": "Defiende el modelo constitucional de elección parlamentaria por mayoría cualificada.",
+      "pp": "Reforma inmediata para que los jueces elijan directamente a los 12 vocales judiciales y blindaje de la Fiscalía.",
+      "frente_amplio": "Defiende la legitimidad parlamentaria y reformar el acceso a la carrera judicial mediante becas públicas.",
+      "vox": "Elección corporativa por los jueces para sacar a los partidos políticos del órgano de gobierno judicial.",
+      "podemos": "Rechaza el corporativismo judicial; exige democratizar el acceso a la judicatura y renovar por mayoría absoluta.",
+      "bng": "Reclama un Poder Judicial propio de Galicia (Tribunal Superior con plenas competencias de casación) y uso del gallego."
+    }
+  },
+  {
+    "id": "MP-27",
+    "eje": "Seguridad, Inmigración y Justicia",
+    "titulo": "Freno a las 'puertas giratorias' e inhabilitación de empresas corruptas",
+    "meta_descripcion": "Ampliar de 2 a 8-10 años la prohibición de que exministros entren en consejos de administración y vetar 20 años de contratos públicos a empresas corruptoras.",
+    "tipo": "graduacion",
+    "tipo_label": "Diferencia por Graduación",
+    "analisis_solapamiento": "Bandera regeneracionista de Frente Amplio, Podemos y BNG. El PSOE apoya regular los lobbies y reforzar la Oficina de Conflictos de Intereses (pero con plazos más cortos), y el PP y VOX centran su discurso anticorrupción más en endurecer el delito de malversación y prohibir indultos.",
+    "pesos": {
+      "psoe": 40,
+      "pp": 20,
+      "frente_amplio": 100,
+      "vox": 50,
+      "podemos": 100,
+      "bng": 95
+    },
+    "matices": {
+      "psoe": "Registro obligatorio de grupos de interés (lobbies) y refuerzo del régimen de incompatibilidades actual.",
+      "pp": "Centra su propuesta en agravar las penas por malversación y prohibir los indultos por corrupción política.",
+      "frente_amplio": "Prohibición de contratar con el Estado durante 20 años a empresas corruptas y veto de 8 años a puertas giratorias.",
+      "vox": "Eliminación de aforamientos políticos y prohibición de indultos por delitos de corrupción o sedición.",
+      "podemos": "Prohibición estricta de 10 años para altos cargos hacia eléctricas/banca e inhabilitación de corruptores.",
+      "bng": "Tolerancia cero con las puertas giratorias hacia el oligopolio energético y financiero."
+    }
+  },
+  {
+    "id": "MP-28",
+    "eje": "Exterior y Defensa",
+    "titulo": "Aumento del gasto en Defensa y compromiso firme con la OTAN",
+    "meta_descripcion": "Cumplir los compromisos de inversión militar con la Alianza Atlántica y la seguridad europea ante la inestabilidad geopolítica internacional.",
+    "tipo": "polarizacion",
+    "tipo_label": "Bloques Enfrentados",
+    "analisis_solapamiento": "Interesante geometría parlamentaria: aquí coinciden PSOE, PP y (con enfoque nacional) VOX frente al rechazo frontal de sus socios de izquierda (Frente Amplio, Podemos y BNG), que se oponen al rearme militarista.",
+    "pesos": {
+      "psoe": 75,
+      "pp": 100,
+      "frente_amplio": -65,
+      "vox": 80,
+      "podemos": -100,
+      "bng": -95
+    },
+    "matices": {
+      "psoe": "Cumplimiento fiable de los compromisos con la OTAN y la defensa europea, destacando el empleo industrial (ej. Navantia Ferrol).",
+      "pp": "Fidelidad atlántica sin fisuras, aumento presupuestario en Defensa y apoyo a las Fuerzas Armadas.",
+      "frente_amplio": "Rechaza aumentar el gasto militar a costa del gasto social; pide autonomía estratégica europea pacífica.",
+      "vox": "Refuerzo del presupuesto militar para garantizar la soberanía y defensa de las fronteras nacionales.",
+      "podemos": "Lema 'Paz': rechazo absoluto al rearme, salida de la OTAN y cierre de las bases de Rota y Morón.",
+      "bng": "Posición histórica pacifista y antiimperialista; rechazo a la OTAN y al incremento del gasto militar."
+    }
+  },
+  {
+    "id": "MP-29",
+    "eje": "Exterior y Defensa",
+    "titulo": "Cláusulas espejo a las importaciones agrícolas y pesqueras",
+    "meta_descripcion": "Exigir en las aduanas que ningún producto agroalimentario o pesquero de terceros países entre en el mercado si no cumple las mismas normas que los productores locales.",
+    "tipo": "consenso",
+    "tipo_label": "Consenso Transversal",
+    "analisis_solapamiento": "¡Otra sorprendente coincidencia transversal! Desde el soberanismo de derechas (VOX, PP) hasta el nacionalismo gallego de izquierdas (BNG) y Podemos coinciden en proteger al campo y al mar frente a la competencia desleal de tratados de libre comercio.",
+    "pesos": {
+      "psoe": 55,
+      "pp": 85,
+      "frente_amplio": 70,
+      "vox": 100,
+      "podemos": 80,
+      "bng": 95
+    },
+    "matices": {
+      "psoe": "Defiende incluir cláusulas de reciprocidad ambiental y fitosanitaria dentro de los acuerdos comerciales de la UE.",
+      "pp": "Exigencia de controles en frontera y reciprocidad normativa para proteger la rentabilidad de agricultores y ganaderos.",
+      "frente_amplio": "Revisión de tratados comerciales para garantizar estándares laborales y ecológicos justos.",
+      "vox": "Suspensión inmediata de acuerdos con terceros países (como Marruecos o Mercosur) que hundan al productor nacional.",
+      "podemos": "Soberanía alimentaria, precios justos en origen y freno a los tratados de libre comercio especulativos.",
+      "bng": "Defensa férrea del sector lácteo, cárnico y pesquero gallego frente a importaciones sin controles equivalentes."
+    }
+  },
+  {
+    "id": "MP-30",
+    "eje": "Exterior y Defensa",
+    "titulo": "Embargo total de armas a Israel y defensa del Estado palestino",
+    "meta_descripcion": "Aprobar por ley el embargo integral de compraventa y tránsito de armamento con Israel por la vulneración de derechos humanos y respaldar a Palestina.",
+    "tipo": "polarizacion",
+    "tipo_label": "Graduación / Polarización",
+    "analisis_solapamiento": "Frente Amplio, Podemos y BNG exigen un embargo total por ley y ruptura de relaciones; el PSOE defiende el reconocimiento del Estado palestino y la suspensión de licencias de exportación de armas; PP y VOX se oponen a medidas unilaterales contra Israel.",
+    "pesos": {
+      "psoe": 65,
+      "pp": -60,
+      "frente_amplio": 100,
+      "vox": -95,
+      "podemos": 100,
+      "bng": 100
+    },
+    "matices": {
+      "psoe": "Reconocimiento oficial del Estado palestino, apoyo a la ONU/UNRWA y no concesión de licencias de venta de armas.",
+      "pp": "Defiende la solución de dos Estados en consenso con la UE pero rechaza romper relaciones o embargos unilaterales.",
+      "frente_amplio": "Embargo total de compraventa y tránsito de armas por Real Decreto-ley y sanciones internacionales.",
+      "vox": "Respaldo sin matices a Israel en su lucha contra el terrorismo y rechazo frontal al embargo.",
+      "podemos": "Ruptura inmediata de relaciones diplomáticas, comerciales y militares con Israel y embargo integral.",
+      "bng": "Solidaridad internacionalista activa con Palestina, embargo total de armas y sanciones."
+    }
+  }
+]

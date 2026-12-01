@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elecciones Generales 29-N 2026 — Observatorio de Resultados y Programas</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --card: #1a2234;
+      --card-hover: #243047;
+      --border: #2a3750;
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 32px 20px 60px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    header .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    header p { color: var(--muted); max-width: 720px; margin: 0 auto; font-size: 0.96rem; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(17, 24, 39, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .hero-text { flex: 1; min-width: 260px; }
+    .hero-text h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
+    .hero-text p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 12px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #082f49;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 13px 22px;
+      border-radius: 10px;
+      transition: transform 0.15s, filter 0.15s;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .sec-title {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    .card:hover {
+      background: var(--card);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card h3 { font-size: 1.02rem; font-weight: 700; }
+    .card p { font-size: 0.83rem; color: var(--muted); flex: 1; }
+    .card .go { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="tag">Elecciones Generales · 29 de noviembre de 2026</span>
+      <h1>Observatorio Electoral 29-N 2026</h1>
+      <p>Análisis interactivo de resultados oficiales del Ministerio del Interior (España y Galicia) y estudio comparativo de programas electorales.</p>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Observatorio de Resultados 29-N 2026</h2>
+        <p>Explora el escrutinio oficial al 99,99% con cierre completo del censo en los 8.132 municipios, monitoriza los escaños en disputa ante el voto CERA y simula cómo cambiaría el Congreso bajo 10 sistemas electorales del mundo o tu propio modelo Ad-Hoc.</p>
+        <div class="hero-pills">
+          <span class="pill">Mapa Multinivel (CCAA · Provincias · 8.132 Municipios)</span>
+          <span class="pill">Cierre 100% Censo CER</span>
+          <span class="pill">Radar Escaños CERA</span>
+          <span class="pill">Simulador D'Hondt / Sainte-Laguë / Hare / Ad-Hoc</span>
+        </div>
+      </div>
+      <a class="cta-btn" href="apps/observatorio_resultados_29N.html">Abrir Observatorio →</a>
+    </section>
+
+    <div class="sec-title">Estudio previo de Programas Electorales 29-N</div>
+    <section class="grid">
+      <a class="card" href="apps/atlas_meta_propuestas_29N.html">
+        <h3>El Telar de los Programas</h3>
+        <p>Partitura editorial y rueda interactiva de las 30 meta-propuestas sintetizadas de los partidos.</p>
+        <span class="go">Abrir aplicación →</span>
+      </a>
+      <a class="card" href="apps/juego_electoral_29N.html">
+        <h3>Juego Electoral «A Ciegas»</h3>
+        <p>Test interactivo de dilemas programáticos sin nombres de partidos con brújula política 2D.</p>
+        <span class="go">Abrir aplicación →</span>
+      </a>
+      <a class="card" href="apps/matriz_visual_interactiva.html">
+        <h3>Visualizador de Afinidades</h3>
+        <p>Radar multidimensional 8D, mapa de calor de coincidencias y duelos cara a cara entre programas.</p>
+        <span class="go">Abrir aplicación →</span>
+      </a>
+      <a class="card" href="apps/comparador_electoral_29N.html">
+        <h3>Buscador y Comparador Temático</h3>
+        <p>Filtra y busca medidas reales por partido, eje estratégico o palabra clave.</p>
+        <span class="go">Abrir aplicación →</span>
+      </a>
+    </section>
+
+    <footer>
+      Datos electorales oficiales: Ministerio del Interior (escrutinio provisional 29-N 2026) · Cartografía oficial TopoJSON MIR/IGN · Código y pipeline ETL en Python + DuckDB.
+    </footer>
+  </div>
+</body>
+</html>

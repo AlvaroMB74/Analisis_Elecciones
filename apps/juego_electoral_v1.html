@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>¿A quién votas a ciegas? (v1.0 Universal) — El Test Gamificado del 29N</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #131b2e;
+      --border: #22304d;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      --psoe: #ef4444;
+      --pp: #0284c7;
+      --frente_amplio: #ec4899;
+      --vox: #84cc16;
+      --podemos: #a855f7;
+      --bng: #3b82f6;
+
+      --accent: #38bdf8;
+      --btn-agree-max: #10b981;
+      --btn-agree: #34d399;
+      --btn-neutral: #64748b;
+      --btn-disagree: #fb923c;
+      --btn-disagree-max: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, #090d16 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Sound button */
+    .sound-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(19, 27, 46, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .sound-toggle:hover {
+      background: var(--card-bg);
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .game-wrapper {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* INTRO SCREEN */
+    .intro-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .game-logo-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 14px;
+    }
+
+    h1.game-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #38bdf8 0%, #c084fc 50%, #f43f5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.intro-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 24px;
+      background: rgba(9, 13, 22, 0.6);
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .feature-icon {
+      font-size: 1.15rem;
+    }
+
+    .btn-start {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #090d16;
+      border: none;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-start:active {
+      transform: translateY(1px);
+    }
+
+    /* QUIZ SCREEN */
+    .quiz-header {
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      position: relative;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .question-category {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #f8fafc;
+      margin-top: 16px;
+    }
+
+    /* Options grid */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: #27354f;
+      border-color: #475569;
+      transform: translateX(4px);
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .opt-icon {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .btn-opt-max-agree:hover { border-color: var(--btn-agree-max); background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+    .btn-opt-agree:hover { border-color: var(--btn-agree); background: rgba(52, 211, 153, 0.15); color: #a7f3d0; }
+    .btn-opt-neutral:hover { border-color: var(--btn-neutral); background: rgba(100, 116, 139, 0.15); color: #cbd5e1; }
+    .btn-opt-disagree:hover { border-color: var(--btn-disagree); background: rgba(251, 146, 60, 0.15); color: #fed7aa; }
+    .btn-opt-max-disagree:hover { border-color: var(--btn-disagree-max); background: rgba(244, 63, 94, 0.15); color: #fecdd3; }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+      background: #1e293b;
+      color: var(--text);
+    }
+
+    /* RESULT SCREEN */
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    /* Result 2D Chart is the MAIN HERO ELEMENT */
+    .hero-chart-container {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .hero-chart-box {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .hero-user-cluster-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      margin-top: 10px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    /* Compact secondary affinity list */
+    .compact-podium {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .compact-party-card {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .compact-party-card.is-top {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .compact-party-card .crown-mini {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 0.85rem;
+    }
+
+    .compact-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compact-score {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .compact-meter {
+      height: 5px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .compact-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .compact-leader {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Reveal accordion */
+    .reveal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .reveal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reveal-item {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .reveal-user-ans {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .reveal-party-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #fff;
+      display: inline-block;
+    }
+
+    .btn-restart {
+      width: 100%;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .btn-restart:hover {
+      background: #334155;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sound Toggle -->
+  <button id="soundBtn" class="sound-toggle" onclick="toggleSound()">
+    <span id="soundIcon">🔊</span>
+    <span id="soundText" style="font-weight:700;">Sonido ON</span>
+  </button>
+
+  <div class="game-wrapper">
+
+    <!-- SCREEN 1: INTRO -->
+    <div id="introScreen" class="screen active">
+      <div class="intro-card">
+        <span class="game-logo-badge">Elecciones 29N • Foco Galicia</span>
+        <h1 class="game-title">¿A quién votas a ciegas?</h1>
+        <p class="intro-desc">
+          Test interactivo de dilemas reales: <strong>12 preguntas seleccionadas aleatoriamente</strong> en cada partida, 
+          redactadas sin nombres de partidos para que opines con total independencia.
+        </p>
+
+        <div class="features-list">
+          <div class="feature-item">
+            <span class="feature-icon">🎲</span>
+            <span><strong>Partida dinámica:</strong> Selección y orden aleatorio en cada juego.</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🗺️</span>
+            <span><strong>Gráfico de afinidad prioritario:</strong> Ubícate en el mapa ideológico 2D.</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔍</span>
+            <span><strong>Desglose final:</strong> Descubre qué partido propuso realmente cada medida.</span>
+          </div>
+        </div>
+
+        <button class="btn-start" onclick="startGame()">
+          ¡Jugar ahora! (~3 min) 🚀
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: QUIZ -->
+    <div id="quizScreen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-bar-container">
+          <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="questionCounter">Pregunta 1 de 12</span>
+          <span id="questionTopic">Tema</span>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <span id="categoryBadge" class="question-category">Tema</span>
+        <div id="questionText" class="question-text">
+          Cargando propuesta...
+        </div>
+      </div>
+
+      <div class="options-grid">
+        <button class="option-btn btn-opt-max-agree" onclick="selectAnswer(2)">
+          <span class="opt-icon">💚</span>
+          <span>Muy de acuerdo</span>
+        </button>
+        <button class="option-btn btn-opt-agree" onclick="selectAnswer(1)">
+          <span class="opt-icon">🟢</span>
+          <span>De acuerdo</span>
+        </button>
+        <button class="option-btn btn-opt-neutral" onclick="selectAnswer(0)">
+          <span class="opt-icon">⚪</span>
+          <span>Neutral / Indiferente</span>
+        </button>
+        <button class="option-btn btn-opt-disagree" onclick="selectAnswer(-1)">
+          <span class="opt-icon">🟠</span>
+          <span>En desacuerdo</span>
+        </button>
+        <button class="option-btn btn-opt-max-disagree" onclick="selectAnswer(-2)">
+          <span class="opt-icon">🔴</span>
+          <span>Totalmente en desacuerdo</span>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="backBtn" class="btn-back" onclick="previousQuestion()" style="visibility:hidden;">
+          ← Pregunta anterior
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: RESULTS -->
+    <div id="resultScreen" class="screen">
+      <div class="result-card">
+        <span class="game-logo-badge">Tu Posición en el Tablero</span>
+        <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:4px; color:#fff;">
+          Gráfico de Afinidad Ideológica 29N
+        </h2>
+        <p style="color:var(--text-muted); font-size:0.85rem;">
+          Tu perfil comparado directamente con la posición de las 6 formaciones en el mapa:
+        </p>
+
+        <!-- MAIN HERO: 2D Political Compass (SVG Nativo Compatible iPhone/iOS/Android) -->
+        <div class="hero-chart-container">
+          <div class="hero-chart-box" id="userCompassSVGBox"></div>
+          <div id="userClusterBanner" class="hero-user-cluster-banner">
+            Calculando afinidad...
+          </div>
+        </div>
+
+        <!-- SECONDARY: Compact Party Percentages -->
+        <div style="margin-top:20px; text-align:left;">
+          <h3 style="font-size:0.95rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">
+            Afinidad Numérica por Partido
+          </h3>
+          <div class="compact-podium" id="compactPodium"></div>
+        </div>
+      </div>
+
+      <!-- Reveal answers -->
+      <div class="reveal-box">
+        <div class="reveal-title">
+          <span>🔍 Qué partido defendía realmente cada medida</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+          Comprueba cómo encajan tus respuestas con los programas reales:
+        </p>
+        <div id="revealList"></div>
+      </div>
+
+      <button class="btn-restart" onclick="restartGame()">
+        🔄 Jugar otra partida con preguntas nuevas
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // Audio synthesis using Web Audio API
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Confeti nativo ligero 100% compatible con iOS/iPhone sin librerías externas
+    function launchNativeConfetti() {
+      try {
+        const c = document.createElement('canvas');
+        c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+        document.body.appendChild(c);
+        const ctx = c.getContext('2d');
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const colors = ['#38bdf8', '#ef4444', '#ec4899', '#84cc16', '#a855f7', '#fbbf24'];
+        const pieces = Array.from({ length: 65 }, () => ({
+          x: c.width / 2 + (Math.random() - 0.5) * 80,
+          y: c.height * 0.55,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 6.28,
+          vrot: (Math.random() - 0.5) * 0.25
+        }));
+        let frame = 0;
+        function tick() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.38;
+            p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          if (++frame < 85) requestAnimationFrame(tick);
+          else c.remove();
+        }
+        requestAnimationFrame(tick);
+      } catch (e) {}
+    }
+
+    function playTone(freq, type, duration, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function soundClick() { playTone(540, 'sine', 0.08); }
+    function soundWhoosh() { playTone(320, 'triangle', 0.12); }
+    function soundFanfare() {
+      if (!soundEnabled) return;
+      playTone(440, 'triangle', 0.14, 0);
+      playTone(554, 'triangle', 0.14, 0.12);
+      playTone(659, 'triangle', 0.22, 0.24);
+      playTone(880, 'triangle', 0.45, 0.38);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundText').textContent = soundEnabled ? 'Sonido ON' : 'Silencio';
+    }
+
+    // Party definitions
+    const parties = {
+      psoe: { name: "PSOE", leader: "Pedro Sánchez", color: "#ef4444" },
+      pp: { name: "PP", leader: "Alberto Núñez Feijóo", color: "#0284c7" },
+      frente_amplio: { name: "Frente Amplio", leader: "Ada Colau", color: "#ec4899" },
+      vox: { name: "VOX", leader: "Santiago Abascal", color: "#84cc16" },
+      podemos: { name: "Podemos", leader: "Irene Montero", color: "#a855f7" },
+      bng: { name: "BNG", leader: "Néstor Rego / Ana Pontón", color: "#3b82f6" }
+    };
+
+    // Master Question Pool (24 carefully neutral, nuanced proposals)
+    const masterQuestionPool = [
+      {
+        id: "q1",
+        category: "Vivienda",
+        text: "Para que la vivienda sea asequible, el Estado debe intervenir fijando topes legales a los precios de alquiler en barrios donde la gente no llega a fin de mes.",
+        weights: { podemos: 2.0, frente_amplio: 1.8, bng: 1.4, psoe: 1.0, pp: -1.8, vox: -2.0 },
+        ecoWeight: -1.6, terrWeight: 0.2,
+        realSources: [
+          { party: "podemos", note: "Bajada forzosa por ley de hasta un 40% en alquileres." },
+          { party: "frente_amplio", note: "1% del PIB para vivienda pública y contratos indefinidos." },
+          { party: "psoe", note: "Tope a alquileres en zonas tensionadas y avales ICO de 50.000 €." },
+          { party: "bng", note: "Parque público de alquiler social sin privatización de suelo." }
+        ]
+      },
+      {
+        id: "q2",
+        category: "Vivienda y Propiedad",
+        text: "La mejor forma de solucionar la escasez de vivienda es dar seguridad a los propietarios, agilizando los desalojos en 24 horas y liberalizando más suelo para construir.",
+        weights: { vox: 2.0, pp: 1.8, psoe: -0.6, bng: -1.5, frente_amplio: -1.8, podemos: -2.0 },
+        ecoWeight: 1.5, terrWeight: -0.4,
+        realSources: [
+          { party: "pp", note: "Construcción de 1.000.000 de viviendas con nueva Ley del Suelo y ley antiokupa 24h." },
+          { party: "vox", note: "Desalojo de okupaciones en 24h y declaración de suelo no protegido como urbanizable." }
+        ]
+      },
+      {
+        id: "q3",
+        category: "Fiscalidad",
+        text: "Las personas jóvenes que empiezan su carrera laboral o abren un negocio deberían estar libres de pagar IRPF y cuota en sus comienzos para premiar el emprendimiento.",
+        weights: { pp: 2.0, vox: 1.5, psoe: -0.4, bng: -0.4, frente_amplio: -1.0, podemos: -1.4 },
+        ecoWeight: 1.4, terrWeight: 0,
+        realSources: [
+          { party: "pp", note: "Exención del 100% de IRPF el primer año para jóvenes 18-35 años y cuota cero 2 años a autónomos." },
+          { party: "vox", note: "Cuota cero para autónomos con rendimientos inferiores al Salario Mínimo." }
+        ]
+      },
+      {
+        id: "q4",
+        category: "Impuestos",
+        text: "Los sectores que acumulan beneficios extraordinarios, como la gran banca o las energéticas, deben tener una tributación especial permanente para financiar la sanidad y educación.",
+        weights: { podemos: 2.0, frente_amplio: 2.0, bng: 1.5, psoe: 1.4, pp: -1.8, vox: -2.0 },
+        ecoWeight: -1.7, terrWeight: 0.2,
+        realSources: [
+          { party: "frente_amplio", note: "Fondo de 10.000 M€ en impuestos estructurales a banca, energéticas y fortunas." },
+          { party: "podemos", note: "Impuesto permanente del 50% sobre beneficios netos bancarios." },
+          { party: "psoe", note: "Mantenimiento indefinido de gravámenes extraordinarios." },
+          { party: "bng", note: "Fiscalidad a multinacionales e industrias extractivas en Galicia." }
+        ]
+      },
+      {
+        id: "q5",
+        category: "Jornada Laboral",
+        text: "Con el avance tecnológico actual, se debería rebajar por ley la jornada de trabajo (hacia las 32 o 36 horas) sin que las nóminas se vean reducidas.",
+        weights: { frente_amplio: 2.0, podemos: 1.8, bng: 1.2, psoe: 1.0, pp: -1.8, vox: -2.0 },
+        ecoWeight: -1.5, terrWeight: 0.1,
+        realSources: [
+          { party: "frente_amplio", note: "Jornada laboral de 32h (4 días) sin reducción salarial." },
+          { party: "podemos", note: "Jornada laboral fijada en 30 horas semanales por ley." },
+          { party: "psoe", note: "Reducción hacia una media de 36 horas en 2030." }
+        ]
+      },
+      {
+        id: "q6",
+        category: "Salarios",
+        text: "El salario mínimo legal debe incrementarse con fuerza aunque a algunas empresas les suponga mayores costes de contratación.",
+        weights: { podemos: 2.0, frente_amplio: 1.5, bng: 1.4, psoe: 0.8, pp: -1.6, vox: -1.8 },
+        ecoWeight: -1.5, terrWeight: 0,
+        realSources: [
+          { party: "podemos", note: "SMI elevado a 1.800 € mensuales en 14 pagas." },
+          { party: "psoe", note: "SMI blindado permanentemente en el 60% del salario medio." },
+          { party: "bng", note: "Subida continua del SMI atendiendo al coste de vida." }
+        ]
+      },
+      {
+        id: "q7",
+        category: "Infraestructuras",
+        text: "Las grandes autopistas de peaje que estructuran el país (como la AP-9) deberían ser rescatadas por el Estado y pasar a ser de uso completamente gratuito.",
+        weights: { bng: 2.0, frente_amplio: 1.8, podemos: 1.8, pp: 1.0, psoe: 0.8, vox: 0.8 },
+        ecoWeight: -0.4, terrWeight: 1.7,
+        realSources: [
+          { party: "bng", note: "Anulación de prórroga a Audasa y rescate inmediato con peajes cero en AP-9 y AP-53." },
+          { party: "frente_amplio", note: "Rescate público estatal e inmediata supresión de peajes." },
+          { party: "podemos", note: "Rescate forzoso sin indemnización de la concesión privada." },
+          { party: "pp", note: "Traspaso y rescate presupuestario coordinado con la Xunta." },
+          { party: "psoe", note: "Mantenimiento de bonificaciones y hoja de ruta de traspaso." }
+        ]
+      },
+      {
+        id: "q8",
+        category: "Energía y Territorio",
+        text: "Los territorios que soportan presas y parques eólicos exportando energía a otras regiones deberían tener un descuento directo en su factura de la luz.",
+        weights: { bng: 2.0, frente_amplio: 1.8, podemos: 1.5, psoe: -0.3, pp: -0.5, vox: -1.2 },
+        ecoWeight: -0.8, terrWeight: 1.8,
+        realSources: [
+          { party: "bng", note: "Tarifa eléctrica gallega con descuento del 30-50% en la factura." },
+          { party: "frente_amplio", note: "Tarifa eléctrica bonificada por saldo exportador de renovables." }
+        ]
+      },
+      {
+        id: "q9",
+        category: "Medio Ambiente e Industria",
+        text: "Es preferible frenar o condicionar macroproyectos industriales si existe riesgo de que contaminen ríos, rías o alteren actividades tradicionales como el marisqueo.",
+        weights: { bng: 2.0, podemos: 1.8, frente_amplio: 1.8, psoe: 0.3, pp: -1.5, vox: -1.8 },
+        ecoWeight: -1.2, terrWeight: 1.5,
+        realSources: [
+          { party: "bng", note: "Paralización total del proyecto de la celulosa Altri en Palas de Rei." },
+          { party: "frente_amplio", note: "Freno a megaproyectos industriales depredadores de agua." },
+          { party: "podemos", note: "Cierre y recuperación de terrenos en rías ocupados por Ence." }
+        ]
+      },
+      {
+        id: "q10",
+        category: "Energía",
+        text: "Para asegurar energía barata y constante sin depender de terceros países, conviene prolongar el funcionamiento de las centrales nucleares existentes.",
+        weights: { pp: 2.0, vox: 2.0, psoe: -1.8, frente_amplio: -2.0, podemos: -2.0, bng: -2.0 },
+        ecoWeight: 1.4, terrWeight: -0.4,
+        realSources: [
+          { party: "pp", note: "Prórroga y reactivación nuclear para abaratar la energía de pymes." },
+          { party: "vox", note: "Soberanía energética nacional y apuesta nuclear sin prejuicios." }
+        ]
+      },
+      {
+        id: "q11",
+        category: "Financiación Territorial",
+        text: "Cada comunidad histórica debería poder recaudar y gestionar directamente todos sus impuestos en lugar de depender del reparto del Estado central.",
+        weights: { bng: 2.0, podemos: 1.2, frente_amplio: 0.8, psoe: -1.5, pp: -2.0, vox: -2.0 },
+        ecoWeight: -0.5, terrWeight: 2.0,
+        realSources: [
+          { party: "bng", note: "Concierto Económico Gallego con recaudación íntegra de tributos y cupo." },
+          { party: "podemos", note: "Soberanía fiscal y derecho de autodeterminación." }
+        ]
+      },
+      {
+        id: "q12",
+        category: "Modelo de Estado",
+        text: "Tener 17 sistemas sanitarios y educativos fragmenta el país; sería más eficiente que el Gobierno central recuperase el control de estas áreas.",
+        weights: { vox: 2.0, pp: -0.4, psoe: -1.8, frente_amplio: -2.0, podemos: -2.0, bng: -2.0 },
+        ecoWeight: 0.5, terrWeight: -2.0,
+        realSources: [
+          { party: "vox", note: "Supresión de parlamentos autonómicos y recentralización ministerial." },
+          { party: "pp", note: "Defiende el modelo autonómico con coordinación estatal." }
+        ]
+      },
+      {
+        id: "q13",
+        category: "Ayudas Sociales",
+        text: "En situaciones de recursos limitados, las ayudas sociales y el acceso a viviendas públicas protegidas deberían dar preferencia a las familias de nacionalidad española.",
+        weights: { vox: 2.0, pp: 1.0, psoe: -1.5, frente_amplio: -2.0, podemos: -2.0, bng: -2.0 },
+        ecoWeight: 0.8, terrWeight: -1.2,
+        realSources: [
+          { party: "vox", note: "Principio de Prioridad Nacional en vivienda, empleo y ayudas sociales." },
+          { party: "pp", note: "Control riguroso y ordenado del acceso a prestaciones." }
+        ]
+      },
+      {
+        id: "q14",
+        category: "Sanidad",
+        text: "El sistema sanitario debería gestionar todos los tratamientos con medios propios, sin derivar dinero público a clínicas o empresas privadas.",
+        weights: { podemos: 2.0, frente_amplio: 2.0, bng: 1.5, psoe: 0.9, pp: -1.5, vox: -1.2 },
+        ecoWeight: -1.6, terrWeight: 0.3,
+        realSources: [
+          { party: "frente_amplio", note: "Prohibición de nuevos conciertos sanitarios y dentista/gafas públicas." },
+          { party: "podemos", note: "Derogación de la ley 15/97 que habilitó privatizaciones sanitarias." },
+          { party: "psoe", note: "Garantía por ley de tiempos máximos en listas de espera." },
+          { party: "bng", note: "Fondo de 2.000 M€ para rescatar la atención primaria gallega." }
+        ]
+      },
+      {
+        id: "q15",
+        category: "Defensa y Alianzas",
+        text: "España debería recortar su gasto militar y reducir su dependencia de pactos bélicos internacionales, promoviendo una diplomacia neutral de paz.",
+        weights: { podemos: 2.0, bng: 1.4, frente_amplio: 0.8, psoe: -1.8, pp: -2.0, vox: -1.5 },
+        ecoWeight: -0.6, terrWeight: 0.8,
+        realSources: [
+          { party: "podemos", note: "Salida formal de la OTAN y desmantelamiento de bases estadounidenses." },
+          { party: "bng", note: "Solidaridad antiimperialista y rechazo al rearme militar." }
+        ]
+      },
+      {
+        id: "q16",
+        category: "Turismo y Vivienda",
+        text: "Se deben congelar o restringir drásticamente las licencias de pisos turísticos en los centros urbanos para evitar que desplacen a los residentes de toda la vida.",
+        weights: { podemos: 2.0, frente_amplio: 2.0, bng: 1.5, psoe: 1.2, pp: -1.2, vox: -1.6 },
+        ecoWeight: -1.3, terrWeight: 0.3,
+        realSources: [
+          { party: "podemos", note: "Moratoria de 5 años para licencias turísticas en urbes >200.000 hab." },
+          { party: "frente_amplio", note: "Recorte del 50% de licencias turísticas en municipios tensionados." },
+          { party: "psoe", note: "Registro estatal de viviendas turísticas y autorización de comunidades." }
+        ]
+      },
+      {
+        id: "q17",
+        category: "Pensiones",
+        text: "Las pensiones públicas deben subir obligatoriamente cada año según el IPC real, sin importar el déficit o la coyuntura presupuestaria.",
+        weights: { psoe: 2.0, frente_amplio: 2.0, podemos: 2.0, bng: 1.8, pp: 0.5, vox: 0.2 },
+        ecoWeight: -1.4, terrWeight: 0,
+        realSources: [
+          { party: "psoe", note: "Blindaje legal innegociable de la revalorización con el IPC." },
+          { party: "frente_amplio", note: "Jubilación a los 65 años e igualación de pensión mínima al SMI." },
+          { party: "podemos", note: "Garantía de pensiones dignas financiadas con impuestos a rentas altas." }
+        ]
+      },
+      {
+        id: "q18",
+        category: "Mercado Laboral",
+        text: "Para que las empresas contraten con más confianza, se debería simplificar y abaratar la indemnización en caso de despido improcedente.",
+        weights: { vox: 2.0, pp: 1.8, psoe: -1.5, bng: -1.8, frente_amplio: -1.8, podemos: -2.0 },
+        ecoWeight: 1.7, terrWeight: -0.2,
+        realSources: [
+          { party: "vox", note: "Derogación de la reforma laboral para flexibilizar la contratación." },
+          { party: "pp", note: "Lucha contra el absentismo y reducción de costes laborales no salariales." }
+        ]
+      },
+      {
+        id: "q19",
+        category: "Sector Primario y Pesca",
+        text: "Hay que rechazar normativas ambientales europeas si limitan las artes de pesca tradicionales de nuestra flota o la rentabilidad de las granjas locales.",
+        weights: { vox: 2.0, pp: 1.7, bng: 1.5, psoe: 0.4, frente_amplio: -0.6, podemos: -0.8 },
+        ecoWeight: 0.7, terrWeight: 1.0,
+        realSources: [
+          { party: "vox", note: "Derogación de directivas climáticas y aranceles espejo en fronteras." },
+          { party: "pp", note: "Oposición frontal a los vetos a la pesca de fondo dictados por Bruselas." },
+          { party: "bng", note: "Defensa de la flota gallega artesanal frente a los recortes de cuotas europeas." }
+        ]
+      },
+      {
+        id: "q20",
+        category: "Justicia",
+        text: "Los miembros del órgano de gobierno de los jueces deberían ser elegidos directamente por los propios jueces sin intervención de los partidos políticos en el Parlamento.",
+        weights: { pp: 2.0, vox: 1.8, psoe: -1.6, bng: -1.4, frente_amplio: -1.6, podemos: -1.8 },
+        ecoWeight: 0.4, terrWeight: -0.5,
+        realSources: [
+          { party: "pp", note: "Reforma de la LOPJ para que 12 vocales del CGPJ sean elegidos directamente por jueces." },
+          { party: "vox", note: "Despolitización judicial y elección corporativa." }
+        ]
+      },
+      {
+        id: "q21",
+        category: "Lengua e Identidad",
+        text: "En comunidades bilingües como Galicia, el uso de la lengua propia debe ser prioritario y protegido en las aulas y juzgados frente al avance del castellano.",
+        weights: { bng: 2.0, podemos: 1.2, frente_amplio: 1.2, psoe: 0.6, pp: -1.2, vox: -2.0 },
+        ecoWeight: 0, terrWeight: 2.0,
+        realSources: [
+          { party: "bng", note: "Blindaje del idioma gallego en la enseñanza y administración judicial." },
+          { party: "vox", note: "Garantía de estudiar y trabajar exclusivamente en español en toda España." }
+        ]
+      },
+      {
+        id: "q22",
+        category: "Cesta de la Compra",
+        text: "El Gobierno debería fijar precios máximos por ley a una lista básica de alimentos para que los grandes supermercados no especulen con los productos esenciales.",
+        weights: { podemos: 2.0, frente_amplio: 1.6, bng: 1.2, psoe: 0.2, pp: -1.8, vox: -1.8 },
+        ecoWeight: -1.7, terrWeight: 0,
+        realSources: [
+          { party: "podemos", note: "Tope a la cesta básica de 50 alimentos y cadena pública de supermercados." },
+          { party: "frente_amplio", note: "Regulación estricta de márgenes y alimentos asequibles." }
+        ]
+      },
+      {
+        id: "q23",
+        category: "Administración Pública",
+        text: "El Estado debería hacer una auditoría profunda para eliminar empresas públicas y organismos redundantes, reduciendo el gasto político a la mitad.",
+        weights: { vox: 2.0, pp: 1.8, psoe: -1.2, bng: -1.0, frente_amplio: -1.6, podemos: -1.8 },
+        ecoWeight: 1.6, terrWeight: -0.6,
+        realSources: [
+          { party: "vox", note: "Supresión de subvenciones a partidos, sindicatos y organismos ideológicos." },
+          { party: "pp", note: "Auditoría integral del gasto público en los primeros 100 días de mandato." }
+        ]
+      },
+      {
+        id: "q24",
+        category: "Cuidado y Familia",
+        text: "Se debería implantar una ayuda universal mensual por cada hijo a cargo financiada íntegramente con impuestos, independientemente del nivel de ingresos de los padres.",
+        weights: { frente_amplio: 2.0, podemos: 1.8, psoe: 1.2, bng: 1.2, pp: 0.2, vox: 0.5 },
+        ecoWeight: -1.4, terrWeight: 0.2,
+        realSources: [
+          { party: "frente_amplio", note: "Renta universal por crianza de 150 €/mes por hijo hasta los 18 años." },
+          { party: "psoe", note: "Ampliación de prestaciones y permisos de cuidados remunerados." }
+        ]
+      }
+    ];
+
+    // Number of questions per play session
+    const QUESTIONS_PER_GAME = 12;
+    let activeQuestions = [];
+    let currentQuestionIdx = 0;
+    let userAnswers = {}; // question.id -> -2 to +2
+
+    // Shuffle helper
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame() {
+      soundWhoosh();
+      document.getElementById('introScreen').classList.remove('active');
+      document.getElementById('quizScreen').classList.add('active');
+
+      // Select random subset of 12 questions and shuffle them
+      const shuffled = shuffleArray(masterQuestionPool);
+      activeQuestions = shuffled.slice(0, QUESTIONS_PER_GAME);
+
+      currentQuestionIdx = 0;
+      userAnswers = {};
+      showQuestion(0);
+    }
+
+    function showQuestion(idx) {
+      currentQuestionIdx = idx;
+      const q = activeQuestions[idx];
+      const total = activeQuestions.length;
+
+      // Update progress
+      const progressPercent = ((idx + 1) / total) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+      document.getElementById('questionCounter').textContent = `Pregunta ${idx + 1} de ${total}`;
+      document.getElementById('questionTopic').textContent = q.category;
+      document.getElementById('categoryBadge').textContent = q.category;
+      document.getElementById('questionText').textContent = q.text;
+
+      // Back button visibility
+      document.getElementById('backBtn').style.visibility = idx > 0 ? 'visible' : 'hidden';
+
+      // Card animation
+      const card = document.querySelector('.question-card');
+      card.style.animation = 'none';
+      card.offsetHeight; // trigger reflow
+      card.style.animation = 'popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
+    }
+
+    function selectAnswer(val) {
+      soundClick();
+      const currentQ = activeQuestions[currentQuestionIdx];
+      userAnswers[currentQ.id] = val;
+
+      if (currentQuestionIdx < activeQuestions.length - 1) {
+        showQuestion(currentQuestionIdx + 1);
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestionIdx > 0) {
+        soundWhoosh();
+        showQuestion(currentQuestionIdx - 1);
+      }
+    }
+
+    function finishQuiz() {
+      soundFanfare();
+      launchNativeConfetti();
+
+      document.getElementById('quizScreen').classList.remove('active');
+      document.getElementById('resultScreen').classList.add('active');
+
+      calculateResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function calculateResults() {
+      const partyKeys = Object.keys(parties);
+      const rawScores = {};
+      const maxPossible = {};
+      const minPossible = {};
+
+      partyKeys.forEach(p => {
+        rawScores[p] = 0;
+        maxPossible[p] = 0;
+        minPossible[p] = 0;
+      });
+
+      let userEcoX = 0;
+      let userTerrY = 0;
+
+      activeQuestions.forEach(q => {
+        const ans = userAnswers[q.id] !== undefined ? userAnswers[q.id] : 0; // -2 to +2
+
+        userEcoX += ans * q.ecoWeight;
+        userTerrY += ans * q.terrWeight;
+
+        partyKeys.forEach(p => {
+          const weight = q.weights[p] || 0;
+          rawScores[p] += ans * weight;
+          maxPossible[p] += 2 * Math.abs(weight);
+          minPossible[p] -= 2 * Math.abs(weight);
+        });
+      });
+
+      // Normalize affinity to 0-100%
+      const affinities = partyKeys.map(p => {
+        const span = maxPossible[p] - minPossible[p];
+        let pct = span > 0 ? Math.round(((rawScores[p] - minPossible[p]) / span) * 100) : 50;
+        pct = Math.max(0, Math.min(100, pct));
+        return {
+          id: p,
+          name: parties[p].name,
+          leader: parties[p].leader,
+          color: parties[p].color,
+          percent: pct
+        };
+      });
+
+      // Sort by affinity descending
+      affinities.sort((a, b) => b.percent - a.percent);
+
+      // Render Primary Hero 2D Compass Chart (100% Native SVG, Zero External Dependencies)
+      renderUserCompass(userEcoX, userTerrY, affinities[0]);
+
+      // Render Secondary Compact Podium
+      renderCompactPodium(affinities);
+
+      // Render Reveal List
+      renderRevealList();
+    }
+
+    function renderUserCompass(rawX, rawY, topParty) {
+      const container = document.getElementById('userCompassSVGBox');
+      if (!container) return;
+
+      // Normalize user X and Y to -10 to +10 range
+      const clampX = Math.max(-9.2, Math.min(9.2, rawX * 0.65));
+      const clampY = Math.max(-9.2, Math.min(9.2, rawY * 0.65));
+
+      const partyPositions = {
+        podemos: { x: -8.5, y: 7.0, labelPos: 'bottom' },
+        frente_amplio: { x: -7.5, y: 5.2, labelPos: 'right' },
+        bng: { x: -6.8, y: 8.8, labelPos: 'right' },
+        psoe: { x: -3.8, y: 2.8, labelPos: 'right' },
+        pp: { x: 6.5, y: -2.2, labelPos: 'left' },
+        vox: { x: 8.2, y: -8.5, labelPos: 'left' }
+      };
+
+      const W = 500;
+      const H = 500;
+      const pad = 44;
+      const plotW = W - pad * 2;
+      const plotH = H - pad * 2;
+      const midX = pad + plotW / 2;
+      const midY = pad + plotH / 2;
+
+      const toPxX = (val) => pad + ((val + 10) / 20) * plotW;
+      const toPxY = (val) => pad + ((10 - val) / 20) * plotH;
+
+      const userPxX = toPxX(clampX);
+      const userPxY = toPxY(clampY);
+      const topPos = partyPositions[topParty.id] || { x: 0, y: 0 };
+      const topPxX = toPxX(topPos.x);
+      const topPxY = toPxY(topPos.y);
+
+      let gridLines = '';
+      [-10, -5, 0, 5, 10].forEach(t => {
+        const gx = toPxX(t);
+        const gy = toPxY(t);
+        const isZero = t === 0;
+        const stroke = isZero ? 'rgba(56, 189, 248, 0.6)' : 'rgba(255, 255, 255, 0.09)';
+        const sw = isZero ? 2 : 1;
+        gridLines += `<line x1="${gx}" y1="${pad}" x2="${gx}" y2="${H - pad}" stroke="${stroke}" stroke-width="${sw}" />`;
+        gridLines += `<line x1="${pad}" y1="${gy}" x2="${W - pad}" y2="${gy}" stroke="${stroke}" stroke-width="${sw}" />`;
+      });
+
+      let partyNodes = '';
+      Object.keys(parties).forEach(key => {
+        const p = parties[key];
+        const pos = partyPositions[key];
+        const px = toPxX(pos.x);
+        const py = toPxY(pos.y);
+
+        let tx = px;
+        let ty = py - 14;
+        let anchor = 'middle';
+        if (pos.labelPos === 'right') { tx = px + 13; ty = py + 4; anchor = 'start'; }
+        else if (pos.labelPos === 'left') { tx = px - 13; ty = py + 4; anchor = 'end'; }
+        else if (pos.labelPos === 'bottom') { tx = px; ty = py + 20; anchor = 'middle'; }
+
+        partyNodes += `
+          <g>
+            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8.5" fill="${p.color}" stroke="#ffffff" stroke-width="2" />
+            <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" fill="#f8fafc" font-size="11.5" font-weight="800" style="text-shadow: 0 2px 4px rgba(0,0,0,0.9);">
+              ${p.name}
+            </text>
+          </g>
+        `;
+      });
+
+      const userLabelAnchor = clampX > 4 ? 'end' : (clampX < -4 ? 'start' : 'middle');
+      const userLabelDx = clampX > 4 ? -18 : (clampX < -4 ? 18 : 0);
+      const userLabelDy = userLabelAnchor === 'middle' ? -20 : 5;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; max-height:380px; display:block; margin:0 auto; user-select:none; -webkit-user-select:none;">
+          <!-- Quadrant Tints -->
+          <rect x="${pad}" y="${pad}" width="${plotW/2}" height="${plotH/2}" fill="rgba(59, 130, 246, 0.06)" />
+          <rect x="${midX}" y="${pad}" width="${plotW/2}" height="${plotH/2}" fill="rgba(56, 189, 248, 0.04)" />
+          <rect x="${pad}" y="${midY}" width="${plotW/2}" height="${plotH/2}" fill="rgba(239, 68, 68, 0.05)" />
+          <rect x="${midX}" y="${midY}" width="${plotW/2}" height="${plotH/2}" fill="rgba(2, 132, 199, 0.06)" />
+
+          <!-- Quadrant Watermarks -->
+          <text x="${pad + plotW*0.25}" y="${pad + 18}" text-anchor="middle" fill="rgba(147, 197, 253, 0.45)" font-size="9.5" font-weight="800">IZQUIERDA / AUTOGOBIERNO</text>
+          <text x="${midX + plotW*0.25}" y="${pad + 18}" text-anchor="middle" fill="rgba(125, 211, 252, 0.4)" font-size="9.5" font-weight="800">LIBERAL / AUTONOMISTA</text>
+          <text x="${pad + plotW*0.25}" y="${H - pad - 10}" text-anchor="middle" fill="rgba(252, 165, 165, 0.4)" font-size="9.5" font-weight="800">ESTATALISMO SOCIAL</text>
+          <text x="${midX + plotW*0.25}" y="${H - pad - 10}" text-anchor="middle" fill="rgba(190, 242, 100, 0.45)" font-size="9.5" font-weight="800">DERECHA / CENTRALISMO</text>
+
+          ${gridLines}
+
+          <!-- Axis Titles -->
+          <text x="${midX}" y="${pad - 14}" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">↑ AUTOGOBIERNO / SOBERANÍA GALLEGA (+10)</text>
+          <text x="${midX}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="800">↓ CENTRALISMO ESTATAL (-10)</text>
+          <text x="${pad + 4}" y="${midY - 8}" text-anchor="start" fill="#f472b6" font-size="10.5" font-weight="800">← REDISTRIBUCIÓN (-10)</text>
+          <text x="${W - pad - 4}" y="${midY - 8}" text-anchor="end" fill="#38bdf8" font-size="10.5" font-weight="800">LIBRE MERCADO (+10) →</text>
+
+          <!-- Connection Line to Closest Party -->
+          <line x1="${userPxX.toFixed(1)}" y1="${userPxY.toFixed(1)}" x2="${topPxX.toFixed(1)}" y2="${topPxY.toFixed(1)}" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,4" opacity="0.65" />
+
+          ${partyNodes}
+
+          <!-- User Node (TÚ) with Pulsing Halo -->
+          <g>
+            <circle cx="${userPxX.toFixed(1)}" cy="${userPxY.toFixed(1)}" r="22" fill="rgba(56, 189, 248, 0.25)">
+              <animate attributeName="r" values="14;26;14" dur="2.2s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.7;0.15;0.7" dur="2.2s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="${userPxX.toFixed(1)}" cy="${userPxY.toFixed(1)}" r="12" fill="#38bdf8" stroke="#ffffff" stroke-width="3" />
+            <text x="${(userPxX + userLabelDx).toFixed(1)}" y="${(userPxY + userLabelDy).toFixed(1)}" text-anchor="${userLabelAnchor}" fill="#38bdf8" font-size="13" font-weight="900" style="text-shadow: 0 2px 6px rgba(0,0,0,0.95);">
+              ★ TÚ (${clampX.toFixed(1)}, ${clampY.toFixed(1)})
+            </text>
+          </g>
+        </svg>
+      `;
+
+      // Update cluster banner description
+      const banner = document.getElementById('userClusterBanner');
+      let ecoDesc = clampX < -2 ? "proclive a la intervención y servicios públicos" : (clampX > 2 ? "favorable al libre mercado y alivio fiscal" : "moderado en lo económico");
+      let terrDesc = clampY > 2 ? "defensor de la descentralización y la singularidad gallega" : (clampY < -2 ? "inclinado hacia la unidad y gestión estatal común" : "en el marco autonómico equilibrado");
+
+      banner.innerHTML = `
+        🎯 <strong>Diagnóstico:</strong> Tu perfil es <em>${ecoDesc}</em> y <em>${terrDesc}</em>. 
+        Tu máxima afinidad programática en esta partida es con <strong style="color:${topParty.color};">${topParty.name}</strong> (${topParty.percent}%).
+      `;
+    }
+
+    function renderCompactPodium(affinities) {
+      const container = document.getElementById('compactPodium');
+      container.innerHTML = affinities.map((item, index) => {
+        const isTop = index === 0;
+        return `
+          <div class="compact-party-card ${isTop ? 'is-top' : ''}">
+            ${isTop ? '<span class="crown-mini" title="Mayor afinidad">👑</span>' : ''}
+            <div class="compact-name" style="color:${item.color};">
+              <span style="width:8px;height:8px;border-radius:50%;background:${item.color};"></span>
+              ${item.name}
+            </div>
+            <div class="compact-score">${item.percent}%</div>
+            <div class="compact-meter">
+              <div class="compact-meter-fill" style="width:${item.percent}%; background:${item.color};"></div>
+            </div>
+            <div class="compact-leader">${item.leader}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRevealList() {
+      const container = document.getElementById('revealList');
+      const ansLabels = {
+        2: { label: "💚 Muy de acuerdo", color: "#10b981" },
+        1: { label: "🟢 De acuerdo", color: "#34d399" },
+        0: { label: "⚪ Neutral", color: "#94a3b8" },
+        "-1": { label: "🟠 En desacuerdo", color: "#fb923c" },
+        "-2": { label: "🔴 Totalmente en desacuerdo", color: "#f43f5e" }
+      };
+
+      container.innerHTML = activeQuestions.map((q, idx) => {
+        const userAns = userAnswers[q.id] !== undefined ? userAnswers[q.id] : 0;
+        const ansInfo = ansLabels[userAns];
+
+        const sourcesHtml = q.realSources.map(s => {
+          const p = parties[s.party];
+          return `
+            <div style="font-size:0.78rem; margin-top:3px; display:flex; gap:6px; align-items:baseline;">
+              <span class="reveal-party-tag" style="background:${p.color};">${p.name}</span>
+              <span style="color:#cbd5e1;">${s.note}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="reveal-item">
+            <div style="font-size:0.72rem; text-transform:uppercase; color:var(--accent); font-weight:800; margin-bottom:2px;">
+              Pregunta #${idx + 1} • ${q.category}
+            </div>
+            <div style="font-size:0.9rem; font-weight:700; color:#fff; margin-bottom:5px;">
+              "${q.text}"
+            </div>
+            <div class="reveal-user-ans" style="color:${ansInfo.color};">
+              Tu respuesta: ${ansInfo.label}
+            </div>
+            <div style="margin-top:6px; border-top:1px solid #1f2937; padding-top:6px;">
+              <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">QUIÉN LO PROPONE Y MATICES:</span>
+              ${sourcesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function restartGame() {
+      soundWhoosh();
+      document.getElementById('resultScreen').classList.remove('active');
+      document.getElementById('introScreen').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1602 @@
+[
+  {
+    "id": 1,
+    "cat": "Economía y Propiedad",
+    "t": "Cuando un bien básico escasea, el precio libre de mercado lo asigna mejor que cualquier racionamiento o tope decidido por políticos.",
+    "x": 1.8,
+    "y": -0.2,
+    "w": [
+      -1.0,
+      1.8,
+      -1.8,
+      1.8,
+      -2.0,
+      -1.6
+    ],
+    "exp": "El liberalismo confía en el sistema de precios para incentivar la oferta; el intervencionismo prioriza topes legales para proteger el acceso."
+  },
+  {
+    "id": 2,
+    "cat": "Economía y Propiedad",
+    "t": "El impuesto de sucesiones es injusto por naturaleza: lo que una familia ya pagó en vida no debería volver a tributar cuando fallecen los padres.",
+    "x": 1.6,
+    "y": -1.2,
+    "w": [
+      -1.2,
+      2.0,
+      -1.8,
+      2.0,
+      -2.0,
+      -1.4
+    ],
+    "exp": "Derecha y liberalismo defienden la transmisión patrimonial familiar; la izquierda lo ve clave para igualar oportunidades de partida."
+  },
+  {
+    "id": 3,
+    "cat": "Economía y Propiedad",
+    "t": "Sectores estratégicos como el agua, la red eléctrica o las telecomunicaciones nunca deberían estar en manos de empresas que buscan lucro privado.",
+    "x": -1.9,
+    "y": 0.4,
+    "w": [
+      0.6,
+      -1.8,
+      1.8,
+      -1.5,
+      2.0,
+      1.8
+    ],
+    "exp": "La izquierda transformadora y el soberanismo apuestan por el control público directo de sectores básicos."
+  },
+  {
+    "id": 4,
+    "cat": "Economía y Propiedad",
+    "t": "El éxito de un emprendedor que arriesga sus ahorros merece recompensas sin límites, aunque eso genere grandes diferencias de riqueza en la sociedad.",
+    "x": 1.9,
+    "y": -0.3,
+    "w": [
+      -0.8,
+      1.8,
+      -1.7,
+      1.9,
+      -2.0,
+      -1.5
+    ],
+    "exp": "Pilar de la meritocracia liberal frente a la visión igualitarista de contención de brechas económicas."
+  },
+  {
+    "id": 5,
+    "cat": "Economía y Propiedad",
+    "t": "Si una gran empresa nacional está a punto de quebrar, el Estado debe rescatarla sólo si a cambio se queda con acciones y poder de decisión real.",
+    "x": -1.5,
+    "y": 0.3,
+    "w": [
+      1.2,
+      -1.0,
+      1.8,
+      -0.8,
+      2.0,
+      1.7
+    ],
+    "exp": "Evitar socializar pérdidas y privatizar beneficios es una demanda clásica del intervencionismo público."
+  },
+  {
+    "id": 6,
+    "cat": "Economía y Propiedad",
+    "t": "Cuantas menos licencias, permisos y regulaciones exija un ayuntamiento para abrir un comercio, más próspera será esa ciudad.",
+    "x": 1.7,
+    "y": 0.2,
+    "w": [
+      -0.4,
+      1.9,
+      -1.2,
+      1.8,
+      -1.5,
+      -1.0
+    ],
+    "exp": "Desregulación administrativa y agilidad comercial frente a control urbanístico y vecinal."
+  },
+  {
+    "id": 7,
+    "cat": "Economía y Propiedad",
+    "t": "La competencia privada casi siempre gestiona los recursos con más eficiencia y menos despilfarro que cualquier ministerio o agencia estatal.",
+    "x": 1.8,
+    "y": -0.4,
+    "w": [
+      -1.2,
+      1.9,
+      -1.8,
+      1.7,
+      -2.0,
+      -1.6
+    ],
+    "exp": "Principio rector del liberalismo económico frente a la defensa de lo público."
+  },
+  {
+    "id": 8,
+    "cat": "Economía y Propiedad",
+    "t": "Debería existir un límite moral o fiscal a la fortuna máxima que una sola persona puede acumular mientras existan bolsas de pobreza.",
+    "x": -1.9,
+    "y": 0.8,
+    "w": [
+      0.9,
+      -1.9,
+      1.9,
+      -2.0,
+      2.0,
+      1.7
+    ],
+    "exp": "Redistribución radical de la riqueza frente a garantía irrestricta de la propiedad privada."
+  },
+  {
+    "id": 9,
+    "cat": "Economía y Propiedad",
+    "t": "Las patentes farmacéuticas deben respetarse estrictamente: sin el incentivo de ganar mucho dinero, nadie invertiría años en descubrir nuevos medicamentos.",
+    "x": 1.6,
+    "y": -0.3,
+    "w": [
+      0.2,
+      1.8,
+      -1.5,
+      1.5,
+      -2.0,
+      -1.4
+    ],
+    "exp": "Propiedad intelectual e incentivo privado frente a farmacéutica pública y liberación de patentes."
+  },
+  {
+    "id": 10,
+    "cat": "Economía y Propiedad",
+    "t": "Los bancos deberían tener prohibido ejecutar el embargo de la vivienda habitual de una familia si el impago se debe a una pérdida sobrevenida de empleo.",
+    "x": -1.7,
+    "y": 0.9,
+    "w": [
+      1.1,
+      -1.2,
+      1.9,
+      -1.0,
+      2.0,
+      1.8
+    ],
+    "exp": "Colisión entre seguridad jurídica hipotecaria y derecho habitacional."
+  },
+  {
+    "id": 11,
+    "cat": "Trabajo y Futuro",
+    "t": "Si los robots y la inteligencia artificial multiplican la producción de una fábrica, ese ahorro debe traducirse por ley en menos horas de trabajo para la plantilla.",
+    "x": -1.6,
+    "y": 1.0,
+    "w": [
+      1.3,
+      -1.4,
+      2.0,
+      -1.6,
+      1.9,
+      1.6
+    ],
+    "exp": "Reparto del dividendo tecnológico mediante reducción de jornada frente a libre asignación empresarial."
+  },
+  {
+    "id": 12,
+    "cat": "Trabajo y Futuro",
+    "t": "Cuando despedir a un trabajador es muy caro y complejo, las empresas tienen miedo a contratar y los jóvenes son los primeros perjudicados.",
+    "x": 1.7,
+    "y": -0.2,
+    "w": [
+      -1.2,
+      1.8,
+      -1.9,
+      1.9,
+      -2.0,
+      -1.8
+    ],
+    "exp": "Tesis de la flexiseguridad liberal frente a la protección sindical del puesto de trabajo."
+  },
+  {
+    "id": 13,
+    "cat": "Trabajo y Futuro",
+    "t": "Los sindicatos tradicionales se han convertido en estructuras burocráticas que a menudo defienden más sus propios privilegios que al trabajador precario.",
+    "x": 1.3,
+    "y": -0.7,
+    "w": [
+      -1.5,
+      1.4,
+      -1.4,
+      2.0,
+      -0.6,
+      -0.8
+    ],
+    "exp": "Crítica conservadora y liberal a las subvenciones sindicales, con matices críticos desde sectores alternativos."
+  },
+  {
+    "id": 14,
+    "cat": "Trabajo y Futuro",
+    "t": "Un trabajador debería poder pactar libremente con su empresa hacer más horas extras de las que marca el límite legal si quiere ganar más dinero a fin de mes.",
+    "x": 1.6,
+    "y": 0.3,
+    "w": [
+      -1.4,
+      1.7,
+      -1.9,
+      1.8,
+      -2.0,
+      -1.7
+    ],
+    "exp": "Autonomía contractual individual frente a tutela colectiva del derecho laboral."
+  },
+  {
+    "id": 15,
+    "cat": "Trabajo y Futuro",
+    "t": "Toda gran empresa debería estar obligada a sentar a representantes de los trabajadores en su consejo de administración con derecho a voto.",
+    "x": -1.6,
+    "y": 0.8,
+    "w": [
+      1.1,
+      -1.6,
+      1.9,
+      -1.8,
+      2.0,
+      1.7
+    ],
+    "exp": "Democracia económica y cogestión empresarial frente a libertad de dirección."
+  },
+  {
+    "id": 16,
+    "cat": "Trabajo y Futuro",
+    "t": "El sueldo de los funcionarios públicos debería depender en gran medida de evaluaciones anuales de rendimiento y productividad, pudiendo perder el puesto si no cumplen.",
+    "x": 1.5,
+    "y": -0.4,
+    "w": [
+      -0.8,
+      1.8,
+      -1.4,
+      1.9,
+      -1.7,
+      -1.4
+    ],
+    "exp": "Reforma gerencial de la función pública frente a estabilidad del empleado público."
+  },
+  {
+    "id": 17,
+    "cat": "Trabajo y Futuro",
+    "t": "Obligar por ley a subir mucho los sueldos más bajos termina destruyendo pequeños comercios de barrio y empleos en zonas rurales.",
+    "x": 1.7,
+    "y": -0.5,
+    "w": [
+      -1.3,
+      1.7,
+      -1.9,
+      1.9,
+      -2.0,
+      -1.6
+    ],
+    "exp": "Debate clásico sobre el impacto del Salario Mínimo en pymes y autónomos."
+  },
+  {
+    "id": 18,
+    "cat": "Trabajo y Futuro",
+    "t": "Trabajar desde casa debería ser un derecho exigible por el empleado siempre que su puesto técnico lo permita, sin que el jefe pueda negarse por capricho.",
+    "x": -1.1,
+    "y": 1.2,
+    "w": [
+      1.2,
+      -0.8,
+      1.9,
+      -1.2,
+      1.8,
+      1.5
+    ],
+    "exp": "Conciliación y soberanía del tiempo frente a potestad organizativa empresarial."
+  },
+  {
+    "id": 19,
+    "cat": "Trabajo y Futuro",
+    "t": "El absentismo laboral por bajas médicas fingidas se ha vuelto un problema grave que lastra a las empresas y requiere controles mucho más duros.",
+    "x": 1.5,
+    "y": -0.9,
+    "w": [
+      -0.9,
+      1.9,
+      -1.8,
+      1.8,
+      -2.0,
+      -1.6
+    ],
+    "exp": "Control del absentismo con mutuas frente a defensa de la salud laboral."
+  },
+  {
+    "id": 20,
+    "cat": "Trabajo y Futuro",
+    "t": "Nadie debería jubilarse más allá de los 65 años: si falta dinero para las pensiones, debe salir de los impuestos generales y no de alargar la vida laboral.",
+    "x": -1.7,
+    "y": 0.5,
+    "w": [
+      0.8,
+      -1.5,
+      2.0,
+      -0.8,
+      2.0,
+      1.9
+    ],
+    "exp": "Sostenibilidad del sistema de pensiones vía impuestos frente a retraso de edad de retiro."
+  },
+  {
+    "id": 21,
+    "cat": "Bienestar e Impuestos",
+    "t": "Garantizar un ingreso básico universal a cada ciudadano por el mero hecho de existir fomentaría la pasividad y sería injusto para quien madruga cada día.",
+    "x": 1.6,
+    "y": -1.0,
+    "w": [
+      -0.3,
+      1.8,
+      -1.7,
+      2.0,
+      -1.9,
+      -1.2
+    ],
+    "exp": "Cultura del esfuerzo y condicionalidad de ayudas frente a renta básica incondicional."
+  },
+  {
+    "id": 22,
+    "cat": "Bienestar e Impuestos",
+    "t": "Si una familia decide pagar un colegio o un seguro médico privado de su bolsillo, debería poder desgravarse ese gasto en su declaración de la renta.",
+    "x": 1.7,
+    "y": -0.7,
+    "w": [
+      -1.5,
+      1.9,
+      -2.0,
+      1.9,
+      -2.0,
+      -1.8
+    ],
+    "exp": "Desgravación por uso de servicios privados frente a financiación exclusiva de la red pública."
+  },
+  {
+    "id": 23,
+    "cat": "Bienestar e Impuestos",
+    "t": "Los impuestos altos a las rentas elevadas no son un castigo al talento, sino la cuota necesaria para vivir en una sociedad cohesionada y sin fracturas.",
+    "x": -1.8,
+    "y": 0.7,
+    "w": [
+      1.6,
+      -1.7,
+      2.0,
+      -2.0,
+      2.0,
+      1.7
+    ],
+    "exp": "Progresividad fiscal como herramienta de redistribución y justicia social."
+  },
+  {
+    "id": 24,
+    "cat": "Bienestar e Impuestos",
+    "t": "Un impuesto con un porcentaje único e igual para todos sería más justo y transparente que el actual laberinto de tramos progresivos.",
+    "x": 1.9,
+    "y": -0.4,
+    "w": [
+      -1.8,
+      1.4,
+      -2.0,
+      2.0,
+      -2.0,
+      -1.9
+    ],
+    "exp": "Propuesta de 'flat tax' o tramos simplificados frente a progresividad constitucional."
+  },
+  {
+    "id": 25,
+    "cat": "Bienestar e Impuestos",
+    "t": "La educación concertada con ideario propio cumple una función social indispensable y las familias deben tener libertad de elegirla en igualdad de condiciones.",
+    "x": 1.3,
+    "y": -1.4,
+    "w": [
+      -0.8,
+      2.0,
+      -1.8,
+      2.0,
+      -2.0,
+      -1.7
+    ],
+    "exp": "Libertad de elección de centro y escuela concertada frente a escuela 100% pública y laica."
+  },
+  {
+    "id": 26,
+    "cat": "Bienestar e Impuestos",
+    "t": "Cualquier ayuda económica para desempleados debería retirarse automáticamente en el momento en que el beneficiario rechace una primera oferta de trabajo válida.",
+    "x": 1.4,
+    "y": -0.8,
+    "w": [
+      -0.2,
+      1.9,
+      -1.4,
+      2.0,
+      -1.8,
+      -1.2
+    ],
+    "exp": "Renta de activación condicionada frente a protección social sin coacción laboral."
+  },
+  {
+    "id": 27,
+    "cat": "Bienestar e Impuestos",
+    "t": "La salud dental, las gafas y la atención psicológica continuada deberían ser gratuitas por completo, aunque para ello hubiera que subir el IVA a los bienes de lujo.",
+    "x": -1.7,
+    "y": 0.9,
+    "w": [
+      1.3,
+      -1.4,
+      2.0,
+      -1.6,
+      2.0,
+      1.8
+    ],
+    "exp": "Ampliación de la cartera del Sistema Nacional de Salud con cargo a fiscalidad redistributiva."
+  },
+  {
+    "id": 28,
+    "cat": "Bienestar e Impuestos",
+    "t": "El dinero donde mejor está es en el bolsillo del ciudadano, que sabe gastarlo mejor en su familia que cualquier administración pública.",
+    "x": 1.9,
+    "y": -0.5,
+    "w": [
+      -1.6,
+      2.0,
+      -1.9,
+      2.0,
+      -2.0,
+      -1.7
+    ],
+    "exp": "Máxima liberal-conservadora clásica frente al Estado del Bienestar expansivo."
+  },
+  {
+    "id": 29,
+    "cat": "Bienestar e Impuestos",
+    "t": "Las universidades públicas deberían ser totalmente gratuitas en todas las carreras, sin importar el nivel de renta de la familia del estudiante.",
+    "x": -1.6,
+    "y": 0.9,
+    "w": [
+      1.1,
+      -1.3,
+      2.0,
+      -1.4,
+      2.0,
+      1.8
+    ],
+    "exp": "Universalidad gratuita de la educación superior frente a tasas con becas por renta y rendimiento."
+  },
+  {
+    "id": 30,
+    "cat": "Bienestar e Impuestos",
+    "t": "Pagar en efectivo sin límites de cantidad es un reducto básico de libertad individual frente al control absoluto de los bancos y de Hacienda.",
+    "x": 1.4,
+    "y": 0.6,
+    "w": [
+      -1.4,
+      1.2,
+      -1.3,
+      2.0,
+      -1.5,
+      -0.8
+    ],
+    "exp": "Privacidad financiera y uso de efectivo frente a trazabilidad contra el fraude fiscal."
+  },
+  {
+    "id": 31,
+    "cat": "Vivienda y Ciudad",
+    "t": "Tener tres o cuatro pisos vacíos cerrados en una ciudad con emergencia habitacional es un abuso antisocial que debería ser fuertemente penalizado o expropiado en su uso.",
+    "x": -1.8,
+    "y": 0.7,
+    "w": [
+      0.9,
+      -1.9,
+      2.0,
+      -2.0,
+      2.0,
+      1.7
+    ],
+    "exp": "Función social de la propiedad inmobiliaria frente a intangibilidad del dominio privado."
+  },
+  {
+    "id": 32,
+    "cat": "Vivienda y Ciudad",
+    "t": "Si alguien entra y ocupa ilegalmente una casa que no es suya, pierde cualquier derecho a alegar vulnerabilidad y debe ser desalojado en el acto por la policía.",
+    "x": 1.4,
+    "y": -1.6,
+    "w": [
+      -0.6,
+      2.0,
+      -1.8,
+      2.0,
+      -2.0,
+      -1.5
+    ],
+    "exp": "Mano dura contra la ocupación frente a mediación y exigencia de alternativa habitacional."
+  },
+  {
+    "id": 33,
+    "cat": "Vivienda y Ciudad",
+    "t": "El propietario de un piso tiene pleno derecho a alquilarlo por días a turistas si eso le resulta más rentable y seguro que alquilarlo a largo plazo.",
+    "x": 1.7,
+    "y": 0.1,
+    "w": [
+      -1.2,
+      1.5,
+      -2.0,
+      1.7,
+      -2.0,
+      -1.7
+    ],
+    "exp": "Libertad de explotación del inmueble frente a restricción de pisos turísticos para proteger el alquiler residencial."
+  },
+  {
+    "id": 34,
+    "cat": "Vivienda y Ciudad",
+    "t": "Los centros de las ciudades deberían restringir severamente el coche privado, reservando el espacio público para peatones, transporte colectivo y bicicletas.",
+    "x": -1.1,
+    "y": 1.3,
+    "w": [
+      1.4,
+      -1.2,
+      2.0,
+      -2.0,
+      1.8,
+      1.6
+    ],
+    "exp": "Urbanismo verde y zonas de bajas emisiones frente a libertad de circulación en vehículo privado."
+  },
+  {
+    "id": 35,
+    "cat": "Vivienda y Ciudad",
+    "t": "Las autopistas y vías rápidas deberían financiarse mediante el pago por uso de quien circula por ellas, no con los impuestos de quienes ni siquiera tienen coche.",
+    "x": 1.2,
+    "y": -0.2,
+    "w": [
+      -0.4,
+      -0.6,
+      -1.6,
+      -1.2,
+      -1.8,
+      -2.0
+    ],
+    "exp": "En territorios periféricos como Galicia existe un fuerte consenso transversal contra los peajes como el de la AP-9."
+  },
+  {
+    "id": 36,
+    "cat": "Vivienda y Ciudad",
+    "t": "Para evitar que el campo y las aldeas se vacíen, quienes viven y trabajan en zonas rurales despobladas deberían pagar bastantes menos impuestos que en la ciudad.",
+    "x": 0.4,
+    "y": -0.3,
+    "w": [
+      1.0,
+      1.7,
+      0.8,
+      1.6,
+      0.6,
+      1.6
+    ],
+    "exp": "Fiscalidad diferenciada contra el reto demográfico, apoyada con distintos matices por casi todo el arco."
+  },
+  {
+    "id": 37,
+    "cat": "Vivienda y Ciudad",
+    "t": "Los fondos de inversión internacionales no deberían tener permitido comprar bloques enteros de viviendas residenciales en nuestras ciudades.",
+    "x": -1.7,
+    "y": 0.2,
+    "w": [
+      0.8,
+      -1.6,
+      2.0,
+      0.4,
+      2.0,
+      1.8
+    ],
+    "exp": "Veto a fondos de inversión en vivienda habitual, defendido por la izquierda y sectores soberanistas."
+  },
+  {
+    "id": 38,
+    "cat": "Vivienda y Ciudad",
+    "t": "El Estado debería avalar con dinero público la entrada de la hipoteca a los jóvenes para que puedan ser propietarios en vez de pasar la vida pagando alquiler.",
+    "x": 0.3,
+    "y": -0.2,
+    "w": [
+      1.8,
+      1.6,
+      -0.8,
+      1.0,
+      -1.2,
+      -0.4
+    ],
+    "exp": "Avales ICO para compra (defendidos por PSOE y PP) frente a la crítica de la izquierda alternativa que considera que inflan precios."
+  },
+  {
+    "id": 39,
+    "cat": "Vivienda y Ciudad",
+    "t": "La ley debería obligar a que al menos el 40% de cada nuevo edificio construido en la ciudad se destine a vivienda protegida a precio tasado.",
+    "x": -1.6,
+    "y": 0.6,
+    "w": [
+      1.3,
+      -1.5,
+      2.0,
+      -1.8,
+      2.0,
+      1.7
+    ],
+    "exp": "Reserva obligatoria de suelo y edificación protegida frente a libre promoción."
+  },
+  {
+    "id": 40,
+    "cat": "Vivienda y Ciudad",
+    "t": "Los trenes de cercanías y autobuses metropolitanos deberían ser permanentes y totalmente gratuitos como servicio público básico.",
+    "x": -1.6,
+    "y": 0.8,
+    "w": [
+      1.3,
+      -1.0,
+      1.9,
+      -1.4,
+      2.0,
+      1.9
+    ],
+    "exp": "Movilidad pública gratuita financiada vía presupuestos frente a tarifas subvencionadas selectivas."
+  },
+  {
+    "id": 41,
+    "cat": "Bioética y Libertad",
+    "t": "Toda persona con una enfermedad irreversible o un sufrimiento insoportable debe tener el derecho incuestionable a decidir cuándo y cómo poner fin a su vida con ayuda médica.",
+    "x": -0.4,
+    "y": 1.9,
+    "w": [
+      1.8,
+      -1.4,
+      2.0,
+      -2.0,
+      2.0,
+      1.8
+    ],
+    "exp": "Defensa de la eutanasia y autonomía sobre la propia vida frente a la sacralidad de la vida y cuidados paliativos exclusivos."
+  },
+  {
+    "id": 42,
+    "cat": "Bioética y Libertad",
+    "t": "El consumo y comercio de cannabis entre adultos debería ser completamente legal y regulado en establecimientos autorizados, igual que el tabaco o el alcohol.",
+    "x": -0.2,
+    "y": 1.8,
+    "w": [
+      0.4,
+      -1.6,
+      1.8,
+      -2.0,
+      2.0,
+      1.4
+    ],
+    "exp": "Visión libertaria y antiprohibicionista frente al conservadurismo de salud y orden público."
+  },
+  {
+    "id": 43,
+    "cat": "Bioética y Libertad",
+    "t": "La libertad de expresión debe amparar incluso el humor negro, las ofensas a símbolos nacionales o a sentimientos religiosos sin que nadie vaya a juicio por ello.",
+    "x": -0.5,
+    "y": 1.9,
+    "w": [
+      1.0,
+      -1.6,
+      1.9,
+      -2.0,
+      2.0,
+      1.8
+    ],
+    "exp": "Despenalización de delitos de opinión e injurias a símbolos frente a protección penal del honor patrio y religioso."
+  },
+  {
+    "id": 44,
+    "cat": "Bioética y Libertad",
+    "t": "La gestación por sustitución (vientres de alquiler) convierte el cuerpo de la mujer y a los bebés en mercancías y debe estar prohibida sin excepciones.",
+    "x": -1.2,
+    "y": -0.2,
+    "w": [
+      1.6,
+      0.2,
+      1.8,
+      1.5,
+      2.0,
+      1.8
+    ],
+    "exp": "Curiosa convergencia ética entre el feminismo de izquierdas y el conservadurismo tradicional frente al liberalismo mercantil."
+  },
+  {
+    "id": 45,
+    "cat": "Bioética y Libertad",
+    "t": "La prostitución voluntaria entre adultos debería regularse como una actividad laboral con derechos y cotizaciones, en lugar de perseguirla o abolirla por ley.",
+    "x": 0.6,
+    "y": 1.4,
+    "w": [
+      -1.8,
+      -0.6,
+      0.4,
+      -1.5,
+      -1.2,
+      -1.0
+    ],
+    "exp": "Debate regulacionismo libertario frente al abolicionismo defendido por el PSOE y gran parte del feminismo y conservadurismo."
+  },
+  {
+    "id": 46,
+    "cat": "Bioética y Libertad",
+    "t": "Es aceptable que la policía utilice cámaras con reconocimiento facial e inteligencia artificial en las calles si eso ayuda a capturar delincuentes y prevenir atentados.",
+    "x": 0.5,
+    "y": -1.7,
+    "w": [
+      0.4,
+      1.5,
+      -1.7,
+      1.8,
+      -1.9,
+      -1.5
+    ],
+    "exp": "Seguridad y vigilancia tecnológica estatal frente a privacidad civil y derechos fundamentales."
+  },
+  {
+    "id": 47,
+    "cat": "Bioética y Libertad",
+    "t": "La interrupción voluntaria del embarazo es un derecho de autonomía corporal de la mujer que debe garantizarse siempre en hospitales públicos cercanos.",
+    "x": -0.6,
+    "y": 1.9,
+    "w": [
+      1.8,
+      -0.8,
+      2.0,
+      -2.0,
+      2.0,
+      1.9
+    ],
+    "exp": "Eje divisorio clásico entre progresismo feminista y conservadurismo pro-vida."
+  },
+  {
+    "id": 48,
+    "cat": "Bioética y Libertad",
+    "t": "Los menores de 16 años deberían tener prohibido por ley el acceso a redes sociales mediante verificación obligatoria de identidad digital.",
+    "x": -0.2,
+    "y": -1.1,
+    "w": [
+      1.4,
+      1.4,
+      0.6,
+      1.2,
+      -0.4,
+      0.4
+    ],
+    "exp": "Paternalismo protector tecnológico frente a privacidad digital y responsabilidad familiar."
+  },
+  {
+    "id": 49,
+    "cat": "Bioética y Libertad",
+    "t": "La libre autodeterminación registral del sexo o género sin requisitos médicos ni psicológicos previos es un avance necesario en derechos civiles.",
+    "x": -0.8,
+    "y": 1.8,
+    "w": [
+      1.1,
+      -1.8,
+      1.9,
+      -2.0,
+      2.0,
+      1.7
+    ],
+    "exp": "Defensa de la Ley Trans y autodeterminación de género frente a posturas conservadoras o biologicistas."
+  },
+  {
+    "id": 50,
+    "cat": "Bioética y Libertad",
+    "t": "El Estado no debe meterse a regular qué comemos con impuestos al azúcar o prohibiciones a la bollería: cada adulto es responsable de su propia salud.",
+    "x": 1.5,
+    "y": 0.9,
+    "w": [
+      -1.0,
+      1.6,
+      -1.7,
+      1.8,
+      -1.5,
+      -1.0
+    ],
+    "exp": "Antipaternalismo individualista frente a políticas de salud pública e impuestos saludables."
+  },
+  {
+    "id": 51,
+    "cat": "Familia y Sociedad",
+    "t": "Los padres deben tener el derecho de vetar que sus hijos asistan en el colegio a charlas sobre sexualidad, diversidad afectiva o cuestiones morales que choquen con sus valores.",
+    "x": 0.9,
+    "y": -1.9,
+    "w": [
+      -1.8,
+      1.2,
+      -2.0,
+      2.0,
+      -2.0,
+      -1.8
+    ],
+    "exp": "Debate del llamado 'pin parental' y primacía moral de la familia frente a educación cívica común."
+  },
+  {
+    "id": 52,
+    "cat": "Familia y Sociedad",
+    "t": "La pérdida de las raíces cristianas y de las tradiciones históricas está debilitando la cohesión moral y el sentido de pertenencia de nuestra sociedad.",
+    "x": 0.8,
+    "y": -1.9,
+    "w": [
+      -1.4,
+      1.4,
+      -1.9,
+      2.0,
+      -2.0,
+      -1.5
+    ],
+    "exp": "Conservadurismo cultural y tradicionalismo frente a secularización y laicismo."
+  },
+  {
+    "id": 53,
+    "cat": "Familia y Sociedad",
+    "t": "Las políticas de cuotas obligatorias por sexo en empresas o instituciones acaban perjudicando el mérito y tratando a las mujeres con condescendencia.",
+    "x": 1.4,
+    "y": -1.4,
+    "w": [
+      -1.6,
+      1.5,
+      -1.9,
+      2.0,
+      -2.0,
+      -1.7
+    ],
+    "exp": "Meritocracia formal sin cuotas frente a discriminación positiva y paridad por ley."
+  },
+  {
+    "id": 54,
+    "cat": "Familia y Sociedad",
+    "t": "La tauromaquia y la caza forman parte del patrimonio cultural y económico del mundo rural y deben ser protegidas con fondos públicos.",
+    "x": 0.9,
+    "y": -1.8,
+    "w": [
+      -0.8,
+      1.8,
+      -2.0,
+      2.0,
+      -2.0,
+      -1.9
+    ],
+    "exp": "Tradición cinegética/taurina frente a derechos animales y ecologismo."
+  },
+  {
+    "id": 55,
+    "cat": "Familia y Sociedad",
+    "t": "El Estado debe ser estrictamente laico: hay que eliminar la asignatura de religión de las escuelas y suprimir cualquier privilegio fiscal a la Iglesia.",
+    "x": -1.2,
+    "y": 1.7,
+    "w": [
+      1.0,
+      -1.8,
+      1.9,
+      -2.0,
+      2.0,
+      1.8
+    ],
+    "exp": "Laicismo republicano frente a aconfesionalidad cooperativa con la Iglesia."
+  },
+  {
+    "id": 56,
+    "cat": "Familia y Sociedad",
+    "t": "La crisis de natalidad debe afrontarse priorizando ayudas fiscales a las familias numerosas tradicionales antes que fomentando la inmigración.",
+    "x": 0.8,
+    "y": -1.8,
+    "w": [
+      -1.4,
+      1.5,
+      -1.9,
+      2.0,
+      -2.0,
+      -1.6
+    ],
+    "exp": "Natalismo conservador frente a diversidad familiar y apertura demográfica."
+  },
+  {
+    "id": 57,
+    "cat": "Familia y Sociedad",
+    "t": "La violencia machista responde a una desigualdad estructural específica y requiere leyes y juzgados especializados con penas diferenciadas.",
+    "x": -0.9,
+    "y": 1.6,
+    "w": [
+      1.9,
+      0.4,
+      2.0,
+      -2.0,
+      2.0,
+      1.9
+    ],
+    "exp": "Consenso progresista en violencia de género frente al rechazo de Vox (que propone ley de violencia intrafamiliar)."
+  },
+  {
+    "id": 58,
+    "cat": "Familia y Sociedad",
+    "t": "El respeto a la autoridad del profesor en el aula se ha deteriorado tanto que habría que recuperar normas disciplinarias mucho más estrictas.",
+    "x": 0.5,
+    "y": -1.4,
+    "w": [
+      -0.2,
+      1.8,
+      -1.0,
+      2.0,
+      -1.2,
+      -0.6
+    ],
+    "exp": "Autoridad docente y cultura del esfuerzo frente a pedagogías horizontales."
+  },
+  {
+    "id": 59,
+    "cat": "Familia y Sociedad",
+    "t": "Cualquier modelo de convivencia afectiva o familiar merece exactamente los mismos derechos, prestigio y protección legal que el matrimonio tradicional.",
+    "x": -0.6,
+    "y": 1.8,
+    "w": [
+      1.8,
+      0.2,
+      2.0,
+      -1.8,
+      2.0,
+      1.9
+    ],
+    "exp": "Pluralismo familiar progresista frente a concepción tradicional de la familia."
+  },
+  {
+    "id": 60,
+    "cat": "Familia y Sociedad",
+    "t": "Las leyes de memoria histórica sólo sirven para reabrir heridas del pasado y dividir a los ciudadanos de hoy en dos bandos.",
+    "x": 1.1,
+    "y": -1.7,
+    "w": [
+      -1.9,
+      1.8,
+      -2.0,
+      2.0,
+      -2.0,
+      -1.9
+    ],
+    "exp": "Debate entre reparación de víctimas del franquismo y derogación de leyes de memoria."
+  },
+  {
+    "id": 61,
+    "cat": "Seguridad y Justicia",
+    "t": "Para crímenes especialmente atroces o terrorismo, la cadena perpetua efectiva (sin posibilidad de salir nunca en libertad) es una medida justa y necesaria.",
+    "x": 0.7,
+    "y": -1.9,
+    "w": [
+      -1.4,
+      1.6,
+      -1.9,
+      2.0,
+      -2.0,
+      -1.8
+    ],
+    "exp": "Punitivismo penal y prisión permanente frente a orientación constitucional hacia la reinserción."
+  },
+  {
+    "id": 62,
+    "cat": "Seguridad y Justicia",
+    "t": "Si un ciudadano se defiende dentro de su propia casa ante un asaltante nocturno, la ley debe proteger siempre al propietario sin importar la fuerza que emplee.",
+    "x": 1.1,
+    "y": -1.6,
+    "w": [
+      -1.2,
+      1.5,
+      -1.8,
+      2.0,
+      -1.9,
+      -1.5
+    ],
+    "exp": "Doctrina de legítima defensa ampliada en el hogar frente a proporcionalidad penal estricta."
+  },
+  {
+    "id": 63,
+    "cat": "Seguridad y Justicia",
+    "t": "El origen de la mayoría de los delitos está en la pobreza y la exclusión social: se previene mejor con asistentes sociales y educación que con más policías.",
+    "x": -1.4,
+    "y": 1.7,
+    "w": [
+      1.0,
+      -1.5,
+      1.9,
+      -2.0,
+      2.0,
+      1.6
+    ],
+    "exp": "Sociología preventiva del delito frente a mano dura y disuasión policial."
+  },
+  {
+    "id": 64,
+    "cat": "Seguridad y Justicia",
+    "t": "Cortar carreteras o bloquear servicios esenciales durante una huelga o protesta debería sancionarse con mucha mayor dureza para proteger al resto de ciudadanos.",
+    "x": 1.2,
+    "y": -1.5,
+    "w": [
+      -0.4,
+      1.8,
+      -1.8,
+      2.0,
+      -2.0,
+      -1.7
+    ],
+    "exp": "Orden público y derecho a la movilidad frente a amplitud del derecho de protesta y huelga."
+  },
+  {
+    "id": 65,
+    "cat": "Seguridad y Justicia",
+    "t": "La llamada 'Ley Mordaza' debe derogarse por completo: la palabra de un agente de policía no puede valer automáticamente más que la de un ciudadano en una manifestación.",
+    "x": -1.0,
+    "y": 1.8,
+    "w": [
+      1.1,
+      -1.8,
+      2.0,
+      -2.0,
+      2.0,
+      1.9
+    ],
+    "exp": "Garantías civiles en protestas frente a principio de veracidad y respaldo a fuerzas de seguridad."
+  },
+  {
+    "id": 66,
+    "cat": "Seguridad y Justicia",
+    "t": "La edad penal debería rebajarse de los 14 a los 12 años para que los menores que cometan delitos violentos o agresiones sexuales respondan ante un juez.",
+    "x": 0.8,
+    "y": -1.7,
+    "w": [
+      -1.4,
+      1.3,
+      -1.9,
+      2.0,
+      -2.0,
+      -1.8
+    ],
+    "exp": "Endurecimiento de la Ley del Menor frente a intervención socioeducativa."
+  },
+  {
+    "id": 67,
+    "cat": "Seguridad y Justicia",
+    "t": "Las empresas condenadas por sobornar a políticos deberían tener prohibido por ley volver a recibir un solo contrato público durante al menos veinte años.",
+    "x": -1.2,
+    "y": 1.2,
+    "w": [
+      1.0,
+      -0.4,
+      2.0,
+      0.8,
+      2.0,
+      1.8
+    ],
+    "exp": "Tolerancia cero contra corruptores activos en la contratación pública."
+  },
+  {
+    "id": 68,
+    "cat": "Seguridad y Justicia",
+    "t": "El Gobierno nunca debería tener la facultad de conceder indultos a políticos condenados por los tribunales, bajo ninguna circunstancia.",
+    "x": 0.9,
+    "y": -1.1,
+    "w": [
+      -1.6,
+      2.0,
+      -1.2,
+      2.0,
+      -1.0,
+      -1.2
+    ],
+    "exp": "Debate sobre separación de poderes, indultos y desjudicialización de conflictos políticos."
+  },
+  {
+    "id": 69,
+    "cat": "Seguridad y Justicia",
+    "t": "Los delincuentes multirreincidentes por pequeños hurtos deberían ingresar en prisión preventiva de inmediato en lugar de entrar por una puerta del juzgado y salir por otra.",
+    "x": 0.9,
+    "y": -1.4,
+    "w": [
+      0.4,
+      1.9,
+      -1.2,
+      2.0,
+      -1.6,
+      -0.8
+    ],
+    "exp": "Reforma penal contra la multirreincidencia, apoyada con fuerza por la derecha y alcaldes."
+  },
+  {
+    "id": 70,
+    "cat": "Seguridad y Justicia",
+    "t": "Los expresidentes y exministros deberían tener prohibido por ley trabajar para empresas eléctricas, bancos o grandes constructoras durante al menos diez años.",
+    "x": -1.4,
+    "y": 1.1,
+    "w": [
+      0.5,
+      -1.0,
+      2.0,
+      0.6,
+      2.0,
+      1.9
+    ],
+    "exp": "Cierre de puertas giratorias entre el poder político y los consejos de administración."
+  },
+  {
+    "id": 71,
+    "cat": "Fronteras e Identidad",
+    "t": "Cualquier extranjero que entre de forma ilegal en el país o cometa un delito grave debería ser expulsado de inmediato y sin posibilidad de regularización.",
+    "x": 1.0,
+    "y": -1.9,
+    "w": [
+      -1.2,
+      1.6,
+      -2.0,
+      2.0,
+      -2.0,
+      -1.8
+    ],
+    "exp": "Control fronterizo férreo y expulsiones frente a vías de arraigo y derechos humanos."
+  },
+  {
+    "id": 72,
+    "cat": "Fronteras e Identidad",
+    "t": "Otorgar papeles y permiso de trabajo de forma masiva a las personas migrantes que ya viven entre nosotros es lo más humano y además ayuda a sostener las pensiones.",
+    "x": -1.1,
+    "y": 1.8,
+    "w": [
+      1.5,
+      -1.2,
+      2.0,
+      -2.0,
+      2.0,
+      1.6
+    ],
+    "exp": "Regularización administrativa extraordinaria frente a rechazo al 'efecto llamada'."
+  },
+  {
+    "id": 73,
+    "cat": "Fronteras e Identidad",
+    "t": "Quien viene de fuera a vivir a nuestro país tiene la obligación de adaptarse a nuestras costumbres y normas cívicas, no al revés.",
+    "x": 0.9,
+    "y": -1.6,
+    "w": [
+      -0.4,
+      1.8,
+      -1.5,
+      2.0,
+      -1.8,
+      -0.8
+    ],
+    "exp": "Modelo asimilacionista cultural frente a interculturalidad e inclusión."
+  },
+  {
+    "id": 74,
+    "cat": "Fronteras e Identidad",
+    "t": "Deberíamos prohibir la entrada de alimentos agrícolas o pesqueros de países de fuera de Europa que no cumplan exactamente las mismas normas sanitarias y laborales que exigimos aquí.",
+    "x": -0.2,
+    "y": -0.8,
+    "w": [
+      0.8,
+      1.6,
+      1.0,
+      2.0,
+      1.2,
+      1.9
+    ],
+    "exp": "Cláusulas espejo y soberanía alimentaria: punto de fuerte coincidencia entre el soberanismo agrario de izquierda y derecha."
+  },
+  {
+    "id": 75,
+    "cat": "Fronteras e Identidad",
+    "t": "La riqueza cultural de las lenguas cooficiales debe cuidarse como un tesoro, garantizando que cualquier ciudadano pueda ser atendido en su lengua materna por el Estado.",
+    "x": -0.8,
+    "y": 1.4,
+    "w": [
+      1.4,
+      -0.8,
+      1.9,
+      -2.0,
+      1.9,
+      2.0
+    ],
+    "exp": "Pluralismo lingüístico y derechos de hablantes frente a monolingüismo administrativo."
+  },
+  {
+    "id": 76,
+    "cat": "Fronteras e Identidad",
+    "t": "Ningún ser humano debería quedar excluido de la atención sanitaria pública completa, tenga o no papeles de residencia legal.",
+    "x": -1.2,
+    "y": 1.8,
+    "w": [
+      1.7,
+      -0.8,
+      2.0,
+      -2.0,
+      2.0,
+      1.8
+    ],
+    "exp": "Universalidad sanitaria frente a vinculación exclusiva a residencia legal y cotización."
+  },
+  {
+    "id": 77,
+    "cat": "Fronteras e Identidad",
+    "t": "La globalización sin control ha destruido nuestra industria local en favor de multinacionales que fabrican barato en países sin derechos laborales.",
+    "x": -0.8,
+    "y": -0.5,
+    "w": [
+      0.4,
+      -0.4,
+      1.2,
+      1.6,
+      1.6,
+      1.8
+    ],
+    "exp": "Crítica a la deslocalización industrial compartida desde el soberanismo económico de ambos extremos."
+  },
+  {
+    "id": 78,
+    "cat": "Fronteras e Identidad",
+    "t": "En los colegios públicos no debería permitirse el uso de prendas religiosas que cubran el rostro o la cabeza de las niñas.",
+    "x": 0.4,
+    "y": -1.2,
+    "w": [
+      -0.4,
+      1.4,
+      -1.2,
+      2.0,
+      -1.6,
+      -0.8
+    ],
+    "exp": "Tensión entre neutralidad escolar/igualdad y libertad religiosa multicultural."
+  },
+  {
+    "id": 79,
+    "cat": "Fronteras e Identidad",
+    "t": "Desplegar al Ejército en las fronteras marítimas y terrestres para impedir entradas irregulares es una medida legítima de defensa de la soberanía.",
+    "x": 1.0,
+    "y": -2.0,
+    "w": [
+      -1.5,
+      1.0,
+      -2.0,
+      2.0,
+      -2.0,
+      -1.9
+    ],
+    "exp": "Militarización fronteriza frente a rescate humanitario y vías legales y seguras."
+  },
+  {
+    "id": 80,
+    "cat": "Fronteras e Identidad",
+    "t": "Los pueblos con identidad histórica diferenciada tienen derecho a decidir en referéndum qué relación política y fiscal quieren mantener con el resto del Estado.",
+    "x": -0.9,
+    "y": 1.5,
+    "w": [
+      -1.2,
+      -2.0,
+      1.6,
+      -2.0,
+      1.9,
+      2.0
+    ],
+    "exp": "Derecho a decidir y plurinacionalidad frente a soberanía nacional única e indivisible."
+  },
+  {
+    "id": 81,
+    "cat": "Ecología y Energía",
+    "t": "Las políticas climáticas extremas están asfixiando a los agricultores, ganaderos y pescadores con normas diseñadas desde despachos urbanos que no pisan el campo.",
+    "x": 1.3,
+    "y": -1.4,
+    "w": [
+      -1.2,
+      1.7,
+      -1.8,
+      2.0,
+      -1.8,
+      -0.2
+    ],
+    "exp": "Malestar rural ante la burocracia ambiental europea; el BNG matiza defendiendo la pesca artesanal y el campo gallego."
+  },
+  {
+    "id": 82,
+    "cat": "Ecología y Energía",
+    "t": "Si para salvar un río o una ría de la contaminación hay que renunciar a una gran fábrica que promete cientos de empleos, debemos elegir siempre proteger la naturaleza.",
+    "x": -1.3,
+    "y": 1.4,
+    "w": [
+      0.3,
+      -1.6,
+      1.9,
+      -1.8,
+      2.0,
+      2.0
+    ],
+    "exp": "Dilema conservacionismo ambiental vs desarrollismo industrial (caso Altri / Ence en Galicia)."
+  },
+  {
+    "id": 83,
+    "cat": "Ecología y Energía",
+    "t": "Prohibir la venta y circulación de coches diésel y gasolina perjudica sobre todo a las clases trabajadoras que no pueden comprarse un coche eléctrico caro.",
+    "x": 0.9,
+    "y": -1.0,
+    "w": [
+      -1.0,
+      1.6,
+      -1.4,
+      2.0,
+      -0.6,
+      0.2
+    ],
+    "exp": "Debate sobre transición ecológica justa y costes para las familias trabajadoras."
+  },
+  {
+    "id": 84,
+    "cat": "Ecología y Energía",
+    "t": "No se puede llenar los montes y costas de molinos eólicos gigantescos para que cuatro grandes eléctricas se lleven el beneficio fuera sin dejar riqueza en la comarca.",
+    "x": -1.2,
+    "y": 0.8,
+    "w": [
+      0.2,
+      -1.0,
+      1.7,
+      -0.4,
+      1.9,
+      2.0
+    ],
+    "exp": "Lema 'Eólica sí, pero no así': soberanía energética local y tarifa compensatoria."
+  },
+  {
+    "id": 85,
+    "cat": "Ecología y Energía",
+    "t": "Para frenar el cambio climático, habría que prohibir los vuelos cortos en avión siempre que exista una alternativa en tren de menos de cuatro horas.",
+    "x": -1.2,
+    "y": 1.1,
+    "w": [
+      1.4,
+      -1.6,
+      2.0,
+      -2.0,
+      1.9,
+      1.4
+    ],
+    "exp": "Intervención ecológica sobre el transporte aéreo frente a libertad de movilidad y mercado."
+  },
+  {
+    "id": 86,
+    "cat": "Ecología y Energía",
+    "t": "El crecimiento económico perpetuo es imposible en un planeta con recursos finitos: debemos aprender a vivir mejor consumiendo y produciendo menos.",
+    "x": -1.8,
+    "y": 1.5,
+    "w": [
+      0.4,
+      -1.9,
+      1.9,
+      -2.0,
+      2.0,
+      1.6
+    ],
+    "exp": "Paradigma del decrecimiento ecosocialista frente al crecimiento económico clásico."
+  },
+  {
+    "id": 87,
+    "cat": "Ecología y Energía",
+    "t": "La plantación masiva de especies forestales de crecimiento rápido como el eucalipto debe limitarse por ley para recuperar el bosque autóctono y frenar incendios.",
+    "x": -1.0,
+    "y": 0.9,
+    "w": [
+      0.8,
+      -1.2,
+      1.8,
+      -1.2,
+      1.9,
+      2.0
+    ],
+    "exp": "Ordenación del monte y moratoria del eucalipto frente a libre explotación maderera."
+  },
+  {
+    "id": 88,
+    "cat": "Ecología y Energía",
+    "t": "Los impuestos verdes a los plásticos, combustibles y emisiones sólo sirven para encarecer la cesta de la compra sin cambiar nada a escala mundial.",
+    "x": 1.5,
+    "y": -1.3,
+    "w": [
+      -1.4,
+      1.6,
+      -1.9,
+      2.0,
+      -1.6,
+      -1.0
+    ],
+    "exp": "Rechazo a la fiscalidad verde regresiva frente al principio de 'quien contamina paga'."
+  },
+  {
+    "id": 89,
+    "cat": "Ecología y Energía",
+    "t": "El agua de los ríos es un bien nacional único y debería trasvasarse de las cuencas donde sobra a las regiones secas donde falta para regar.",
+    "x": 0.8,
+    "y": -1.2,
+    "w": [
+      -0.4,
+      1.7,
+      -1.6,
+      2.0,
+      -1.8,
+      -1.8
+    ],
+    "exp": "Plan Hidrológico Nacional y trasvases frente a nueva cultura del agua y protección de cuencas."
+  },
+  {
+    "id": 90,
+    "cat": "Ecología y Energía",
+    "t": "La solución a los problemas ambientales vendrá de la innovación tecnológica y la ingeniería, no de prohibiciones ni de volver a modos de vida del pasado.",
+    "x": 1.6,
+    "y": -0.3,
+    "w": [
+      0.2,
+      1.9,
+      -1.2,
+      1.6,
+      -1.6,
+      -1.0
+    ],
+    "exp": "Tecno-optimismo de mercado frente a regulación ecológica precautoria."
+  },
+  {
+    "id": 91,
+    "cat": "Democracia y Mundo",
+    "t": "En un mundo cada vez más peligroso, aumentar el presupuesto de Defensa y mantener alianzas militares fuertes como la OTAN es indispensable para nuestra seguridad.",
+    "x": 0.9,
+    "y": -1.2,
+    "w": [
+      1.6,
+      2.0,
+      -1.2,
+      1.5,
+      -2.0,
+      -1.8
+    ],
+    "exp": "Atlantismo y disuasión militar (PSOE, PP, Vox) frente al pacifismo y no alineamiento (Podemos, BNG, Frente Amplio)."
+  },
+  {
+    "id": 92,
+    "cat": "Democracia y Mundo",
+    "t": "España debería romper relaciones diplomáticas y aplicar un embargo total de armas a cualquier Estado que vulnere sistemáticamente los derechos humanos de civiles.",
+    "x": -1.0,
+    "y": 1.5,
+    "w": [
+      0.8,
+      -1.5,
+      2.0,
+      -1.8,
+      2.0,
+      2.0
+    ],
+    "exp": "Política exterior basada en derechos humanos y embargos frente a realpolitik diplomática."
+  },
+  {
+    "id": 93,
+    "cat": "Democracia y Mundo",
+    "t": "Las grandes decisiones del país (modelo de Estado, alianzas militares, reformas constitucionales) deberían someterse siempre a referéndum vinculante de los ciudadanos.",
+    "x": -0.9,
+    "y": 1.6,
+    "w": [
+      -0.4,
+      -1.6,
+      1.8,
+      -0.8,
+      2.0,
+      1.9
+    ],
+    "exp": "Democracia directa y plebiscitaria frente a democracia representativa parlamentaria tradicional."
+  },
+  {
+    "id": 94,
+    "cat": "Democracia y Mundo",
+    "t": "La Unión Europea acumula demasiado poder en manos de burócratas no elegidos que imponen leyes por encima de la soberanía de nuestro Parlamento.",
+    "x": 0.4,
+    "y": -1.3,
+    "w": [
+      -1.8,
+      -1.4,
+      -0.6,
+      2.0,
+      0.4,
+      0.8
+    ],
+    "exp": "Euroescepticismo soberanista (fuerte en Vox y con matices críticos desde la izquierda soberanista) frente al europeísmo de PSOE y PP."
+  },
+  {
+    "id": 95,
+    "cat": "Democracia y Mundo",
+    "t": "El país funcionaría mucho mejor si los ministerios estuvieran dirigidos por técnicos independientes y expertos de prestigio en lugar de por políticos de partido.",
+    "x": 0.9,
+    "y": -0.4,
+    "w": [
+      -0.6,
+      1.2,
+      -1.0,
+      0.6,
+      -1.6,
+      -1.4
+    ],
+    "exp": "Preferencia tecnocrática frente a primacía de la representación ideológica y política."
+  },
+  {
+    "id": 96,
+    "cat": "Democracia y Mundo",
+    "t": "Los medios de comunicación privados que difunden bulos de forma reiterada deberían perder cualquier subvención o publicidad institucional del Estado.",
+    "x": -1.1,
+    "y": 0.8,
+    "w": [
+      1.8,
+      -1.8,
+      1.9,
+      -2.0,
+      2.0,
+      1.5
+    ],
+    "exp": "Regulación de medios y transparencia de financiación frente a denuncias de control gubernamental."
+  },
+  {
+    "id": 97,
+    "cat": "Democracia y Mundo",
+    "t": "La Jefatura del Estado debería elegirse democráticamente en las urnas cada cierto número de años, en lugar de transmitirse por herencia familiar.",
+    "x": -1.2,
+    "y": 1.7,
+    "w": [
+      -0.6,
+      -2.0,
+      1.9,
+      -2.0,
+      2.0,
+      2.0
+    ],
+    "exp": "Republicanismo cívico frente a defensa de la Monarquía parlamentaria constitucional."
+  },
+  {
+    "id": 98,
+    "cat": "Democracia y Mundo",
+    "t": "El voto en las elecciones debería tener exactamente el mismo valor en toda España, cambiando la ley electoral para que los partidos pequeños de una sola región no decidan el Gobierno.",
+    "x": 1.1,
+    "y": -1.3,
+    "w": [
+      -0.6,
+      1.6,
+      -0.4,
+      2.0,
+      -0.8,
+      -2.0
+    ],
+    "exp": "Circunscripción única o prima de mayorías frente a representación territorial periférica."
+  },
+  {
+    "id": 99,
+    "cat": "Democracia y Mundo",
+    "t": "Albergar bases militares de una superpotencia extranjera en nuestro territorio nos convierte en objetivo militar y merma nuestra soberanía nacional.",
+    "x": -1.2,
+    "y": 1.2,
+    "w": [
+      -1.5,
+      -1.8,
+      1.0,
+      -1.2,
+      2.0,
+      1.9
+    ],
+    "exp": "Cuestionamiento de las bases de Rota y Morón desde la izquierda pacifista y el soberanismo."
+  },
+  {
+    "id": 100,
+    "cat": "Democracia y Mundo",
+    "t": "Cuando la ley entra en conflicto con lo que consideramos éticamente justo (como impedir un desahucio o proteger el entorno), la desobediencia civil pacífica está justificada.",
+    "x": -1.4,
+    "y": 1.8,
+    "w": [
+      -0.4,
+      -1.9,
+      1.9,
+      -2.0,
+      2.0,
+      1.7
+    ],
+    "exp": "Legitimidad de la desobediencia civil frente al cumplimiento estricto de la legalidad vigente."
+  }
+]

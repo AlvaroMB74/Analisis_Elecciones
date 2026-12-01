@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Brújula Político-Moral 29N (v2.0 Universal) — 100 Dilemas a Ciegas</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #131b2e;
+      --border: #22304d;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      --psoe: #ef4444;
+      --pp: #0284c7;
+      --frente_amplio: #ec4899;
+      --vox: #84cc16;
+      --podemos: #a855f7;
+      --bng: #3b82f6;
+
+      --accent: #38bdf8;
+      --btn-agree-max: #10b981;
+      --btn-agree: #34d399;
+      --btn-neutral: #64748b;
+      --btn-disagree: #fb923c;
+      --btn-disagree-max: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, #090d16 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .pill-btn {
+      background: rgba(19, 27, 46, 0.88);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .pill-btn:hover {
+      background: var(--card-bg);
+      border-color: var(--accent);
+    }
+
+    .game-wrapper {
+      width: 100%;
+      max-width: 640px;
+      margin: 36px auto 20px auto;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* INTRO SCREEN */
+    .intro-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .game-logo-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 14px;
+    }
+
+    h1.game-title {
+      font-size: 2.15rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #38bdf8 0%, #c084fc 50%, #f43f5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.intro-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .axes-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .axis-box {
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .axis-box-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .axis-box-poles {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 24px;
+      background: rgba(9, 13, 22, 0.55);
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: #e2e8f0;
+    }
+
+    .pool-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-start {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #090d16;
+      border: none;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.5);
+    }
+
+    /* QUIZ SCREEN */
+    .quiz-header {
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      width: 0%;
+      transition: width 0.28s ease;
+      border-radius: 999px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 24px 28px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      position: relative;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .question-category {
+      position: absolute;
+      top: 16px;
+      left: 22px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .question-id-pill {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #f8fafc;
+      margin-top: 18px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: #27354f;
+      border-color: #475569;
+      transform: translateX(4px);
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .opt-icon {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .btn-opt-max-agree:hover { border-color: var(--btn-agree-max); background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+    .btn-opt-agree:hover { border-color: var(--btn-agree); background: rgba(52, 211, 153, 0.15); color: #a7f3d0; }
+    .btn-opt-neutral:hover { border-color: var(--btn-neutral); background: rgba(100, 116, 139, 0.15); color: #cbd5e1; }
+    .btn-opt-disagree:hover { border-color: var(--btn-disagree); background: rgba(251, 146, 60, 0.15); color: #fed7aa; }
+    .btn-opt-max-disagree:hover { border-color: var(--btn-disagree-max); background: rgba(244, 63, 94, 0.15); color: #fecdd3; }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+      background: #1e293b;
+      color: var(--text);
+    }
+
+    /* RESULT SCREEN */
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.65);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-chart-container {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .hero-chart-box {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .coords-pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .coord-pill {
+      background: #131b2e;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .hero-user-cluster-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      margin-top: 12px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    /* Secondary compact party cards */
+    .compact-podium {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .compact-party-card {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+    }
+
+    .compact-party-card.is-top {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .compact-party-card .crown-mini {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 0.85rem;
+    }
+
+    .compact-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compact-score {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .compact-meter {
+      height: 5px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .compact-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .compact-leader {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Reveal box */
+    .reveal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .reveal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .reveal-item {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .reveal-user-ans {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .reveal-party-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #fff;
+      display: inline-block;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+
+    .btn-restart {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #090d16;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1.02rem;
+      transition: all 0.2s;
+      margin-bottom: 12px;
+    }
+
+    .btn-restart:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button id="soundBtn" class="pill-btn" onclick="toggleSound()">
+      <span id="soundIcon">🔊</span>
+      <span id="soundText">Sonido</span>
+    </button>
+  </div>
+
+  <div class="game-wrapper">
+
+    <!-- SCREEN 1: INTRO -->
+    <div id="introScreen" class="screen active">
+      <div class="intro-card">
+        <span class="game-logo-badge">Versión 2.0 • 100 Dilemas Político-Morales</span>
+        <h1 class="game-title">Tu Brújula Ideológica a Ciegas</h1>
+        <p class="intro-desc">
+          Olvídate de las frases de mítines. Responde a <strong>20 dilemas filosóficos, económicos y éticos</strong> extraídos al azar de un fondo de <strong>100 cuestiones</strong> para descubrir dónde te sitúas realmente frente a los partidos del 29N.
+        </p>
+
+        <div class="axes-preview">
+          <div class="axis-box">
+            <div class="axis-box-title">↔ Eje Horizontal (X)</div>
+            <div class="axis-box-poles">Intervencionismo vs Liberalismo</div>
+          </div>
+          <div class="axis-box">
+            <div class="axis-box-title">↕ Eje Vertical (Y)</div>
+            <div class="axis-box-poles">Conservador vs Libertario</div>
+          </div>
+        </div>
+
+        <div class="features-list">
+          <div class="feature-item">
+            <span>🧠</span>
+            <span><strong>Sin eslóganes:</strong> Dilemas agudos sobre libertad, mercado, bioética, orden y sociedad.</span>
+          </div>
+          <div class="feature-item">
+            <span>🎲</span>
+            <span><strong>Muestreo estratificado (20 de 100):</strong> Garantiza equilibrio entre economía y ética en cada partida.</span>
+          </div>
+          <div class="feature-item">
+            <span>🎯</span>
+            <span><strong>Doble motor de afinidad:</strong> Cruza tu posición en los ejes con la ponderación de los 6 partidos.</span>
+          </div>
+        </div>
+
+        <div class="pool-status">
+          <span id="seenCounterText">Banco de 100 dilemas listo</span>
+          <button onclick="resetSeenHistory()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:0.75rem;text-decoration:underline;">Reiniciar historial</button>
+        </div>
+
+        <button class="btn-start" onclick="startGame()">
+          ¡Descubrir mi perfil! (20 Dilemas) 🚀
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: QUIZ -->
+    <div id="quizScreen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-bar-container">
+          <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="questionCounter">Dilema 1 de 20</span>
+          <span id="questionTopic">Categoría</span>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <span id="categoryBadge" class="question-category">Categoría</span>
+        <span id="questionIdBadge" class="question-id-pill">#1</span>
+        <div id="questionText" class="question-text">
+          Cargando dilema...
+        </div>
+      </div>
+
+      <div class="options-grid">
+        <button class="option-btn btn-opt-max-agree" onclick="selectAnswer(2)">
+          <span class="opt-icon">💚</span>
+          <span>Muy de acuerdo</span>
+        </button>
+        <button class="option-btn btn-opt-agree" onclick="selectAnswer(1)">
+          <span class="opt-icon">🟢</span>
+          <span>De acuerdo</span>
+        </button>
+        <button class="option-btn btn-opt-neutral" onclick="selectAnswer(0)">
+          <span class="opt-icon">⚪</span>
+          <span>Neutral / Depende del caso</span>
+        </button>
+        <button class="option-btn btn-opt-disagree" onclick="selectAnswer(-1)">
+          <span class="opt-icon">🟠</span>
+          <span>En desacuerdo</span>
+        </button>
+        <button class="option-btn btn-opt-max-disagree" onclick="selectAnswer(-2)">
+          <span class="opt-icon">🔴</span>
+          <span>Totalmente en desacuerdo</span>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="backBtn" class="btn-back" onclick="previousQuestion()" style="visibility:hidden;">
+          ← Anterior
+        </button>
+        <span style="font-size:0.75rem; color:var(--text-muted);">Usa 1-5 en teclado o toca una opción</span>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: RESULTS -->
+    <div id="resultScreen" class="screen">
+      <div class="result-card">
+        <span class="game-logo-badge">Mapa Político-Moral 29N</span>
+        <h2 style="font-size:1.65rem; font-weight:900; margin-bottom:4px; color:#fff;">
+          Tu Posición Ideológica y Afinidad
+        </h2>
+        <p style="color:var(--text-muted); font-size:0.84rem;">
+          Eje X: Intervencionismo vs Liberalismo • Eje Y: Conservador vs Libertario
+        </p>
+
+        <!-- HERO CHART (100% Native Vector SVG for Universal iPhone/iOS/Android Compatibility) -->
+        <div class="hero-chart-container">
+          <div class="hero-chart-box" id="userCompassSVGBox"></div>
+          <div class="coords-pill-row" id="coordsPillRow"></div>
+          <div id="userClusterBanner" class="hero-user-cluster-banner">
+            Analizando tus respuestas...
+          </div>
+        </div>
+
+        <!-- SECONDARY: Compact Party Percentages -->
+        <div style="margin-top:18px; text-align:left;">
+          <h3 style="font-size:0.82rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">
+            Estimación de Afinidad por Partido (Ordenado)
+          </h3>
+          <div class="compact-podium" id="compactPodium"></div>
+        </div>
+      </div>
+
+      <button class="btn-restart" onclick="startGame()">
+        🎲 Jugar otra partida (20 dilemas nuevos del banco de 100)
+      </button>
+
+      <!-- Reveal answers -->
+      <div class="reveal-box">
+        <div class="reveal-title" onclick="toggleReveal()">
+          <span>🔍 Desglose de tus 20 respuestas y lectura política</span>
+          <span id="revealToggleIcon" style="font-size:0.85rem; color:var(--text-muted);">Mostrar/Ocultar ▼</span>
+        </div>
+        <div id="revealList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Web Audio Synthesizer
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Confeti nativo ligero 100% compatible con iPhone/iOS sin librerías externas
+    function launchNativeConfetti() {
+      try {
+        const c = document.createElement('canvas');
+        c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+        document.body.appendChild(c);
+        const ctx = c.getContext('2d');
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const colors = ['#38bdf8', '#ef4444', '#ec4899', '#84cc16', '#a855f7', '#fbbf24'];
+        const pieces = Array.from({ length: 65 }, () => ({
+          x: c.width / 2 + (Math.random() - 0.5) * 80,
+          y: c.height * 0.55,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 6.28,
+          vrot: (Math.random() - 0.5) * 0.25
+        }));
+        let frame = 0;
+        function tick() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.38;
+            p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          if (++frame < 85) requestAnimationFrame(tick);
+          else c.remove();
+        }
+        requestAnimationFrame(tick);
+      } catch (e) {}
+    }
+
+    function playTone(freq, type, duration, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.11, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function soundClick() { playTone(560, 'sine', 0.07); }
+    function soundWhoosh() { playTone(340, 'triangle', 0.11); }
+    function soundFanfare() {
+      if (!soundEnabled) return;
+      playTone(440, 'triangle', 0.13, 0);
+      playTone(554, 'triangle', 0.13, 0.11);
+      playTone(659, 'triangle', 0.20, 0.22);
+      playTone(880, 'triangle', 0.42, 0.35);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundText').textContent = soundEnabled ? 'Sonido' : 'Silencio';
+    }
+
+    // Parties definition & coordinates in the new axes:
+    // X: Económico (-10 Intervencionismo ... +10 Liberalismo)
+    // Y: Ético-Moral (-10 Conservador/Orden ... +10 Libertario/Progresista)
+    const partyKeys = ["psoe", "pp", "frente_amplio", "vox", "podemos", "bng"];
+    const parties = {
+      psoe: { name: "PSOE", leader: "Pedro Sánchez", color: "#ef4444", x: -3.5, y: 5.2 },
+      pp: { name: "PP", leader: "Alberto Núñez Feijóo", color: "#0284c7", x: 6.2, y: -3.8 },
+      frente_amplio: { name: "Frente Amplio", leader: "Ada Colau", color: "#ec4899", x: -7.2, y: 7.8 },
+      vox: { name: "VOX", leader: "Santiago Abascal", color: "#84cc16", x: 7.8, y: -8.5 },
+      podemos: { name: "Podemos", leader: "Irene Montero", color: "#a855f7", x: -8.5, y: 8.2 },
+      bng: { name: "BNG", leader: "Néstor Rego / Ana Pontón", color: "#3b82f6", x: -6.5, y: 6.5 }
+    };
+
+    // Embedded 100 Dilemmas Bank
+    const masterQuestionPool = [{"id": 1, "cat": "Economía y Propiedad", "t": "Cuando un bien básico escasea, el precio libre de mercado lo asigna mejor que cualquier racionamiento o tope decidido por políticos.", "x": 1.8, "y": -0.2, "w": [-1.0, 1.8, -1.8, 1.8, -2.0, -1.6], "exp": "El liberalismo confía en el sistema de precios para incentivar la oferta; el intervencionismo prioriza topes legales para proteger el acceso."}, {"id": 2, "cat": "Economía y Propiedad", "t": "El impuesto de sucesiones es injusto por naturaleza: lo que una familia ya pagó en vida no debería volver a tributar cuando fallecen los padres.", "x": 1.6, "y": -1.2, "w": [-1.2, 2.0, -1.8, 2.0, -2.0, -1.4], "exp": "Derecha y liberalismo defienden la transmisión patrimonial familiar; la izquierda lo ve clave para igualar oportunidades de partida."}, {"id": 3, "cat": "Economía y Propiedad", "t": "Sectores estratégicos como el agua, la red eléctrica o las telecomunicaciones nunca deberían estar en manos de empresas que buscan lucro privado.", "x": -1.9, "y": 0.4, "w": [0.6, -1.8, 1.8, -1.5, 2.0, 1.8], "exp": "La izquierda transformadora y el soberanismo apuestan por el control público directo de sectores básicos."}, {"id": 4, "cat": "Economía y Propiedad", "t": "El éxito de un emprendedor que arriesga sus ahorros merece recompensas sin límites, aunque eso genere grandes diferencias de riqueza en la sociedad.", "x": 1.9, "y": -0.3, "w": [-0.8, 1.8, -1.7, 1.9, -2.0, -1.5], "exp": "Pilar de la meritocracia liberal frente a la visión igualitarista de contención de brechas económicas."}, {"id": 5, "cat": "Economía y Propiedad", "t": "Si una gran empresa nacional está a punto de quebrar, el Estado debe rescatarla sólo si a cambio se queda con acciones y poder de decisión real.", "x": -1.5, "y": 0.3, "w": [1.2, -1.0, 1.8, -0.8, 2.0, 1.7], "exp": "Evitar socializar pérdidas y privatizar beneficios es una demanda clásica del intervencionismo público."}, {"id": 6, "cat": "Economía y Propiedad", "t": "Cuantas menos licencias, permisos y regulaciones exija un ayuntamiento para abrir un comercio, más próspera será esa ciudad.", "x": 1.7, "y": 0.2, "w": [-0.4, 1.9, -1.2, 1.8, -1.5, -1.0], "exp": "Desregulación administrativa y agilidad comercial frente a control urbanístico y vecinal."}, {"id": 7, "cat": "Economía y Propiedad", "t": "La competencia privada casi siempre gestiona los recursos con más eficiencia y menos despilfarro que cualquier ministerio o agencia estatal.", "x": 1.8, "y": -0.4, "w": [-1.2, 1.9, -1.8, 1.7, -2.0, -1.6], "exp": "Principio rector del liberalismo económico frente a la defensa de lo público."}, {"id": 8, "cat": "Economía y Propiedad", "t": "Debería existir un límite moral o fiscal a la fortuna máxima que una sola persona puede acumular mientras existan bolsas de pobreza.", "x": -1.9, "y": 0.8, "w": [0.9, -1.9, 1.9, -2.0, 2.0, 1.7], "exp": "Redistribución radical de la riqueza frente a garantía irrestricta de la propiedad privada."}, {"id": 9, "cat": "Economía y Propiedad", "t": "Las patentes farmacéuticas deben respetarse estrictamente: sin el incentivo de ganar mucho dinero, nadie invertiría años en descubrir nuevos medicamentos.", "x": 1.6, "y": -0.3, "w": [0.2, 1.8, -1.5, 1.5, -2.0, -1.4], "exp": "Propiedad intelectual e incentivo privado frente a farmacéutica pública y liberación de patentes."}, {"id": 10, "cat": "Economía y Propiedad", "t": "Los bancos deberían tener prohibido ejecutar el embargo de la vivienda habitual de una familia si el impago se debe a una pérdida sobrevenida de empleo.", "x": -1.7, "y": 0.9, "w": [1.1, -1.2, 1.9, -1.0, 2.0, 1.8], "exp": "Colisión entre seguridad jurídica hipotecaria y derecho habitacional."}, {"id": 11, "cat": "Trabajo y Futuro", "t": "Si los robots y la inteligencia artificial multiplican la producción de una fábrica, ese ahorro debe traducirse por ley en menos horas de trabajo para la plantilla.", "x": -1.6, "y": 1.0, "w": [1.3, -1.4, 2.0, -1.6, 1.9, 1.6], "exp": "Reparto del dividendo tecnológico mediante reducción de jornada frente a libre asignación empresarial."}, {"id": 12, "cat": "Trabajo y Futuro", "t": "Cuando despedir a un trabajador es muy caro y complejo, las empresas tienen miedo a contratar y los jóvenes son los primeros perjudicados.", "x": 1.7, "y": -0.2, "w": [-1.2, 1.8, -1.9, 1.9, -2.0, -1.8], "exp": "Tesis de la flexiseguridad liberal frente a la protección sindical del puesto de trabajo."}, {"id": 13, "cat": "Trabajo y Futuro", "t": "Los sindicatos tradicionales se han convertido en estructuras burocráticas que a menudo defienden más sus propios privilegios que al trabajador precario.", "x": 1.3, "y": -0.7, "w": [-1.5, 1.4, -1.4, 2.0, -0.6, -0.8], "exp": "Crítica conservadora y liberal a las subvenciones sindicales, con matices críticos desde sectores alternativos."}, {"id": 14, "cat": "Trabajo y Futuro", "t": "Un trabajador debería poder pactar libremente con su empresa hacer más horas extras de las que marca el límite legal si quiere ganar más dinero a fin de mes.", "x": 1.6, "y": 0.3, "w": [-1.4, 1.7, -1.9, 1.8, -2.0, -1.7], "exp": "Autonomía contractual individual frente a tutela colectiva del derecho laboral."}, {"id": 15, "cat": "Trabajo y Futuro", "t": "Toda gran empresa debería estar obligada a sentar a representantes de los trabajadores en su consejo de administración con derecho a voto.", "x": -1.6, "y": 0.8, "w": [1.1, -1.6, 1.9, -1.8, 2.0, 1.7], "exp": "Democracia económica y cogestión empresarial frente a libertad de dirección."}, {"id": 16, "cat": "Trabajo y Futuro", "t": "El sueldo de los funcionarios públicos debería depender en gran medida de evaluaciones anuales de rendimiento y productividad, pudiendo perder el puesto si no cumplen.", "x": 1.5, "y": -0.4, "w": [-0.8, 1.8, -1.4, 1.9, -1.7, -1.4], "exp": "Reforma gerencial de la función pública frente a estabilidad del empleado público."}, {"id": 17, "cat": "Trabajo y Futuro", "t": "Obligar por ley a subir mucho los sueldos más bajos termina destruyendo pequeños comercios de barrio y empleos en zonas rurales.", "x": 1.7, "y": -0.5, "w": [-1.3, 1.7, -1.9, 1.9, -2.0, -1.6], "exp": "Debate clásico sobre el impacto del Salario Mínimo en pymes y autónomos."}, {"id": 18, "cat": "Trabajo y Futuro", "t": "Trabajar desde casa debería ser un derecho exigible por el empleado siempre que su puesto técnico lo permita, sin que el jefe pueda negarse por capricho.", "x": -1.1, "y": 1.2, "w": [1.2, -0.8, 1.9, -1.2, 1.8, 1.5], "exp": "Conciliación y soberanía del tiempo frente a potestad organizativa empresarial."}, {"id": 19, "cat": "Trabajo y Futuro", "t": "El absentismo laboral por bajas médicas fingidas se ha vuelto un problema grave que lastra a las empresas y requiere controles mucho más duros.", "x": 1.5, "y": -0.9, "w": [-0.9, 1.9, -1.8, 1.8, -2.0, -1.6], "exp": "Control del absentismo con mutuas frente a defensa de la salud laboral."}, {"id": 20, "cat": "Trabajo y Futuro", "t": "Nadie debería jubilarse más allá de los 65 años: si falta dinero para las pensiones, debe salir de los impuestos generales y no de alargar la vida laboral.", "x": -1.7, "y": 0.5, "w": [0.8, -1.5, 2.0, -0.8, 2.0, 1.9], "exp": "Sostenibilidad del sistema de pensiones vía impuestos frente a retraso de edad de retiro."}, {"id": 21, "cat": "Bienestar e Impuestos", "t": "Garantizar un ingreso básico universal a cada ciudadano por el mero hecho de existir fomentaría la pasividad y sería injusto para quien madruga cada día.", "x": 1.6, "y": -1.0, "w": [-0.3, 1.8, -1.7, 2.0, -1.9, -1.2], "exp": "Cultura del esfuerzo y condicionalidad de ayudas frente a renta básica incondicional."}, {"id": 22, "cat": "Bienestar e Impuestos", "t": "Si una familia decide pagar un colegio o un seguro médico privado de su bolsillo, debería poder desgravarse ese gasto en su declaración de la renta.", "x": 1.7, "y": -0.7, "w": [-1.5, 1.9, -2.0, 1.9, -2.0, -1.8], "exp": "Desgravación por uso de servicios privados frente a financiación exclusiva de la red pública."}, {"id": 23, "cat": "Bienestar e Impuestos", "t": "Los impuestos altos a las rentas elevadas no son un castigo al talento, sino la cuota necesaria para vivir en una sociedad cohesionada y sin fracturas.", "x": -1.8, "y": 0.7, "w": [1.6, -1.7, 2.0, -2.0, 2.0, 1.7], "exp": "Progresividad fiscal como herramienta de redistribución y justicia social."}, {"id": 24, "cat": "Bienestar e Impuestos", "t": "Un impuesto con un porcentaje único e igual para todos sería más justo y transparente que el actual laberinto de tramos progresivos.", "x": 1.9, "y": -0.4, "w": [-1.8, 1.4, -2.0, 2.0, -2.0, -1.9], "exp": "Propuesta de 'flat tax' o tramos simplificados frente a progresividad constitucional."}, {"id": 25, "cat": "Bienestar e Impuestos", "t": "La educación concertada con ideario propio cumple una función social indispensable y las familias deben tener libertad de elegirla en igualdad de condiciones.", "x": 1.3, "y": -1.4, "w": [-0.8, 2.0, -1.8, 2.0, -2.0, -1.7], "exp": "Libertad de elección de centro y escuela concertada frente a escuela 100% pública y laica."}, {"id": 26, "cat": "Bienestar e Impuestos", "t": "Cualquier ayuda económica para desempleados debería retirarse automáticamente en el momento en que el beneficiario rechace una primera oferta de trabajo válida.", "x": 1.4, "y": -0.8, "w": [-0.2, 1.9, -1.4, 2.0, -1.8, -1.2], "exp": "Renta de activación condicionada frente a protección social sin coacción laboral."}, {"id": 27, "cat": "Bienestar e Impuestos", "t": "La salud dental, las gafas y la atención psicológica continuada deberían ser gratuitas por completo, aunque para ello hubiera que subir el IVA a los bienes de lujo.", "x": -1.7, "y": 0.9, "w": [1.3, -1.4, 2.0, -1.6, 2.0, 1.8], "exp": "Ampliación de la cartera del Sistema Nacional de Salud con cargo a fiscalidad redistributiva."}, {"id": 28, "cat": "Bienestar e Impuestos", "t": "El dinero donde mejor está es en el bolsillo del ciudadano, que sabe gastarlo mejor en su familia que cualquier administración pública.", "x": 1.9, "y": -0.5, "w": [-1.6, 2.0, -1.9, 2.0, -2.0, -1.7], "exp": "Máxima liberal-conservadora clásica frente al Estado del Bienestar expansivo."}, {"id": 29, "cat": "Bienestar e Impuestos", "t": "Las universidades públicas deberían ser totalmente gratuitas en todas las carreras, sin importar el nivel de renta de la familia del estudiante.", "x": -1.6, "y": 0.9, "w": [1.1, -1.3, 2.0, -1.4, 2.0, 1.8], "exp": "Universalidad gratuita de la educación superior frente a tasas con becas por renta y rendimiento."}, {"id": 30, "cat": "Bienestar e Impuestos", "t": "Pagar en efectivo sin límites de cantidad es un reducto básico de libertad individual frente al control absoluto de los bancos y de Hacienda.", "x": 1.4, "y": 0.6, "w": [-1.4, 1.2, -1.3, 2.0, -1.5, -0.8], "exp": "Privacidad financiera y uso de efectivo frente a trazabilidad contra el fraude fiscal."}, {"id": 31, "cat": "Vivienda y Ciudad", "t": "Tener tres o cuatro pisos vacíos cerrados en una ciudad con emergencia habitacional es un abuso antisocial que debería ser fuertemente penalizado o expropiado en su uso.", "x": -1.8, "y": 0.7, "w": [0.9, -1.9, 2.0, -2.0, 2.0, 1.7], "exp": "Función social de la propiedad inmobiliaria frente a intangibilidad del dominio privado."}, {"id": 32, "cat": "Vivienda y Ciudad", "t": "Si alguien entra y ocupa ilegalmente una casa que no es suya, pierde cualquier derecho a alegar vulnerabilidad y debe ser desalojado en el acto por la policía.", "x": 1.4, "y": -1.6, "w": [-0.6, 2.0, -1.8, 2.0, -2.0, -1.5], "exp": "Mano dura contra la ocupación frente a mediación y exigencia de alternativa habitacional."}, {"id": 33, "cat": "Vivienda y Ciudad", "t": "El propietario de un piso tiene pleno derecho a alquilarlo por días a turistas si eso le resulta más rentable y seguro que alquilarlo a largo plazo.", "x": 1.7, "y": 0.1, "w": [-1.2, 1.5, -2.0, 1.7, -2.0, -1.7], "exp": "Libertad de explotación del inmueble frente a restricción de pisos turísticos para proteger el alquiler residencial."}, {"id": 34, "cat": "Vivienda y Ciudad", "t": "Los centros de las ciudades deberían restringir severamente el coche privado, reservando el espacio público para peatones, transporte colectivo y bicicletas.", "x": -1.1, "y": 1.3, "w": [1.4, -1.2, 2.0, -2.0, 1.8, 1.6], "exp": "Urbanismo verde y zonas de bajas emisiones frente a libertad de circulación en vehículo privado."}, {"id": 35, "cat": "Vivienda y Ciudad", "t": "Las autopistas y vías rápidas deberían financiarse mediante el pago por uso de quien circula por ellas, no con los impuestos de quienes ni siquiera tienen coche.", "x": 1.2, "y": -0.2, "w": [-0.4, -0.6, -1.6, -1.2, -1.8, -2.0], "exp": "En territorios periféricos como Galicia existe un fuerte consenso transversal contra los peajes como el de la AP-9."}, {"id": 36, "cat": "Vivienda y Ciudad", "t": "Para evitar que el campo y las aldeas se vacíen, quienes viven y trabajan en zonas rurales despobladas deberían pagar bastantes menos impuestos que en la ciudad.", "x": 0.4, "y": -0.3, "w": [1.0, 1.7, 0.8, 1.6, 0.6, 1.6], "exp": "Fiscalidad diferenciada contra el reto demográfico, apoyada con distintos matices por casi todo el arco."}, {"id": 37, "cat": "Vivienda y Ciudad", "t": "Los fondos de inversión internacionales no deberían tener permitido comprar bloques enteros de viviendas residenciales en nuestras ciudades.", "x": -1.7, "y": 0.2, "w": [0.8, -1.6, 2.0, 0.4, 2.0, 1.8], "exp": "Veto a fondos de inversión en vivienda habitual, defendido por la izquierda y sectores soberanistas."}, {"id": 38, "cat": "Vivienda y Ciudad", "t": "El Estado debería avalar con dinero público la entrada de la hipoteca a los jóvenes para que puedan ser propietarios en vez de pasar la vida pagando alquiler.", "x": 0.3, "y": -0.2, "w": [1.8, 1.6, -0.8, 1.0, -1.2, -0.4], "exp": "Avales ICO para compra (defendidos por PSOE y PP) frente a la crítica de la izquierda alternativa que considera que inflan precios."}, {"id": 39, "cat": "Vivienda y Ciudad", "t": "La ley debería obligar a que al menos el 40% de cada nuevo edificio construido en la ciudad se destine a vivienda protegida a precio tasado.", "x": -1.6, "y": 0.6, "w": [1.3, -1.5, 2.0, -1.8, 2.0, 1.7], "exp": "Reserva obligatoria de suelo y edificación protegida frente a libre promoción."}, {"id": 40, "cat": "Vivienda y Ciudad", "t": "Los trenes de cercanías y autobuses metropolitanos deberían ser permanentes y totalmente gratuitos como servicio público básico.", "x": -1.6, "y": 0.8, "w": [1.3, -1.0, 1.9, -1.4, 2.0, 1.9], "exp": "Movilidad pública gratuita financiada vía presupuestos frente a tarifas subvencionadas selectivas."}, {"id": 41, "cat": "Bioética y Libertad", "t": "Toda persona con una enfermedad irreversible o un sufrimiento insoportable debe tener el derecho incuestionable a decidir cuándo y cómo poner fin a su vida con ayuda médica.", "x": -0.4, "y": 1.9, "w": [1.8, -1.4, 2.0, -2.0, 2.0, 1.8], "exp": "Defensa de la eutanasia y autonomía sobre la propia vida frente a la sacralidad de la vida y cuidados paliativos exclusivos."}, {"id": 42, "cat": "Bioética y Libertad", "t": "El consumo y comercio de cannabis entre adultos debería ser completamente legal y regulado en establecimientos autorizados, igual que el tabaco o el alcohol.", "x": -0.2, "y": 1.8, "w": [0.4, -1.6, 1.8, -2.0, 2.0, 1.4], "exp": "Visión libertaria y antiprohibicionista frente al conservadurismo de salud y orden público."}, {"id": 43, "cat": "Bioética y Libertad", "t": "La libertad de expresión debe amparar incluso el humor negro, las ofensas a símbolos nacionales o a sentimientos religiosos sin que nadie vaya a juicio por ello.", "x": -0.5, "y": 1.9, "w": [1.0, -1.6, 1.9, -2.0, 2.0, 1.8], "exp": "Despenalización de delitos de opinión e injurias a símbolos frente a protección penal del honor patrio y religioso."}, {"id": 44, "cat": "Bioética y Libertad", "t": "La gestación por sustitución (vientres de alquiler) convierte el cuerpo de la mujer y a los bebés en mercancías y debe estar prohibida sin excepciones.", "x": -1.2, "y": -0.2, "w": [1.6, 0.2, 1.8, 1.5, 2.0, 1.8], "exp": "Curiosa convergencia ética entre el feminismo de izquierdas y el conservadurismo tradicional frente al liberalismo mercantil."}, {"id": 45, "cat": "Bioética y Libertad", "t": "La prostitución voluntaria entre adultos debería regularse como una actividad laboral con derechos y cotizaciones, en lugar de perseguirla o abolirla por ley.", "x": 0.6, "y": 1.4, "w": [-1.8, -0.6, 0.4, -1.5, -1.2, -1.0], "exp": "Debate regulacionismo libertario frente al abolicionismo defendido por el PSOE y gran parte del feminismo y conservadurismo."}, {"id": 46, "cat": "Bioética y Libertad", "t": "Es aceptable que la policía utilice cámaras con reconocimiento facial e inteligencia artificial en las calles si eso ayuda a capturar delincuentes y prevenir atentados.", "x": 0.5, "y": -1.7, "w": [0.4, 1.5, -1.7, 1.8, -1.9, -1.5], "exp": "Seguridad y vigilancia tecnológica estatal frente a privacidad civil y derechos fundamentales."}, {"id": 47, "cat": "Bioética y Libertad", "t": "La interrupción voluntaria del embarazo es un derecho de autonomía corporal de la mujer que debe garantizarse siempre en hospitales públicos cercanos.", "x": -0.6, "y": 1.9, "w": [1.8, -0.8, 2.0, -2.0, 2.0, 1.9], "exp": "Eje divisorio clásico entre progresismo feminista y conservadurismo pro-vida."}, {"id": 48, "cat": "Bioética y Libertad", "t": "Los menores de 16 años deberían tener prohibido por ley el acceso a redes sociales mediante verificación obligatoria de identidad digital.", "x": -0.2, "y": -1.1, "w": [1.4, 1.4, 0.6, 1.2, -0.4, 0.4], "exp": "Paternalismo protector tecnológico frente a privacidad digital y responsabilidad familiar."}, {"id": 49, "cat": "Bioética y Libertad", "t": "La libre autodeterminación registral del sexo o género sin requisitos médicos ni psicológicos previos es un avance necesario en derechos civiles.", "x": -0.8, "y": 1.8, "w": [1.1, -1.8, 1.9, -2.0, 2.0, 1.7], "exp": "Defensa de la Ley Trans y autodeterminación de género frente a posturas conservadoras o biologicistas."}, {"id": 50, "cat": "Bioética y Libertad", "t": "El Estado no debe meterse a regular qué comemos con impuestos al azúcar o prohibiciones a la bollería: cada adulto es responsable de su propia salud.", "x": 1.5, "y": 0.9, "w": [-1.0, 1.6, -1.7, 1.8, -1.5, -1.0], "exp": "Antipaternalismo individualista frente a políticas de salud pública e impuestos saludables."}, {"id": 51, "cat": "Familia y Sociedad", "t": "Los padres deben tener el derecho de vetar que sus hijos asistan en el colegio a charlas sobre sexualidad, diversidad afectiva o cuestiones morales que choquen con sus valores.", "x": 0.9, "y": -1.9, "w": [-1.8, 1.2, -2.0, 2.0, -2.0, -1.8], "exp": "Debate del llamado 'pin parental' y primacía moral de la familia frente a educación cívica común."}, {"id": 52, "cat": "Familia y Sociedad", "t": "La pérdida de las raíces cristianas y de las tradiciones históricas está debilitando la cohesión moral y el sentido de pertenencia de nuestra sociedad.", "x": 0.8, "y": -1.9, "w": [-1.4, 1.4, -1.9, 2.0, -2.0, -1.5], "exp": "Conservadurismo cultural y tradicionalismo frente a secularización y laicismo."}, {"id": 53, "cat": "Familia y Sociedad", "t": "Las políticas de cuotas obligatorias por sexo en empresas o instituciones acaban perjudicando el mérito y tratando a las mujeres con condescendencia.", "x": 1.4, "y": -1.4, "w": [-1.6, 1.5, -1.9, 2.0, -2.0, -1.7], "exp": "Meritocracia formal sin cuotas frente a discriminación positiva y paridad por ley."}, {"id": 54, "cat": "Familia y Sociedad", "t": "La tauromaquia y la caza forman parte del patrimonio cultural y económico del mundo rural y deben ser protegidas con fondos públicos.", "x": 0.9, "y": -1.8, "w": [-0.8, 1.8, -2.0, 2.0, -2.0, -1.9], "exp": "Tradición cinegética/taurina frente a derechos animales y ecologismo."}, {"id": 55, "cat": "Familia y Sociedad", "t": "El Estado debe ser estrictamente laico: hay que eliminar la asignatura de religión de las escuelas y suprimir cualquier privilegio fiscal a la Iglesia.", "x": -1.2, "y": 1.7, "w": [1.0, -1.8, 1.9, -2.0, 2.0, 1.8], "exp": "Laicismo republicano frente a aconfesionalidad cooperativa con la Iglesia."}, {"id": 56, "cat": "Familia y Sociedad", "t": "La crisis de natalidad debe afrontarse priorizando ayudas fiscales a las familias numerosas tradicionales antes que fomentando la inmigración.", "x": 0.8, "y": -1.8, "w": [-1.4, 1.5, -1.9, 2.0, -2.0, -1.6], "exp": "Natalismo conservador frente a diversidad familiar y apertura demográfica."}, {"id": 57, "cat": "Familia y Sociedad", "t": "La violencia machista responde a una desigualdad estructural específica y requiere leyes y juzgados especializados con penas diferenciadas.", "x": -0.9, "y": 1.6, "w": [1.9, 0.4, 2.0, -2.0, 2.0, 1.9], "exp": "Consenso progresista en violencia de género frente al rechazo de Vox (que propone ley de violencia intrafamiliar)."}, {"id": 58, "cat": "Familia y Sociedad", "t": "El respeto a la autoridad del profesor en el aula se ha deteriorado tanto que habría que recuperar normas disciplinarias mucho más estrictas.", "x": 0.5, "y": -1.4, "w": [-0.2, 1.8, -1.0, 2.0, -1.2, -0.6], "exp": "Autoridad docente y cultura del esfuerzo frente a pedagogías horizontales."}, {"id": 59, "cat": "Familia y Sociedad", "t": "Cualquier modelo de convivencia afectiva o familiar merece exactamente los mismos derechos, prestigio y protección legal que el matrimonio tradicional.", "x": -0.6, "y": 1.8, "w": [1.8, 0.2, 2.0, -1.8, 2.0, 1.9], "exp": "Pluralismo familiar progresista frente a concepción tradicional de la familia."}, {"id": 60, "cat": "Familia y Sociedad", "t": "Las leyes de memoria histórica sólo sirven para reabrir heridas del pasado y dividir a los ciudadanos de hoy en dos bandos.", "x": 1.1, "y": -1.7, "w": [-1.9, 1.8, -2.0, 2.0, -2.0, -1.9], "exp": "Debate entre reparación de víctimas del franquismo y derogación de leyes de memoria."}, {"id": 61, "cat": "Seguridad y Justicia", "t": "Para crímenes especialmente atroces o terrorismo, la cadena perpetua efectiva (sin posibilidad de salir nunca en libertad) es una medida justa y necesaria.", "x": 0.7, "y": -1.9, "w": [-1.4, 1.6, -1.9, 2.0, -2.0, -1.8], "exp": "Punitivismo penal y prisión permanente frente a orientación constitucional hacia la reinserción."}, {"id": 62, "cat": "Seguridad y Justicia", "t": "Si un ciudadano se defiende dentro de su propia casa ante un asaltante nocturno, la ley debe proteger siempre al propietario sin importar la fuerza que emplee.", "x": 1.1, "y": -1.6, "w": [-1.2, 1.5, -1.8, 2.0, -1.9, -1.5], "exp": "Doctrina de legítima defensa ampliada en el hogar frente a proporcionalidad penal estricta."}, {"id": 63, "cat": "Seguridad y Justicia", "t": "El origen de la mayoría de los delitos está en la pobreza y la exclusión social: se previene mejor con asistentes sociales y educación que con más policías.", "x": -1.4, "y": 1.7, "w": [1.0, -1.5, 1.9, -2.0, 2.0, 1.6], "exp": "Sociología preventiva del delito frente a mano dura y disuasión policial."}, {"id": 64, "cat": "Seguridad y Justicia", "t": "Cortar carreteras o bloquear servicios esenciales durante una huelga o protesta debería sancionarse con mucha mayor dureza para proteger al resto de ciudadanos.", "x": 1.2, "y": -1.5, "w": [-0.4, 1.8, -1.8, 2.0, -2.0, -1.7], "exp": "Orden público y derecho a la movilidad frente a amplitud del derecho de protesta y huelga."}, {"id": 65, "cat": "Seguridad y Justicia", "t": "La llamada 'Ley Mordaza' debe derogarse por completo: la palabra de un agente de policía no puede valer automáticamente más que la de un ciudadano en una manifestación.", "x": -1.0, "y": 1.8, "w": [1.1, -1.8, 2.0, -2.0, 2.0, 1.9], "exp": "Garantías civiles en protestas frente a principio de veracidad y respaldo a fuerzas de seguridad."}, {"id": 66, "cat": "Seguridad y Justicia", "t": "La edad penal debería rebajarse de los 14 a los 12 años para que los menores que cometan delitos violentos o agresiones sexuales respondan ante un juez.", "x": 0.8, "y": -1.7, "w": [-1.4, 1.3, -1.9, 2.0, -2.0, -1.8], "exp": "Endurecimiento de la Ley del Menor frente a intervención socioeducativa."}, {"id": 67, "cat": "Seguridad y Justicia", "t": "Las empresas condenadas por sobornar a políticos deberían tener prohibido por ley volver a recibir un solo contrato público durante al menos veinte años.", "x": -1.2, "y": 1.2, "w": [1.0, -0.4, 2.0, 0.8, 2.0, 1.8], "exp": "Tolerancia cero contra corruptores activos en la contratación pública."}, {"id": 68, "cat": "Seguridad y Justicia", "t": "El Gobierno nunca debería tener la facultad de conceder indultos a políticos condenados por los tribunales, bajo ninguna circunstancia.", "x": 0.9, "y": -1.1, "w": [-1.6, 2.0, -1.2, 2.0, -1.0, -1.2], "exp": "Debate sobre separación de poderes, indultos y desjudicialización de conflictos políticos."}, {"id": 69, "cat": "Seguridad y Justicia", "t": "Los delincuentes multirreincidentes por pequeños hurtos deberían ingresar en prisión preventiva de inmediato en lugar de entrar por una puerta del juzgado y salir por otra.", "x": 0.9, "y": -1.4, "w": [0.4, 1.9, -1.2, 2.0, -1.6, -0.8], "exp": "Reforma penal contra la multirreincidencia, apoyada con fuerza por la derecha y alcaldes."}, {"id": 70, "cat": "Seguridad y Justicia", "t": "Los expresidentes y exministros deberían tener prohibido por ley trabajar para empresas eléctricas, bancos o grandes constructoras durante al menos diez años.", "x": -1.4, "y": 1.1, "w": [0.5, -1.0, 2.0, 0.6, 2.0, 1.9], "exp": "Cierre de puertas giratorias entre el poder político y los consejos de administración."}, {"id": 71, "cat": "Fronteras e Identidad", "t": "Cualquier extranjero que entre de forma ilegal en el país o cometa un delito grave debería ser expulsado de inmediato y sin posibilidad de regularización.", "x": 1.0, "y": -1.9, "w": [-1.2, 1.6, -2.0, 2.0, -2.0, -1.8], "exp": "Control fronterizo férreo y expulsiones frente a vías de arraigo y derechos humanos."}, {"id": 72, "cat": "Fronteras e Identidad", "t": "Otorgar papeles y permiso de trabajo de forma masiva a las personas migrantes que ya viven entre nosotros es lo más humano y además ayuda a sostener las pensiones.", "x": -1.1, "y": 1.8, "w": [1.5, -1.2, 2.0, -2.0, 2.0, 1.6], "exp": "Regularización administrativa extraordinaria frente a rechazo al 'efecto llamada'."}, {"id": 73, "cat": "Fronteras e Identidad", "t": "Quien viene de fuera a vivir a nuestro país tiene la obligación de adaptarse a nuestras costumbres y normas cívicas, no al revés.", "x": 0.9, "y": -1.6, "w": [-0.4, 1.8, -1.5, 2.0, -1.8, -0.8], "exp": "Modelo asimilacionista cultural frente a interculturalidad e inclusión."}, {"id": 74, "cat": "Fronteras e Identidad", "t": "Deberíamos prohibir la entrada de alimentos agrícolas o pesqueros de países de fuera de Europa que no cumplan exactamente las mismas normas sanitarias y laborales que exigimos aquí.", "x": -0.2, "y": -0.8, "w": [0.8, 1.6, 1.0, 2.0, 1.2, 1.9], "exp": "Cláusulas espejo y soberanía alimentaria: punto de fuerte coincidencia entre el soberanismo agrario de izquierda y derecha."}, {"id": 75, "cat": "Fronteras e Identidad", "t": "La riqueza cultural de las lenguas cooficiales debe cuidarse como un tesoro, garantizando que cualquier ciudadano pueda ser atendido en su lengua materna por el Estado.", "x": -0.8, "y": 1.4, "w": [1.4, -0.8, 1.9, -2.0, 1.9, 2.0], "exp": "Pluralismo lingüístico y derechos de hablantes frente a monolingüismo administrativo."}, {"id": 76, "cat": "Fronteras e Identidad", "t": "Ningún ser humano debería quedar excluido de la atención sanitaria pública completa, tenga o no papeles de residencia legal.", "x": -1.2, "y": 1.8, "w": [1.7, -0.8, 2.0, -2.0, 2.0, 1.8], "exp": "Universalidad sanitaria frente a vinculación exclusiva a residencia legal y cotización."}, {"id": 77, "cat": "Fronteras e Identidad", "t": "La globalización sin control ha destruido nuestra industria local en favor de multinacionales que fabrican barato en países sin derechos laborales.", "x": -0.8, "y": -0.5, "w": [0.4, -0.4, 1.2, 1.6, 1.6, 1.8], "exp": "Crítica a la deslocalización industrial compartida desde el soberanismo económico de ambos extremos."}, {"id": 78, "cat": "Fronteras e Identidad", "t": "En los colegios públicos no debería permitirse el uso de prendas religiosas que cubran el rostro o la cabeza de las niñas.", "x": 0.4, "y": -1.2, "w": [-0.4, 1.4, -1.2, 2.0, -1.6, -0.8], "exp": "Tensión entre neutralidad escolar/igualdad y libertad religiosa multicultural."}, {"id": 79, "cat": "Fronteras e Identidad", "t": "Desplegar al Ejército en las fronteras marítimas y terrestres para impedir entradas irregulares es una medida legítima de defensa de la soberanía.", "x": 1.0, "y": -2.0, "w": [-1.5, 1.0, -2.0, 2.0, -2.0, -1.9], "exp": "Militarización fronteriza frente a rescate humanitario y vías legales y seguras."}, {"id": 80, "cat": "Fronteras e Identidad", "t": "Los pueblos con identidad histórica diferenciada tienen derecho a decidir en referéndum qué relación política y fiscal quieren mantener con el resto del Estado.", "x": -0.9, "y": 1.5, "w": [-1.2, -2.0, 1.6, -2.0, 1.9, 2.0], "exp": "Derecho a decidir y plurinacionalidad frente a soberanía nacional única e indivisible."}, {"id": 81, "cat": "Ecología y Energía", "t": "Las políticas climáticas extremas están asfixiando a los agricultores, ganaderos y pescadores con normas diseñadas desde despachos urbanos que no pisan el campo.", "x": 1.3, "y": -1.4, "w": [-1.2, 1.7, -1.8, 2.0, -1.8, -0.2], "exp": "Malestar rural ante la burocracia ambiental europea; el BNG matiza defendiendo la pesca artesanal y el campo gallego."}, {"id": 82, "cat": "Ecología y Energía", "t": "Si para salvar un río o una ría de la contaminación hay que renunciar a una gran fábrica que promete cientos de empleos, debemos elegir siempre proteger la naturaleza.", "x": -1.3, "y": 1.4, "w": [0.3, -1.6, 1.9, -1.8, 2.0, 2.0], "exp": "Dilema conservacionismo ambiental vs desarrollismo industrial (caso Altri / Ence en Galicia)."}, {"id": 83, "cat": "Ecología y Energía", "t": "Prohibir la venta y circulación de coches diésel y gasolina perjudica sobre todo a las clases trabajadoras que no pueden comprarse un coche eléctrico caro.", "x": 0.9, "y": -1.0, "w": [-1.0, 1.6, -1.4, 2.0, -0.6, 0.2], "exp": "Debate sobre transición ecológica justa y costes para las familias trabajadoras."}, {"id": 84, "cat": "Ecología y Energía", "t": "No se puede llenar los montes y costas de molinos eólicos gigantescos para que cuatro grandes eléctricas se lleven el beneficio fuera sin dejar riqueza en la comarca.", "x": -1.2, "y": 0.8, "w": [0.2, -1.0, 1.7, -0.4, 1.9, 2.0], "exp": "Lema 'Eólica sí, pero no así': soberanía energética local y tarifa compensatoria."}, {"id": 85, "cat": "Ecología y Energía", "t": "Para frenar el cambio climático, habría que prohibir los vuelos cortos en avión siempre que exista una alternativa en tren de menos de cuatro horas.", "x": -1.2, "y": 1.1, "w": [1.4, -1.6, 2.0, -2.0, 1.9, 1.4], "exp": "Intervención ecológica sobre el transporte aéreo frente a libertad de movilidad y mercado."}, {"id": 86, "cat": "Ecología y Energía", "t": "El crecimiento económico perpetuo es imposible en un planeta con recursos finitos: debemos aprender a vivir mejor consumiendo y produciendo menos.", "x": -1.8, "y": 1.5, "w": [0.4, -1.9, 1.9, -2.0, 2.0, 1.6], "exp": "Paradigma del decrecimiento ecosocialista frente al crecimiento económico clásico."}, {"id": 87, "cat": "Ecología y Energía", "t": "La plantación masiva de especies forestales de crecimiento rápido como el eucalipto debe limitarse por ley para recuperar el bosque autóctono y frenar incendios.", "x": -1.0, "y": 0.9, "w": [0.8, -1.2, 1.8, -1.2, 1.9, 2.0], "exp": "Ordenación del monte y moratoria del eucalipto frente a libre explotación maderera."}, {"id": 88, "cat": "Ecología y Energía", "t": "Los impuestos verdes a los plásticos, combustibles y emisiones sólo sirven para encarecer la cesta de la compra sin cambiar nada a escala mundial.", "x": 1.5, "y": -1.3, "w": [-1.4, 1.6, -1.9, 2.0, -1.6, -1.0], "exp": "Rechazo a la fiscalidad verde regresiva frente al principio de 'quien contamina paga'."}, {"id": 89, "cat": "Ecología y Energía", "t": "El agua de los ríos es un bien nacional único y debería trasvasarse de las cuencas donde sobra a las regiones secas donde falta para regar.", "x": 0.8, "y": -1.2, "w": [-0.4, 1.7, -1.6, 2.0, -1.8, -1.8], "exp": "Plan Hidrológico Nacional y trasvases frente a nueva cultura del agua y protección de cuencas."}, {"id": 90, "cat": "Ecología y Energía", "t": "La solución a los problemas ambientales vendrá de la innovación tecnológica y la ingeniería, no de prohibiciones ni de volver a modos de vida del pasado.", "x": 1.6, "y": -0.3, "w": [0.2, 1.9, -1.2, 1.6, -1.6, -1.0], "exp": "Tecno-optimismo de mercado frente a regulación ecológica precautoria."}, {"id": 91, "cat": "Democracia y Mundo", "t": "En un mundo cada vez más peligroso, aumentar el presupuesto de Defensa y mantener alianzas militares fuertes como la OTAN es indispensable para nuestra seguridad.", "x": 0.9, "y": -1.2, "w": [1.6, 2.0, -1.2, 1.5, -2.0, -1.8], "exp": "Atlantismo y disuasión militar (PSOE, PP, Vox) frente al pacifismo y no alineamiento (Podemos, BNG, Frente Amplio)."}, {"id": 92, "cat": "Democracia y Mundo", "t": "España debería romper relaciones diplomáticas y aplicar un embargo total de armas a cualquier Estado que vulnere sistemáticamente los derechos humanos de civiles.", "x": -1.0, "y": 1.5, "w": [0.8, -1.5, 2.0, -1.8, 2.0, 2.0], "exp": "Política exterior basada en derechos humanos y embargos frente a realpolitik diplomática."}, {"id": 93, "cat": "Democracia y Mundo", "t": "Las grandes decisiones del país (modelo de Estado, alianzas militares, reformas constitucionales) deberían someterse siempre a referéndum vinculante de los ciudadanos.", "x": -0.9, "y": 1.6, "w": [-0.4, -1.6, 1.8, -0.8, 2.0, 1.9], "exp": "Democracia directa y plebiscitaria frente a democracia representativa parlamentaria tradicional."}, {"id": 94, "cat": "Democracia y Mundo", "t": "La Unión Europea acumula demasiado poder en manos de burócratas no elegidos que imponen leyes por encima de la soberanía de nuestro Parlamento.", "x": 0.4, "y": -1.3, "w": [-1.8, -1.4, -0.6, 2.0, 0.4, 0.8], "exp": "Euroescepticismo soberanista (fuerte en Vox y con matices críticos desde la izquierda soberanista) frente al europeísmo de PSOE y PP."}, {"id": 95, "cat": "Democracia y Mundo", "t": "El país funcionaría mucho mejor si los ministerios estuvieran dirigidos por técnicos independientes y expertos de prestigio en lugar de por políticos de partido.", "x": 0.9, "y": -0.4, "w": [-0.6, 1.2, -1.0, 0.6, -1.6, -1.4], "exp": "Preferencia tecnocrática frente a primacía de la representación ideológica y política."}, {"id": 96, "cat": "Democracia y Mundo", "t": "Los medios de comunicación privados que difunden bulos de forma reiterada deberían perder cualquier subvención o publicidad institucional del Estado.", "x": -1.1, "y": 0.8, "w": [1.8, -1.8, 1.9, -2.0, 2.0, 1.5], "exp": "Regulación de medios y transparencia de financiación frente a denuncias de control gubernamental."}, {"id": 97, "cat": "Democracia y Mundo", "t": "La Jefatura del Estado debería elegirse democráticamente en las urnas cada cierto número de años, en lugar de transmitirse por herencia familiar.", "x": -1.2, "y": 1.7, "w": [-0.6, -2.0, 1.9, -2.0, 2.0, 2.0], "exp": "Republicanismo cívico frente a defensa de la Monarquía parlamentaria constitucional."}, {"id": 98, "cat": "Democracia y Mundo", "t": "El voto en las elecciones debería tener exactamente el mismo valor en toda España, cambiando la ley electoral para que los partidos pequeños de una sola región no decidan el Gobierno.", "x": 1.1, "y": -1.3, "w": [-0.6, 1.6, -0.4, 2.0, -0.8, -2.0], "exp": "Circunscripción única o prima de mayorías frente a representación territorial periférica."}, {"id": 99, "cat": "Democracia y Mundo", "t": "Albergar bases militares de una superpotencia extranjera en nuestro territorio nos convierte en objetivo militar y merma nuestra soberanía nacional.", "x": -1.2, "y": 1.2, "w": [-1.5, -1.8, 1.0, -1.2, 2.0, 1.9], "exp": "Cuestionamiento de las bases de Rota y Morón desde la izquierda pacifista y el soberanismo."}, {"id": 100, "cat": "Democracia y Mundo", "t": "Cuando la ley entra en conflicto con lo que consideramos éticamente justo (como impedir un desahucio o proteger el entorno), la desobediencia civil pacífica está justificada.", "x": -1.4, "y": 1.8, "w": [-0.4, -1.9, 1.9, -2.0, 2.0, 1.7], "exp": "Legitimidad de la desobediencia civil frente al cumplimiento estricto de la legalidad vigente."}];
+
+    const QUESTIONS_PER_GAME = 20;
+    let activeQuestions = [];
+    let currentQuestionIdx = 0;
+    let userAnswers = {};
+
+    // Track seen questions in localStorage so repeat players get fresh dilemmas
+    function getSeenIds() {
+      try {
+        const raw = localStorage.getItem('elecciones29n_seen_v2');
+        return raw ? JSON.parse(raw) : [];
+      } catch(e) { return []; }
+    }
+
+    function saveSeenIds(ids) {
+      try {
+        localStorage.setItem('elecciones29n_seen_v2', JSON.stringify(ids));
+      } catch(e) {}
+      updateSeenCounterUI();
+    }
+
+    function resetSeenHistory() {
+      saveSeenIds([]);
+      soundWhoosh();
+    }
+
+    function updateSeenCounterUI() {
+      const seen = getSeenIds();
+      const el = document.getElementById('seenCounterText');
+      if (el) {
+        el.textContent = `Has explorado ${seen.length} de las 100 cuestiones disponibles`;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Stratified selection: 2 questions from each of the 10 blocks (10x2 = 20)
+    // Prioritizing questions the user hasn't seen yet!
+    function selectStratified20() {
+      let seen = new Set(getSeenIds());
+      if (seen.size > 80) {
+        seen.clear();
+        saveSeenIds([]);
+      }
+
+      const selected = [];
+      for (let block = 0; block < 10; block++) {
+        const blockSlice = masterQuestionPool.slice(block * 10, (block + 1) * 10);
+        const unseenInBlock = shuffleArray(blockSlice.filter(q => !seen.has(q.id)));
+        const seenInBlock = shuffleArray(blockSlice.filter(q => seen.has(q.id)));
+        const combined = [...unseenInBlock, ...seenInBlock];
+        selected.push(combined[0], combined[1]);
+      }
+
+      const newSeen = [...seen, ...selected.map(q => q.id)];
+      saveSeenIds(newSeen);
+
+      return shuffleArray(selected);
+    }
+
+    function startGame() {
+      soundWhoosh();
+      document.getElementById('introScreen').classList.remove('active');
+      document.getElementById('resultScreen').classList.remove('active');
+      document.getElementById('quizScreen').classList.add('active');
+
+      activeQuestions = selectStratified20();
+      currentQuestionIdx = 0;
+      userAnswers = {};
+      showQuestion(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showQuestion(idx) {
+      currentQuestionIdx = idx;
+      const q = activeQuestions[idx];
+      const total = activeQuestions.length;
+
+      const progressPercent = ((idx + 1) / total) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+      document.getElementById('questionCounter').textContent = `Dilema ${idx + 1} de ${total}`;
+      document.getElementById('questionTopic').textContent = q.cat;
+      document.getElementById('categoryBadge').textContent = q.cat;
+      document.getElementById('questionIdBadge').textContent = `Dilema #${q.id}/100`;
+      document.getElementById('questionText').textContent = q.t;
+
+      document.getElementById('backBtn').style.visibility = idx > 0 ? 'visible' : 'hidden';
+
+      const card = document.querySelector('.question-card');
+      card.style.animation = 'none';
+      card.offsetHeight;
+      card.style.animation = 'popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
+    }
+
+    function selectAnswer(val) {
+      soundClick();
+      const currentQ = activeQuestions[currentQuestionIdx];
+      userAnswers[currentQ.id] = val;
+
+      if (currentQuestionIdx < activeQuestions.length - 1) {
+        showQuestion(currentQuestionIdx + 1);
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestionIdx > 0) {
+        soundWhoosh();
+        showQuestion(currentQuestionIdx - 1);
+      }
+    }
+
+    // Keyboard support (1-5 keys)
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('quizScreen').classList.contains('active')) return;
+      if (e.key === '1') selectAnswer(2);
+      else if (e.key === '2') selectAnswer(1);
+      else if (e.key === '3') selectAnswer(0);
+      else if (e.key === '4') selectAnswer(-1);
+      else if (e.key === '5') selectAnswer(-2);
+      else if (e.key === 'ArrowLeft') previousQuestion();
+    });
+
+    function finishQuiz() {
+      soundFanfare();
+      launchNativeConfetti();
+
+      document.getElementById('quizScreen').classList.remove('active');
+      document.getElementById('resultScreen').classList.add('active');
+      calculateResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function calculateResults() {
+      const rawScores = {};
+      const maxPossible = {};
+      const minPossible = {};
+
+      partyKeys.forEach(p => {
+        rawScores[p] = 0;
+        maxPossible[p] = 0;
+        minPossible[p] = 0;
+      });
+
+      let sumX = 0, maxAbsX = 0;
+      let sumY = 0, maxAbsY = 0;
+
+      activeQuestions.forEach(q => {
+        const ans = userAnswers[q.id] !== undefined ? userAnswers[q.id] : 0; // -2 to +2
+
+        sumX += ans * q.x;
+        maxAbsX += 2 * Math.abs(q.x);
+
+        sumY += ans * q.y;
+        maxAbsY += 2 * Math.abs(q.y);
+
+        partyKeys.forEach((p, idx) => {
+          const weight = q.w[idx] || 0;
+          rawScores[p] += ans * weight;
+          maxPossible[p] += 2 * Math.abs(weight);
+          minPossible[p] -= 2 * Math.abs(weight);
+        });
+      });
+
+      // Normalize User X and Y in [-10, +10]
+      const normX = maxAbsX > 0 ? Math.max(-9.6, Math.min(9.6, (sumX / maxAbsX) * 10)) : 0;
+      const normY = maxAbsY > 0 ? Math.max(-9.6, Math.min(9.6, (sumY / maxAbsY) * 10)) : 0;
+
+      // Blend direct dilemma score (68%) + spatial proximity in the 2D compass (32%)
+      const affinities = partyKeys.map(p => {
+        const span = maxPossible[p] - minPossible[p];
+        const directPct = span > 0 ? ((rawScores[p] - minPossible[p]) / span) * 100 : 50;
+
+        const dx = normX - parties[p].x;
+        const dy = normY - parties[p].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const spatialPct = Math.max(0, (1 - dist / 22) * 100);
+
+        const combined = Math.round(directPct * 0.68 + spatialPct * 0.32);
+        const pct = Math.max(2, Math.min(99, combined));
+
+        return {
+          id: p,
+          name: parties[p].name,
+          leader: parties[p].leader,
+          color: parties[p].color,
+          percent: pct
+        };
+      });
+
+      affinities.sort((a, b) => b.percent - a.percent);
+
+      renderUserCompass(normX, normY, affinities[0]);
+      renderCompactPodium(affinities);
+      renderRevealList();
+    }
+
+    function renderUserCompass(normX, normY, topParty) {
+      const container = document.getElementById('userCompassSVGBox');
+      if (!container) return;
+
+      const W = 500;
+      const H = 500;
+      const pad = 44;
+      const plotW = W - pad * 2;
+      const plotH = H - pad * 2;
+      const midX = pad + plotW / 2;
+      const midY = pad + plotH / 2;
+
+      const toPxX = (val) => pad + ((val + 10) / 20) * plotW;
+      const toPxY = (val) => pad + ((10 - val) / 20) * plotH;
+
+      const userPxX = toPxX(normX);
+      const userPxY = toPxY(normY);
+      const topP = parties[topParty.id] || { x: 0, y: 0 };
+      const topPxX = toPxX(topP.x);
+      const topPxY = toPxY(topP.y);
+
+      let gridLines = '';
+      [-10, -5, 0, 5, 10].forEach(t => {
+        const gx = toPxX(t);
+        const gy = toPxY(t);
+        const isZero = t === 0;
+        const stroke = isZero ? 'rgba(56, 189, 248, 0.65)' : 'rgba(255, 255, 255, 0.08)';
+        const sw = isZero ? 2 : 1;
+        gridLines += `<line x1="${gx}" y1="${pad}" x2="${gx}" y2="${H - pad}" stroke="${stroke}" stroke-width="${sw}" />`;
+        gridLines += `<line x1="${pad}" y1="${gy}" x2="${W - pad}" y2="${gy}" stroke="${stroke}" stroke-width="${sw}" />`;
+      });
+
+      const labelOffsets = {
+        podemos: { dx: 0, dy: -14, anchor: 'middle' },
+        frente_amplio: { dx: 13, dy: -6, anchor: 'start' },
+        bng: { dx: 13, dy: 12, anchor: 'start' },
+        psoe: { dx: 13, dy: 4, anchor: 'start' },
+        pp: { dx: -13, dy: 4, anchor: 'end' },
+        vox: { dx: -13, dy: 4, anchor: 'end' }
+      };
+
+      let partyNodes = '';
+      partyKeys.forEach(key => {
+        const p = parties[key];
+        const px = toPxX(p.x);
+        const py = toPxY(p.y);
+        const off = labelOffsets[key] || { dx: 0, dy: -14, anchor: 'middle' };
+
+        partyNodes += `
+          <g>
+            <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8.5" fill="${p.color}" stroke="#ffffff" stroke-width="2" />
+            <text x="${(px + off.dx).toFixed(1)}" y="${(py + off.dy).toFixed(1)}" text-anchor="${off.anchor}" fill="#f8fafc" font-size="11.5" font-weight="800" style="text-shadow: 0 2px 4px rgba(0,0,0,0.9);">
+              ${p.name}
+            </text>
+          </g>
+        `;
+      });
+
+      const userLabelAnchor = normX > 4 ? 'end' : (normX < -4 ? 'start' : 'middle');
+      const userLabelDx = normX > 4 ? -18 : (normX < -4 ? 18 : 0);
+      const userLabelDy = userLabelAnchor === 'middle' ? -20 : 5;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; max-height:390px; display:block; margin:0 auto; user-select:none; -webkit-user-select:none;">
+          <!-- Quadrant Tints -->
+          <rect x="${pad}" y="${pad}" width="${plotW/2}" height="${plotH/2}" fill="rgba(236, 72, 153, 0.05)" />
+          <rect x="${midX}" y="${pad}" width="${plotW/2}" height="${plotH/2}" fill="rgba(56, 189, 248, 0.05)" />
+          <rect x="${pad}" y="${midY}" width="${plotW/2}" height="${plotH/2}" fill="rgba(168, 85, 247, 0.04)" />
+          <rect x="${midX}" y="${midY}" width="${plotW/2}" height="${plotH/2}" fill="rgba(2, 132, 199, 0.06)" />
+
+          <!-- Quadrant Watermarks -->
+          <text x="${pad + plotW*0.25}" y="${pad + 18}" text-anchor="middle" fill="rgba(244, 114, 182, 0.42)" font-size="9" font-weight="800">IZQUIERDA LIBERTARIA / PROGRESISTA</text>
+          <text x="${midX + plotW*0.25}" y="${pad + 18}" text-anchor="middle" fill="rgba(56, 189, 248, 0.42)" font-size="9" font-weight="800">LIBERALISMO PROGRESISTA</text>
+          <text x="${pad + plotW*0.25}" y="${H - pad - 10}" text-anchor="middle" fill="rgba(192, 132, 252, 0.4)" font-size="9" font-weight="800">COMUNITARISMO / TRADICIÓN</text>
+          <text x="${midX + plotW*0.25}" y="${H - pad - 10}" text-anchor="middle" fill="rgba(125, 211, 252, 0.42)" font-size="9" font-weight="800">DERECHA CONSERVADORA / ORDEN</text>
+
+          ${gridLines}
+
+          <!-- Axis Titles -->
+          <text x="${midX}" y="${pad - 14}" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="800">↑ LIBERTARIO / PROGRESISTA (+10)</text>
+          <text x="${midX}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="800">↓ CONSERVADOR / TRADICIÓN Y ORDEN (-10)</text>
+          <text x="${pad + 4}" y="${midY - 8}" text-anchor="start" fill="#f472b6" font-size="10.5" font-weight="800">← INTERVENCIONISMO (-10)</text>
+          <text x="${W - pad - 4}" y="${midY - 8}" text-anchor="end" fill="#38bdf8" font-size="10.5" font-weight="800">LIBERALISMO (+10) →</text>
+
+          <!-- Dashed Line to Closest Party -->
+          <line x1="${userPxX.toFixed(1)}" y1="${userPxY.toFixed(1)}" x2="${topPxX.toFixed(1)}" y2="${topPxY.toFixed(1)}" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,4" opacity="0.65" />
+
+          ${partyNodes}
+
+          <!-- User Node (TÚ) with Pulsing Halo -->
+          <g>
+            <circle cx="${userPxX.toFixed(1)}" cy="${userPxY.toFixed(1)}" r="22" fill="rgba(56, 189, 248, 0.25)">
+              <animate attributeName="r" values="14;26;14" dur="2.2s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.7;0.15;0.7" dur="2.2s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="${userPxX.toFixed(1)}" cy="${userPxY.toFixed(1)}" r="12" fill="#38bdf8" stroke="#ffffff" stroke-width="3" />
+            <text x="${(userPxX + userLabelDx).toFixed(1)}" y="${(userPxY + userLabelDy).toFixed(1)}" text-anchor="${userLabelAnchor}" fill="#38bdf8" font-size="13" font-weight="900" style="text-shadow: 0 2px 6px rgba(0,0,0,0.95);">
+              ★ TÚ (${normX.toFixed(1)}, ${normY.toFixed(1)})
+            </text>
+          </g>
+        </svg>
+      `;
+
+      // Coords pills
+      const ecoLabel = normX < -1.5 ? "Intervencionista" : (normX > 1.5 ? "Liberal" : "Centro Económico");
+      const moralLabel = normY > 1.5 ? "Libertario / Progresista" : (normY < -1.5 ? "Conservador / Tradición" : "Equilibrio Moral");
+      document.getElementById('coordsPillRow').innerHTML = `
+        <span class="coord-pill">Eje X (Economía): <strong style="color:var(--accent)">${normX > 0 ? '+' : ''}${normX.toFixed(1)}</strong> (${ecoLabel})</span>
+        <span class="coord-pill">Eje Y (Ética-Moral): <strong style="color:#c084fc">${normY > 0 ? '+' : ''}${normY.toFixed(1)}</strong> (${moralLabel})</span>
+      `;
+
+      // Diagnostic text
+      let quadrantName = "";
+      let quadrantDesc = "";
+      if (normX <= 0 && normY >= 0) {
+        quadrantName = "Izquierda Progresista / Libertaria";
+        quadrantDesc = "Defiendes la justicia social y la intervención pública en la economía combinada con una amplia libertad individual, laicismo y nuevos derechos civiles.";
+      } else if (normX > 0 && normY >= 0) {
+        quadrantName = "Liberalismo Progresista / Libertario";
+        quadrantDesc = "Rechazas que el Estado dirija tanto tu bolsillo como tu vida privada: apuestas por la iniciativa privada, impuestos bajos y autonomía moral individual.";
+      } else if (normX <= 0 && normY < 0) {
+        quadrantName = "Comunitarismo / Izquierda de Orden";
+        quadrantDesc = "Priorizas la protección económica del trabajador y los servicios públicos fuertes, pero valoras el orden, la seguridad, la soberanía y las raíces tradicionales.";
+      } else {
+        quadrantName = "Derecha Conservadora / Liberal-Tradicional";
+        quadrantDesc = "Apuestas por la libertad de mercado, el incentivo al mérito y la propiedad privada, junto con la defensa del orden público, la familia y la tradición.";
+      }
+
+      document.getElementById('userClusterBanner').innerHTML = `
+        🧭 <strong>Cuadrante: ${quadrantName}.</strong> ${quadrantDesc}<br>
+        <span style="display:inline-block; margin-top:6px;">
+          Partido más cercano a tus respuestas hoy: <strong style="color:${topParty.color};">${topParty.name} (${topParty.percent}%)</strong>.
+        </span>
+      `;
+    }
+
+    function renderCompactPodium(affinities) {
+      const container = document.getElementById('compactPodium');
+      container.innerHTML = affinities.map((item, index) => {
+        const isTop = index === 0;
+        return `
+          <div class="compact-party-card ${isTop ? 'is-top' : ''}">
+            ${isTop ? '<span class="crown-mini" title="Mayor afinidad">👑</span>' : ''}
+            <div class="compact-name" style="color:${item.color};">
+              <span style="width:8px;height:8px;border-radius:50%;background:${item.color};"></span>
+              ${item.name}
+            </div>
+            <div class="compact-score">${item.percent}%</div>
+            <div class="compact-meter">
+              <div class="compact-meter-fill" style="width:${item.percent}%; background:${item.color};"></div>
+            </div>
+            <div class="compact-leader">${item.leader}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleReveal() {
+      const el = document.getElementById('revealList');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function renderRevealList() {
+      const container = document.getElementById('revealList');
+      const ansLabels = {
+        2: { label: "💚 Muy de acuerdo", color: "#10b981" },
+        1: { label: "🟢 De acuerdo", color: "#34d399" },
+        0: { label: "⚪ Neutral / Depende", color: "#94a3b8" },
+        "-1": { label: "🟠 En desacuerdo", color: "#fb923c" },
+        "-2": { label: "🔴 Totalmente en desacuerdo", color: "#f43f5e" }
+      };
+
+      container.innerHTML = activeQuestions.map((q, idx) => {
+        const userAns = userAnswers[q.id] !== undefined ? userAnswers[q.id] : 0;
+        const ansInfo = ansLabels[userAns];
+
+        // Show which parties agree vs disagree with the statement
+        const favorable = [];
+        const unfavorable = [];
+        partyKeys.forEach((pk, pIdx) => {
+          const w = q.w[pIdx];
+          if (w >= 0.8) favorable.push(parties[pk]);
+          else if (w <= -0.8) unfavorable.push(parties[pk]);
+        });
+
+        return `
+          <div class="reveal-item">
+            <div style="font-size:0.7rem; text-transform:uppercase; color:var(--accent); font-weight:800; margin-bottom:2px;">
+              #${idx + 1} (Dilema ${q.id}/100) • ${q.cat}
+            </div>
+            <div style="font-size:0.88rem; font-weight:700; color:#fff; margin-bottom:5px;">
+              "${q.t}"
+            </div>
+            <div class="reveal-user-ans" style="color:${ansInfo.color};">
+              Tu postura: ${ansInfo.label}
+            </div>
+            <div style="font-size:0.78rem; color:#cbd5e1; margin-bottom:6px;">
+              💡 <em>${q.exp}</em>
+            </div>
+            <div style="border-top:1px solid #1f2937; padding-top:6px; font-size:0.72rem; color:var(--text-muted);">
+              <div>
+                <strong>A favor del enunciado:</strong>
+                ${favorable.length ? favorable.map(p => `<span class="reveal-party-tag" style="background:${p.color}">${p.name}</span>`).join('') : '<span>Posturas mixtas</span>'}
+              </div>
+              <div style="margin-top:4px;">
+                <strong>En contra del enunciado:</strong>
+                ${unfavorable.length ? unfavorable.map(p => `<span class="reveal-party-tag" style="background:${p.color}; opacity:0.75">${p.name}</span>`).join('') : '<span>Posturas mixtas</span>'}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    updateSeenCounterUI();
+  </script>
+</body>
+</html>

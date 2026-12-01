@@ -1,0 +1,83 @@
+{
+  "id": "bng",
+  "partido": "BNG (Bloque Nacionalista Galego)",
+  "siglas": "BNG",
+  "candidato_presidencia": "Néstor Rego (Cabeza de lista por A Coruña) / Ana Pontón (Portavoz Nacional)",
+  "cabezas_lista_galicia": {
+    "a_coruna": "Néstor Rego",
+    "pontevedra": "Carme da Silva",
+    "lugo": "Olalla Rodil",
+    "ourense": "Noa Presas"
+  },
+  "lema": "¡Agora con máis forza! Galicia decide en Madrid",
+  "elecciones": "Generales 29N 2026",
+  "espectro": "Nacionalismo gallego / Izquierda soberanista",
+  "documento_oficial": "11 Eixos Programáticos e Decálogo da Axenda Galega en Madrid",
+  "ejes": {
+    "vivienda": {
+      "titular": "Parque público de alquiler social, movilización de vivienda vacía y rehabilitación rural",
+      "medidas_clave": [
+        "Prohibición taxativa de privatización de suelo o promociones residenciales públicas.",
+        "Plan estatal extraordinario para la rehabilitación de aldeas deshabitadas y núcleos rurales tradicionales gallegos.",
+        "Regulación estricta del alquiler de temporada y turístico para preservar la vivienda de los residentes.",
+        "Garantía de alternativa habitacional inmediata frente a desahucios de familias vulnerables."
+      ]
+    },
+    "economia_y_fiscalidad": {
+      "titular": "Concierto económico y soberanía fiscal gallega, condonación de deuda y banca pública",
+      "medidas_clave": [
+        "Concierto Económico Gallego con recaudación del 100% de los impuestos en Galicia mediante una Hacienda propia.",
+        "Condonación de deuda pública autonómica en la misma proporción que Cataluña con compensación por déficit inversor histórico.",
+        "Creación de una Banca Pública Gallega de crédito oficial orientada al tejido productivo comarcal y agrario.",
+        "Fiscalidad progresiva a las grandes multinacionales e industrias extractivas que operan en Galicia."
+      ]
+    },
+    "empleo_y_trabajo": {
+      "titular": "Transferencia de la legislación laboral a Galicia, derogación de reformas laborales y salarios dignos",
+      "medidas_clave": [
+        "Traspaso íntegro de la competencia en relaciones laborales y negociación colectiva de ámbito gallego prevalente.",
+        "Derogación de los aspectos lesivos de las reformas laborales e indemnización por despido de 45 días por año.",
+        "Elevación continuada del SMI atendiendo a los precios y al coste de la vida real."
+      ]
+    },
+    "servicios_publicos": {
+      "titular": "Traspaso de la gestión económica de la Seguridad Social, fondo de 2.000 M€ en primaria y defensa del gallego",
+      "medidas_clave": [
+        "Traspaso efectivo a Galicia de la gestión económica y patrimonial de la Seguridad Social según el Estatuto.",
+        "Fondo estatal finalista de 2.000 millones de euros para rescatar la atención primaria, pediatría y salud mental en Galicia.",
+        "Normalización del idioma gallego en la administración estatal central, tribunales y medios públicos de comunicación."
+      ]
+    },
+    "galicia_y_modelo_territorial": {
+      "titular": "Fin y rescate inmediato de la AP-9 y AP-53, red de cercanías gallega y nuevo estatus político",
+      "medidas_clave": [
+        "Rescate público estatal inmediato de la concesión y supresión definitiva de los peajes en la autopista AP-9 y en la AP-53.",
+        "Creación urgente del ferrocarril de cercanías en Galicia (A Coruña-Ferrol, Vigo-Pontevedra-Vilagarcía).",
+        "Conexión de alta velocidad con Oporto y modernización de las líneas de tren a Lugo y Ferrol.",
+        "Traspaso de la titularidad de Puertos de Interés General, Costas y competencias plenas de Tráfico a una Policía de Galicia."
+      ]
+    },
+    "energia_y_medio_ambiente": {
+      "titular": "Tarifa eléctrica gallega (descuento del 30-50%), no a Altri y ordenación eólica justa",
+      "medidas_clave": [
+        "Creación de la Tarifa Eléctrica Gallega con un descuento de entre el 30% y el 50% en la factura por ser Galicia productora neta excedentaria.",
+        "Oposición y paralización total del proyecto de la macrocelulosa de Altri en Palas de Rei por su impacto en el río Ulla y la ría de Arousa.",
+        "Moratoria al monocultivo del eucalipto y prohibición de macroparques eólicos marinos en caladeros pesqueros."
+      ]
+    },
+    "seguridad_y_justicia": {
+      "titular": "Policía Autonómica con competencias exclusivas y justicia de proximidad en gallego",
+      "medidas_clave": [
+        "Creación de la Policía Autonómica Gallega asumiendo íntegramente las competencias de tráfico y seguridad ciudadana.",
+        "Garantía del ejercicio del derecho lingüístico en los juzgados gallegos y desmantelamiento de tribunales centralistas."
+      ]
+    },
+    "politica_exterior": {
+      "titular": "Soberanía de las naciones sin estado, paz, desarme y solidaridad internacionalista",
+      "medidas_clave": [
+        "Defensa de la soberanía de los pueblos y el derecho internacional frente al imperialismo militar.",
+        "Embargo incondicional de armas y fin de relaciones comerciales y diplomáticas con Israel."
+      ]
+    }
+  }
+}

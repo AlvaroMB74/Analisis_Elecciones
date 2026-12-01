@@ -1,0 +1,77 @@
+{
+  "id": "psoe",
+  "partido": "PSOE (Partido Socialista Obrero Español)",
+  "siglas": "PSOE",
+  "candidato_presidencia": "Pedro Sánchez",
+  "lider_galicia": "José Ramón Gómez Besteiro",
+  "lema": "Avanzar con certezas y proteger lo que importa",
+  "elecciones": "Generales 29N 2026",
+  "espectro": "Centroizquierda",
+  "ejes": {
+    "vivienda": {
+      "titular": "Intervención de precios, préstamos ICO y ampliación de vivienda pública",
+      "medidas_clave": [
+        "Línea de avales del Estado y préstamos bonificados sin intereses de hasta 50.000 € para la entrada de primera vivienda de jóvenes y familias medias.",
+        "Aplicación y blindaje de topes de alquiler en zonas tensionadas reguladas por la Ley de Vivienda.",
+        "Registro estatal obligatorio para pisos turísticos y alquiler de temporada con penalización fiscal.",
+        "Ampliación del parque público de vivienda en alquiler hasta alcanzar el 8% en 2030."
+      ]
+    },
+    "economia_y_fiscalidad": {
+      "titular": "Fiscalidad progresiva a grandes fortunas y reparto de beneficios",
+      "medidas_clave": [
+        "Mantenimiento indefinido de los gravámenes extraordinarios a entidades bancarias y energéticas.",
+        "Aumento de tipos en los tramos más altos del IRPF para rentas superiores a 300.000 €.",
+        "Rebajas selectivas de IRPF y desgravaciones dirigidas a rentas bajas y medias articuladas con el SMI.",
+        "Incentivos fiscales para empresas que destinen cuotas de beneficios extraordinarios a sus empleados."
+      ]
+    },
+    "empleo_y_trabajo": {
+      "titular": "Jornada de 36 horas en 2030 y SMI en el 60% del salario medio",
+      "medidas_clave": [
+        "Reducción legal progresiva de la jornada semanal a una media de 36 horas en 2030 sin pérdida salarial.",
+        "Garantía por ley de que el SMI represente permanentemente el 60% del salario medio neto en España.",
+        "Estatuto del Becario y lucha contra la precariedad y contratación fraudulenta."
+      ]
+    },
+    "servicios_publicos": {
+      "titular": "Blindaje de pensiones al IPC y tiempos máximos de espera en sanidad",
+      "medidas_clave": [
+        "Revalorización constitucional y legal innegociable de las pensiones de acuerdo al IPC.",
+        "Garantía por ley de tiempos máximos de espera sanitaria: 48h para médico de familia, 120 días para cirugías.",
+        "Universalización progresiva de la cobertura de salud mental y bucodental en el SNS.",
+        "Gratuidad y universalidad de la educación de 0 a 3 años."
+      ]
+    },
+    "galicia_y_modelo_territorial": {
+      "titular": "Bonificaciones y traspaso progresivo de la AP-9 y tren de cercanías",
+      "medidas_clave": [
+        "Mantenimiento de bonificaciones en la autopista AP-9 y hoja de ruta de desgravación/transferencia progresiva.",
+        "Aceleración de las obras del Corredor Ferroviario Atlántico y la conexión de alta velocidad Vigo-Oporto.",
+        "Ponderación del envejecimiento poblacional y la dispersión geográfica en el nuevo modelo de financiación autonómica.",
+        "Defensa de la cadena mar-industria y cuotas pesqueras gallegas en la Unión Europea."
+      ]
+    },
+    "energia_y_medio_ambiente": {
+      "titular": "Transición ecológica justa y desarrollo ordenado de renovables",
+      "medidas_clave": [
+        "Fomento de la eólica marina y terrestre con compensaciones a los municipios y comunidades afectadas.",
+        "Inversiones en saneamiento de rías y adaptación al cambio climático en costas gallegas."
+      ]
+    },
+    "seguridad_y_justicia": {
+      "titular": "Refuerzo ético de cargos públicos e incompatibilidades severas",
+      "medidas_clave": [
+        "Mayor control y regulación de lobbies y endurecimiento del régimen de incompatibilidades tras dejar el cargo público.",
+        "Ampliación de juzgados de violencia sobre la mujer y digitalización de la administración judicial."
+      ]
+    },
+    "politica_exterior": {
+      "titular": "Liderazgo europeo, multilateralismo y cooperación internacional",
+      "medidas_clave": [
+        "Compromiso proeuropeo activo, apoyo al multilateralismo de la ONU y reconocimiento del Estado palestino.",
+        "Cumplimiento responsable de compromisos europeos de defensa con enfoque social."
+      ]
+    }
+  }
+}

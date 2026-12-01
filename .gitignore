@@ -1,0 +1,16 @@
+# Secretos y entorno local
+.env
+.env.*
+
+# Cachés pesados y base analítica local (reproducibles ejecutando etl/)
+data/resultados/raw/
+data/resultados/processed/
+data/resultados/geo/
+
+# Python y sistema
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
