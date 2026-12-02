@@ -3,10 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Observatorio de Resultados 29-N 2026 — España y Galicia</title>
+  <title>Observatorio Electoral 1977–2026 — España y Galicia</title>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <script src="../data/resultados/web/core_bundle.js"></script>
+  <script>
+    window.__ELEC_STORE = { geoEs: null, geoProv: {}, cores: {}, muns: {}, pending: {} };
+    window.__registerGeoEs = function(payload) { window.__ELEC_STORE.geoEs = payload; };
+    window.__registerGeoProv = function(codProv, topo) {
+      window.__ELEC_STORE.geoProv[codProv] = topo;
+      const k = 'geop:' + codProv;
+      if (window.__ELEC_STORE.pending[k]) {
+        window.__ELEC_STORE.pending[k].forEach(fn => fn(topo));
+        delete window.__ELEC_STORE.pending[k];
+      }
+    };
+    window.__registerElectionCore = function(conv, payload) {
+      window.__ELEC_STORE.cores[conv] = payload;
+      const k = 'core:' + conv;
+      if (window.__ELEC_STORE.pending[k]) {
+        window.__ELEC_STORE.pending[k].forEach(fn => fn(payload));
+        delete window.__ELEC_STORE.pending[k];
+      }
+    };
+    window.__registerElectionMun = function(conv, codProv, payload) {
+      const mk = conv + ':' + codProv;
+      window.__ELEC_STORE.muns[mk] = payload;
+      const k = 'mun:' + mk;
+      if (window.__ELEC_STORE.pending[k]) {
+        window.__ELEC_STORE.pending[k].forEach(fn => fn(payload));
+        delete window.__ELEC_STORE.pending[k];
+      }
+    };
+  </script>
+  <script src="../data/resultados/web/manifest.js"></script>
+  <script src="../data/resultados/web/geo/geo_es.js"></script>
+  <script src="../data/resultados/web/elecciones/2026-11/core.js"></script>
   <style>
     :root {
       --bg: #0b0f19;
@@ -82,6 +113,82 @@
     }
     .pill.live { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; background: rgba(245, 158, 11, 0.12); }
     .pill.ok { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+
+    /* Election Selector in Header */
+    .elec-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(26, 34, 52, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 10px;
+      padding: 5px 10px;
+    }
+    .elec-picker label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .elec-picker select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Provisional Luminous Alert Banner */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); opacity: 1; }
+      50% { box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); opacity: 0.75; }
+    }
+    .provisional-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.20), rgba(234, 88, 12, 0.14) 55%, rgba(245, 158, 11, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.78);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.18), inset 0 0 12px rgba(251, 191, 36, 0.08);
+      color: #fef3c7;
+      font-size: 0.84rem;
+    }
+    .provisional-banner.visible { display: flex; }
+    .provisional-banner .pb-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .provisional-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fbbf24;
+      flex-shrink: 0;
+      animation: pulse-glow 1.8s ease-in-out infinite;
+    }
+    .provisional-banner strong { color: #fde68a; letter-spacing: 0.02em; }
+    .provisional-banner .pb-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(251, 191, 36, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fef08a;
+      white-space: nowrap;
+    }
 
     /* Congress Summary Bar */
     .summary-strip {
@@ -838,11 +945,31 @@
   <!-- Header -->
   <header class="topbar">
     <div class="brand">
-      <h1>Observatorio Electoral 29-N 2026 <span style="font-size:0.85rem;font-weight:500;color:var(--accent)">España &amp; Galicia</span></h1>
+      <h1>
+        <span id="brand-title">Observatorio Electoral 1977–2026</span>
+        <span style="font-size:0.85rem;font-weight:500;color:var(--accent)">España &amp; Galicia</span>
+      </h1>
       <p id="subtitle-meta">Cargando metadatos oficiales del Ministerio del Interior...</p>
     </div>
-    <div class="meta-pills" id="meta-pills"></div>
+    <div class="meta-pills">
+      <div class="elec-picker">
+        <label for="sel-convocatoria">Convocatoria</label>
+        <select id="sel-convocatoria" title="Seleccionar elección general (1977–2026)"></select>
+      </div>
+      <div id="meta-pills" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"></div>
+    </div>
   </header>
+
+  <!-- Provisional Notice Banner (solo visible cuando provisional === true) -->
+  <div class="provisional-banner" id="provisional-banner" role="alert">
+    <div class="pb-left">
+      <span class="provisional-dot"></span>
+      <span id="provisional-banner-text">
+        <strong>RESULTADOS PROVISIONALES</strong> — Escrutinio provisional sin voto CERA.
+      </span>
+    </div>
+    <span class="pb-tag" id="provisional-banner-tag">Provisional</span>
+  </div>
 
   <!-- National Summary Strip -->
   <section class="summary-strip" id="summary-strip"></section>
@@ -1061,8 +1188,8 @@
           </div>
           <div class="seat-bar-wrap" id="sim-seat-bar"></div>
           <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);margin:6px 0 3px;">
-            <span>Referencia real 29-N (LOREG · 350 escaños)</span>
-            <span>Gallagher real: 4,97</span>
+            <span id="sim-real-ref-label">Referencia real (LOREG · 350 escaños)</span>
+            <span id="sim-real-gal-label">Gallagher real: —</span>
           </div>
           <div class="seat-bar-wrap" id="sim-real-bar" style="height:12px;opacity:0.75;"></div>
         </div>
@@ -1072,9 +1199,9 @@
             <thead>
               <tr>
                 <th>Candidatura</th>
-                <th class="num">Votos 29-N</th>
+                <th class="num" id="sim-th-votos">Votos</th>
                 <th class="num">% Votos</th>
-                <th class="num">Real 29-N</th>
+                <th class="num" id="sim-th-real">Real</th>
                 <th class="num">Simulado</th>
                 <th class="num">Diferencia</th>
                 <th class="num">% Escaños</th>
@@ -1134,34 +1261,108 @@
 
 <script>
 (function() {
-  const CORE = window.ELEC29N_CORE;
-  if (!CORE) {
-    document.body.innerHTML = '<div style="padding:40px;color:#fca5a5;">Error: No se cargó <code>data/resultados/web/core_bundle.js</code>. Ejecuta <code>python etl/04_build_web_bundles.py</code>.</div>';
+  const STORE = window.__ELEC_STORE;
+  const MANIFEST = window.ELEC_MANIFEST;
+  const GEO_ES = STORE && STORE.geoEs;
+  if (!MANIFEST || !GEO_ES || !MANIFEST.elecciones || MANIFEST.elecciones.length === 0) {
+    document.body.innerHTML = '<div style="padding:40px;color:#fca5a5;">Error: No se cargaron <code>manifest.js</code> ni <code>geo/geo_es.js</code>. Ejecuta <code>python etl/06_build_web_bundles_historico.py</code>.</div>';
     return;
   }
 
-  // Registro dinámico de módulos municipales bajo demanda (100% compatible con file://)
-  const provMunCache = {};
-  const provMunPending = {};
-  window.__registerProvMun = function(codProv, payload) {
-    provMunCache[codProv] = payload;
-    if (provMunPending[codProv]) {
-      provMunPending[codProv].forEach(res => res(payload));
-      delete provMunPending[codProv];
-    }
-  };
+  let activeConv = MANIFEST.elecciones[0].id;
+  let CORE = STORE.cores[activeConv];
+  if (!CORE) {
+    document.body.innerHTML = '<div style="padding:40px;color:#fca5a5;">Error: No se cargó la convocatoria inicial <code>' + activeConv + '</code>.</div>';
+    return;
+  }
 
-  function loadProvMun(codProv) {
-    if (provMunCache[codProv]) return Promise.resolve(provMunCache[codProv]);
+  // Carga dinámica mediante <script> (100% compatible con file:// y GitHub Pages)
+  function loadScriptOnce(cacheKey, src) {
     return new Promise((resolve, reject) => {
-      if (!provMunPending[codProv]) {
-        provMunPending[codProv] = [];
+      if (!STORE.pending[cacheKey]) {
+        STORE.pending[cacheKey] = [];
         const s = document.createElement('script');
-        s.src = `../data/resultados/web/prov_mun/prov_${codProv}.js`;
-        s.onerror = () => reject(new Error(`No se pudo cargar prov_${codProv}.js`));
+        s.src = src;
+        s.onerror = () => {
+          delete STORE.pending[cacheKey];
+          reject(new Error('No se pudo cargar ' + src));
+        };
         document.head.appendChild(s);
       }
-      provMunPending[codProv].push(resolve);
+      STORE.pending[cacheKey].push(resolve);
+    });
+  }
+
+  function loadElectionCore(conv) {
+    if (STORE.cores[conv]) return Promise.resolve(STORE.cores[conv]);
+    return loadScriptOnce('core:' + conv, `../data/resultados/web/elecciones/${conv}/core.js`);
+  }
+
+  function loadGeoProv(codProv) {
+    if (STORE.geoProv[codProv]) return Promise.resolve(STORE.geoProv[codProv]);
+    return loadScriptOnce('geop:' + codProv, `../data/resultados/web/geo/prov_${codProv}.js`);
+  }
+
+  // Hidrata el formato municipal compacto { p: [...], m: { cod_mun: [...] } } a objetos estándar
+  const hydratedMunCache = {};
+  function hydrateMunPack(rawPack) {
+    const pTable = rawPack.p || [];
+    const out = {};
+    Object.entries(rawPack.m || {}).forEach(([cm, arr]) => {
+      const pList = (arr[9] || []).map(([pidx, votos, porc]) => {
+        const pm = pTable[pidx] || ['?', '?', '?', '#64748b'];
+        return {
+          siglas: pm[0],
+          siglas_local: pm[1],
+          nombre: pm[2],
+          color: pm[3],
+          votos,
+          porc
+        };
+      });
+      const win = pList[0] || null;
+      const censoNoche = arr[1];
+      const vTot = arr[2];
+      const vVal = arr[3];
+      const vBl = arr[4];
+      const vNul = arr[5];
+      const abst = arr[6];
+      const censoEscr = vTot + abst;
+      out[cm] = {
+        cod_mun: cm,
+        nombre: arr[0],
+        censo_ine: censoNoche,
+        censo_noche: censoNoche,
+        censo_escrutado: censoEscr,
+        censo_pendiente: Math.max(0, censoNoche - censoEscr),
+        votos_totales: vTot,
+        votos_validos: vVal,
+        votos_partidos: Math.max(0, vVal - vBl),
+        votos_blancos: vBl,
+        votos_nulos: vNul,
+        abstencion: abst,
+        participacion: arr[7],
+        porc_escrutado: arr[8],
+        votos_sum: Math.max(0, vVal - vBl),
+        ganador: win ? win.siglas : '—',
+        color: win ? win.color : '#64748b',
+        ganador_porc: win ? win.porc : 0,
+        partidos: pList,
+        nota_hist: arr[10] || null
+      };
+    });
+    return out;
+  }
+
+  function loadElectionMun(conv, codProv) {
+    const mk = conv + ':' + codProv;
+    if (hydratedMunCache[mk]) return Promise.resolve(hydratedMunCache[mk]);
+    const pRaw = STORE.muns[mk]
+      ? Promise.resolve(STORE.muns[mk])
+      : loadScriptOnce('mun:' + mk, `../data/resultados/web/elecciones/${conv}/mun/prov_${codProv}.js`);
+    return pRaw.then(raw => {
+      hydratedMunCache[mk] = hydrateMunPack(raw);
+      return hydratedMunCache[mk];
     });
   }
 
@@ -1177,12 +1378,6 @@
     return `<span class="${cls}">${sign}${isPct ? v.toFixed(2).replace('.', ',') + ' pp' : v}</span>`;
   };
 
-  // Índices rápidos por scope_id
-  const ccaaByScope = {};
-  Object.values(CORE.ccaas).forEach(c => { ccaaByScope[c.scope_id] = c; });
-  const provByScope = {};
-  Object.values(CORE.provincias).forEach(p => { provByScope[p.scope_id] = p; });
-
   const GALICIA_PROVS = new Set(['15', '27', '32', '36']);
   const RISK_COLORS = {
     'CRÍTICO': '#ef4444',
@@ -1193,11 +1388,12 @@
 
   // Estado global
   const state = {
+    activeConv,
     level: 'prov',         // 'ccaa' | 'prov' | 'mun'
     activeProv: null,      // cod_prov si level === 'mun'
     zoomGalicia: false,
-    colorMode: 'winner',   // 'winner' | 'cera' | 'turnout' | 'party:SIGLAS'
-    selectedScopeId: null,
+    colorMode: 'winner',   // 'winner' | 'cera' | 'turnout' | 'abstencion' | 'party:SIGLAS'
+    selectedCod: null,
     ceraFilterRisk: 'ALL',
     ceraFilterText: '',
     ceraSortKey: 'ratio_sobre_cera_23j',
@@ -1207,20 +1403,84 @@
     lastInspector: { ent: null, level: 'espana' }
   };
 
+  // Poblar selector de convocatorias (orden decreciente 2026 -> 1977)
+  function initConvocatoriaSelector() {
+    const sel = document.getElementById('sel-convocatoria');
+    sel.innerHTML = '';
+    MANIFEST.elecciones.forEach(ev => {
+      const opt = document.createElement('option');
+      opt.value = ev.id;
+      opt.textContent = ev.provisional ? `${ev.label} · Provisional` : `${ev.label}`;
+      sel.appendChild(opt);
+    });
+    sel.value = activeConv;
+    sel.onchange = () => switchElection(sel.value);
+  }
+
+  function updateColorModePartyOptions() {
+    const sel = document.getElementById('sel-color-mode');
+    const prev = state.colorMode;
+    const topParties = (CORE.espana.congreso || []).slice(0, 8);
+    sel.innerHTML = `
+      <option value="winner">Color: Partido ganador</option>
+      <option value="cera">Color: Riesgo vuelco último escaño</option>
+      <option value="turnout">Color: Participación (%)</option>
+      <option value="abstencion">Color: Abstención (%)</option>
+    `;
+    topParties.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = `party:${p.siglas}`;
+      opt.textContent = `Fuerza: ${p.siglas} (%)`;
+      sel.appendChild(opt);
+    });
+    const validVals = Array.from(sel.options).map(o => o.value);
+    if (validVals.includes(prev)) {
+      sel.value = prev;
+    } else {
+      state.colorMode = 'winner';
+      sel.value = 'winner';
+    }
+  }
+
   // 1. Render Header & National Summary
   function renderHeader() {
     const m = CORE.metadata;
     const v = CORE.validation;
     const es = CORE.espana;
-    document.getElementById('subtitle-meta').textContent =
-      `Fuente oficial: Ministerio del Interior (envío #${m.envio_congreso}) · Actualizado: ${m.fecha_escrutinio_congreso?.slice(0,16).replace('T',' ')} UTC · Escrutinio provisional sin voto CERA`;
+    const isProv = Boolean(m.provisional);
+
+    document.getElementById('brand-title').textContent = `Observatorio Electoral · ${m.label}`;
+    document.title = `Observatorio Electoral ${m.label} (1977–2026) — España y Galicia`;
+
+    if (isProv) {
+      const fechaStr = m.fecha_escrutinio_congreso ? m.fecha_escrutinio_congreso.slice(0, 16).replace('T', ' ') + ' UTC' : m.fecha;
+      document.getElementById('subtitle-meta').textContent =
+        `${m.titulo} · Fuente: Ministerio del Interior (envío #${m.envio_congreso ?? '—'}) · Actualizado: ${fechaStr} · Escrutinio provisional sin voto CERA`;
+    } else {
+      document.getElementById('subtitle-meta').textContent =
+        `${m.titulo} · Fuente oficial: ${m.fuente} · Resultados definitivos (100% escrutado)`;
+    }
+
+    // Banner luminoso destacado para convocatorias provisionales
+    const banner = document.getElementById('provisional-banner');
+    if (isProv) {
+      banner.classList.add('visible');
+      document.getElementById('provisional-banner-text').innerHTML =
+        `<strong>RESULTADOS PROVISIONALES (${m.label})</strong> — Escrutinio al <strong>${fmtPct(es.porc_escrutado)}</strong> (sin voto CERA). Este aviso desaparecerá automáticamente cuando se publiquen los resultados definitivos.`;
+      document.getElementById('provisional-banner-tag').textContent = `Provisional ${fmtPct(es.porc_escrutado)}`;
+    } else {
+      banner.classList.remove('visible');
+    }
 
     const critCount = CORE.radar_cera.filter(r => r.riesgo_cera === 'CRÍTICO').length;
     document.getElementById('badge-criticos').textContent = `${critCount} críticos`;
 
+    const munBadge = document.querySelector('[data-tab="mapa"] .tab-badge');
+    if (munBadge && m.municipios_count) munBadge.textContent = `${fmtInt(m.municipios_count)} mun.`;
+
     document.getElementById('meta-pills').innerHTML = `
-      <span class="pill live">Provisional ${fmtPct(es.porc_escrutado)}</span>
-      <span class="pill ok">D'Hondt verificado: ${v.total_provinces - v.dhondt_seat_mismatches}/${v.total_provinces}</span>
+      <span class="pill ${isProv ? 'live' : 'ok'}">${isProv ? `Provisional ${fmtPct(es.porc_escrutado)}` : 'Definitivo 100%'}</span>
+      <span class="pill ok">D'Hondt: ${v.total_provinces - v.dhondt_seat_mismatches}/${v.total_provinces}</span>
       <span class="pill">Mesas: ${fmtInt(es.mesas_escrutadas)} / ${fmtInt(es.mesas_total)}</span>
     `;
 
@@ -1243,7 +1503,7 @@
 
     document.getElementById('summary-strip').innerHTML = `
       <div class="summary-top">
-        <span class="summary-title">Congreso de los Diputados · 350 Escaños (Mayoría absoluta: 176)</span>
+        <span class="summary-title">Congreso de los Diputados (${m.label}) · 350 Escaños (Mayoría absoluta: 176)</span>
         <div class="summary-kpis">
           <span>Participación: <strong>${fmtPct(es.participacion)}</strong></span>
           <span>Votos totales: <strong>${fmtInt(es.votos_totales)}</strong></span>
@@ -1257,6 +1517,8 @@
 
     // Poblar selector rápido de provincias
     const sel = document.getElementById('sel-jump-prov');
+    const prevJump = state.level === 'mun' ? state.activeProv : '';
+    sel.innerHTML = '<option value="">Ir a municipios de provincia...</option>';
     Object.values(CORE.provincias)
       .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
       .forEach(p => {
@@ -1265,6 +1527,7 @@
         opt.textContent = `${p.nombre} (${p.cargos} esc.)`;
         sel.appendChild(opt);
       });
+    sel.value = prevJump || '';
   }
 
   // 2. Color calculation for map polygons
@@ -1370,33 +1633,33 @@
 
     if (state.level === 'ccaa') {
       munSearchBox.classList.remove('visible');
-      topoData = CORE.topo.ccaa;
+      topoData = GEO_ES.ccaa;
       features = normalizeForD3(topojson.feature(topoData, topoData.objects.collection).features);
-      lookupFn = f => ccaaByScope[f.properties.name];
+      lookupFn = f => CORE.ccaas[f.properties.cod];
       document.getElementById('map-hint').textContent = 'Haz clic en una Comunidad Autónoma para ver su detalle';
     } else if (state.level === 'prov') {
       munSearchBox.classList.remove('visible');
-      topoData = CORE.topo.prov;
+      topoData = GEO_ES.prov;
       features = normalizeForD3(topojson.feature(topoData, topoData.objects.collection).features);
       if (state.zoomGalicia) {
-        features = features.filter(f => {
-          const p = provByScope[f.properties.name];
-          return p && GALICIA_PROVS.has(p.cod_prov);
-        });
+        features = features.filter(f => f.properties.cod && GALICIA_PROVS.has(f.properties.cod));
       }
-      lookupFn = f => provByScope[f.properties.name];
+      lookupFn = f => CORE.provincias[f.properties.cod];
       document.getElementById('map-hint').textContent = state.zoomGalicia
         ? 'Galicia: haz clic en A Coruña, Lugo, Ourense o Pontevedra para ver sus municipios'
         : 'Haz clic en cualquier provincia para abrir el mapa municipal oficial';
     } else if (state.level === 'mun' && state.activeProv) {
       munSearchBox.classList.add('visible');
-      document.getElementById('map-hint').textContent = 'Nivel municipal · Pasa el ratón o haz clic en cualquier municipio';
+      document.getElementById('map-hint').textContent = `Nivel municipal (${CORE.metadata.label}) · Pasa el ratón o haz clic en cualquier municipio`;
       try {
-        const pm = await loadProvMun(state.activeProv);
-        topoData = pm.topo;
+        const [topoProv, munsMap] = await Promise.all([
+          loadGeoProv(state.activeProv),
+          loadElectionMun(activeConv, state.activeProv)
+        ]);
+        topoData = topoProv;
         features = normalizeForD3(topojson.feature(topoData, topoData.objects.collection).features);
-        lookupFn = f => pm.municipios[f.properties.name];
-        document.getElementById('mun-search-count').textContent = `${Object.keys(pm.municipios).length} municipios`;
+        lookupFn = f => munsMap[f.properties.cod];
+        document.getElementById('mun-search-count').textContent = `${Object.keys(munsMap).length} municipios`;
       } catch (err) {
         svg.append('text').attr('x', 30).attr('y', 50).attr('fill', '#fca5a5').text(err.message);
         return;
@@ -1415,37 +1678,41 @@
       .join('path')
       .attr('d', path)
       .attr('class', f => {
-        const ent = lookupFn(f);
-        if (!ent) return 'geo-frame';
-        return 'geo-path' + (state.selectedScopeId === f.properties.name ? ' selected' : '');
+        if (!f.properties || !f.properties.cod) return 'geo-frame';
+        return 'geo-path' + (state.selectedCod === f.properties.cod ? ' selected' : '');
       })
       .attr('fill', f => {
+        if (!f.properties || !f.properties.cod) return 'none';
         const ent = lookupFn(f);
-        return ent ? getFeatureColor(ent, entityLevel) : 'none';
+        return ent ? getFeatureColor(ent, entityLevel) : '#182135';
       })
       .on('mousemove', (event, f) => {
+        if (!f.properties || !f.properties.cod) return;
         const ent = lookupFn(f);
-        if (!ent) return;
         tooltip.style.display = 'block';
         tooltip.style.left = Math.min(window.innerWidth - 300, event.clientX + 14) + 'px';
         tooltip.style.top = Math.min(window.innerHeight - 170, event.clientY + 14) + 'px';
+        if (!ent) {
+          tooltip.innerHTML = `<h4>INE ${f.properties.cod}</h4><div style="color:var(--muted);font-size:0.75rem">Sin datos en ${CORE.metadata.label} (municipio creado por segregación posterior)</div>`;
+          return;
+        }
         tooltip.innerHTML = buildTooltipHtml(ent, entityLevel);
       })
       .on('mouseleave', () => { tooltip.style.display = 'none'; })
       .on('click', (event, f) => {
+        if (!f.properties || !f.properties.cod) return;
         const ent = lookupFn(f);
         if (!ent) return;
-        state.selectedScopeId = f.properties.name;
+        state.selectedCod = f.properties.cod;
         if (entityLevel === 'prov') {
           renderInspector(ent, 'prov');
-          // Drill down directo a municipios al hacer clic en provincia
           enterProvinceMunicipalities(ent.cod_prov);
         } else if (entityLevel === 'ccaa') {
           renderInspector(ent, 'ccaa');
           renderMap();
         } else if (entityLevel === 'mun') {
           renderInspector(ent, 'mun');
-          g.selectAll('.geo-path').classed('selected', d => d.properties.name === state.selectedScopeId);
+          g.selectAll('.geo-path').classed('selected', d => d.properties && d.properties.cod === state.selectedCod);
         }
       });
 
@@ -1468,7 +1735,8 @@
       const metaLine = ent.censo_noche != null
         ? `INE ${ent.cod_mun} · Censo: ${fmtInt(ent.censo_noche)} · Part.: ${fmtPct(ent.participacion)}`
         : `INE ${ent.cod_mun} · ${fmtInt(ent.votos_sum)} votos`;
-      return `<h4>${ent.nombre}</h4><div style="color:var(--muted);font-size:0.73rem;margin-bottom:5px">${metaLine}</div>${top3}`;
+      const notaLine = ent.nota_hist ? `<div style="color:#fcd34d;font-size:0.71rem;margin-bottom:4px">${ent.nota_hist}</div>` : '';
+      return `<h4>${ent.nombre}</h4><div style="color:var(--muted);font-size:0.73rem;margin-bottom:5px">${metaLine}</div>${notaLine}${top3}`;
     }
     const top3 = (ent.partidos || []).slice(0, 3).map(p =>
       `<div style="display:flex;justify-content:space-between;gap:12px;">
@@ -1658,25 +1926,29 @@
         <span class="p-chip" data-ptip-name="${(s.nombre || s.siglas).replace(/"/g, '&quot;')}" data-ptip-siglas="${s.siglas}" style="cursor:help"><span class="p-dot" style="background:${s.color}"></span><strong>${s.siglas}</strong> ${s.escanos}</span>
       `).join('');
 
+      const senBlock = (es.senado && es.senado.length > 0) ? `
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;font-weight:700">Senado (escaños electos)</div>
+          <div class="party-chips">${senChips}</div>
+        </div>
+      ` : '';
+
       box.innerHTML = `
         <div class="inspector-header">
           <div>
-            <h2>España (Total Nacional)</h2>
-            <div class="inspector-sub">Congreso: 350 escaños · Senado electo: ${es.cargos_senado} senadores</div>
+            <h2>España (Total Nacional · ${CORE.metadata.label})</h2>
+            <div class="inspector-sub">Congreso: 350 escaños${es.cargos_senado > 0 ? ` · Senado electo: ${es.cargos_senado} senadores` : ''}</div>
           </div>
         </div>
         <div class="kpi-mini-grid">
-          <div class="kpi-mini"><div class="lbl">Censo CER</div><div class="val">${(censo/1e6).toFixed(2)}M</div></div>
+          <div class="kpi-mini"><div class="lbl">Censo</div><div class="val">${(censo/1e6).toFixed(2)}M</div></div>
           <div class="kpi-mini"><div class="lbl">Participación</div><div class="val">${fmtPct(es.participacion)}</div></div>
           <div class="kpi-mini"><div class="lbl">Escrutado</div><div class="val">${fmtPct(es.porc_escrutado)}</div></div>
         </div>
         ${renderCensusClosure(es)}
         ${renderPartyHeader('Congreso por candidaturas')}
         ${rows}
-        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
-          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;font-weight:700">Senado (escaños electos)</div>
-          <div class="party-chips">${senChips}</div>
-        </div>
+        ${senBlock}
       `;
       bindBaseToggle(box);
       return;
@@ -1704,7 +1976,7 @@
         <div class="inspector-header">
           <div>
             <h2>${ent.nombre}</h2>
-            <div class="inspector-sub">Municipio · Código INE ${ent.cod_mun} · ${pParent ? pParent.nombre : ''}</div>
+            <div class="inspector-sub">Municipio · Código INE ${ent.cod_mun} · ${pParent ? pParent.nombre : ''} (${CORE.metadata.label})${ent.nota_hist ? ` · <span style="color:#fcd34d">${ent.nota_hist}</span>` : ''}</div>
           </div>
           <button class="btn" id="btn-back-prov-info">Ver provincia</button>
         </div>
@@ -1800,26 +2072,33 @@
     const mod = data.filter(r => r.riesgo_cera === 'MODERADO');
     const minProv = [...data].sort((a,b) => (a.votos_faltantes||9e9) - (b.votos_faltantes||9e9))[0];
 
+    const galRows = data.filter(r => GALICIA_PROVS.has(r.cod_prov)).sort((a,b) => (a.votos_faltantes||9e9) - (b.votos_faltantes||9e9));
+    const galTop = galRows[0];
+    const galAlertCount = galRows.filter(r => r.riesgo_cera === 'CRÍTICO' || r.riesgo_cera === 'ALTO').length;
+    const galSub = galTop
+      ? `${galTop.nombre}: ${galTop.aspirante_siglas} → ${galTop.defensor_siglas} (${fmtInt(galTop.votos_faltantes)} v.)`
+      : 'Sin datos';
+
     document.getElementById('cera-kpis').innerHTML = `
       <div class="cera-kpi-card">
         <div class="k-lbl">Riesgo Crítico (ratio ≤ 0,45)</div>
         <div class="k-val" style="color:#f87171">${crit.length} escaños</div>
-        <div class="k-sub">${crit.map(x => x.nombre).slice(0,4).join(', ')}...</div>
+        <div class="k-sub">${crit.length > 0 ? crit.map(x => x.nombre).slice(0,4).join(', ') : 'Ninguno en esta convocatoria'}</div>
       </div>
       <div class="cera-kpi-card">
         <div class="k-lbl">Riesgo Alto (ratio ≤ 1,00)</div>
         <div class="k-val" style="color:#fbbf24">${alto.length} escaños</div>
-        <div class="k-sub">Margen inferior al total CERA 23-J</div>
+        <div class="k-sub">Margen inferior al total CERA ref.</div>
       </div>
       <div class="cera-kpi-card">
-        <div class="k-lbl">Escaño más ajustado</div>
-        <div class="k-val" style="color:#38bdf8">${fmtInt(minProv.votos_faltantes)} votos</div>
-        <div class="k-sub">${minProv.nombre}: ${minProv.aspirante_siglas} → ${minProv.defensor_siglas}</div>
+        <div class="k-lbl">Escaño más ajustado (${CORE.metadata.label})</div>
+        <div class="k-val" style="color:#38bdf8">${minProv ? fmtInt(minProv.votos_faltantes) + ' votos' : '—'}</div>
+        <div class="k-sub">${minProv ? `${minProv.nombre}: ${minProv.aspirante_siglas} → ${minProv.defensor_siglas}` : ''}</div>
       </div>
       <div class="cera-kpi-card">
         <div class="k-lbl">Galicia en alerta</div>
-        <div class="k-val" style="color:#60a5fa">${data.filter(r => GALICIA_PROVS.has(r.cod_prov) && (r.riesgo_cera === 'CRÍTICO' || r.riesgo_cera === 'ALTO')).length} / 4 prov.</div>
-        <div class="k-sub">A Coruña: BNG vs PSOE (1.619 votos)</div>
+        <div class="k-val" style="color:#60a5fa">${galAlertCount} / 4 prov.</div>
+        <div class="k-sub">${galSub}</div>
       </div>
     `;
 
@@ -1950,8 +2229,8 @@
   // Búsqueda de municipio dentro de la provincia activa
   document.getElementById('inp-mun-search').oninput = e => {
     const q = e.target.value.trim().toLowerCase();
-    const pm = provMunCache[state.activeProv];
-    if (!pm) return;
+    const munsMap = hydratedMunCache[activeConv + ':' + state.activeProv];
+    if (!munsMap) return;
     const svg = d3.select('#map-svg');
     if (!q) {
       svg.selectAll('.geo-path').style('opacity', 1).classed('selected', false);
@@ -1959,7 +2238,7 @@
     }
     let matches = 0, firstMatch = null;
     svg.selectAll('.geo-path').each(function(f) {
-      const m = pm.municipios[f.properties.name];
+      const m = f.properties && f.properties.cod ? munsMap[f.properties.cod] : null;
       const hit = m && m.nombre.toLowerCase().includes(q);
       d3.select(this).style('opacity', hit ? 1 : 0.16).classed('selected', hit);
       if (hit) {
@@ -2116,22 +2395,42 @@
     }
   ];
 
-  // Datos base nacionales por agrupación (para Gallagher, costes y comparativa)
-  const NAT_PARTIES = {};
+  // Datos base nacionales por agrupación (recalculados al cambiar de convocatoria)
+  let NAT_PARTIES = {};
   let NAT_PARTY_VOTES_TOTAL = 0;
   let NAT_VALID_VOTES_TOTAL = 0;
-  Object.values(CORE.provincias).forEach(p => {
-    NAT_VALID_VOTES_TOTAL += (p.votos_validos || 0);
-    (p.partidos || []).forEach(pt => {
-      const k = pt.siglas;
-      if (!NAT_PARTIES[k]) {
-        NAT_PARTIES[k] = { siglas: k, nombre: pt.nombre || k, color: pt.color || '#64748b', votos: 0, realSeats: 0 };
-      }
-      NAT_PARTIES[k].votos += pt.votos;
-      NAT_PARTIES[k].realSeats += pt.escanos;
-      NAT_PARTY_VOTES_TOTAL += pt.votos;
+  let REAL_GALLAGHER = 0;
+  let REAL_PARTIES_IN = 0;
+
+  function rebuildNatParties() {
+    NAT_PARTIES = {};
+    NAT_PARTY_VOTES_TOTAL = 0;
+    NAT_VALID_VOTES_TOTAL = 0;
+    Object.values(CORE.provincias).forEach(p => {
+      NAT_VALID_VOTES_TOTAL += (p.votos_validos || 0);
+      (p.partidos || []).forEach(pt => {
+        const k = pt.siglas;
+        if (!NAT_PARTIES[k]) {
+          NAT_PARTIES[k] = { siglas: k, nombre: pt.nombre || k, color: pt.color || '#64748b', votos: 0, realSeats: 0 };
+        }
+        NAT_PARTIES[k].votos += pt.votos;
+        NAT_PARTIES[k].realSeats += pt.escanos;
+        NAT_PARTY_VOTES_TOTAL += pt.votos;
+      });
     });
-  });
+    let sumSq = 0;
+    let pIn = 0;
+    const totSeats = 350;
+    Object.values(NAT_PARTIES).forEach(p => {
+      const vp = NAT_PARTY_VOTES_TOTAL > 0 ? (p.votos / NAT_PARTY_VOTES_TOTAL) * 100 : 0;
+      const sp = (p.realSeats / totSeats) * 100;
+      sumSq += (vp - sp) ** 2;
+      if (p.realSeats > 0) pIn++;
+    });
+    REAL_GALLAGHER = Math.sqrt(0.5 * sumSq);
+    REAL_PARTIES_IN = pIn;
+  }
+  rebuildNatParties();
 
   const simState = {
     presetId: 'es_loreg',
@@ -2533,13 +2832,14 @@
     simState.lastSimResult = res;
 
     // Métricas
-    const galDiff = res.gallagher - 4.97;
+    const lblConv = CORE.metadata.label;
+    const galDiff = res.gallagher - REAL_GALLAGHER;
     const galColor = res.gallagher < 3.5 ? '#34d399' : (res.gallagher < 6 ? '#38bdf8' : (res.gallagher < 12 ? '#fbbf24' : '#f87171'));
     document.getElementById('sim-metrics-grid').innerHTML = `
       <div class="sim-metric">
         <div class="m-lbl">Índice Gallagher (LSq)</div>
         <div class="m-val" style="color:${galColor}">${res.gallagher.toFixed(2).replace('.', ',')}</div>
-        <div class="m-sub">${galDiff === 0 ? 'Igual al 29-N' : (galDiff < 0 ? `${galDiff.toFixed(2).replace('.', ',')} (más prop.)` : `+${galDiff.toFixed(2).replace('.', ',')} (menos prop.)`)}</div>
+        <div class="m-sub">${Math.abs(galDiff) < 0.01 ? `Igual a ${lblConv}` : (galDiff < 0 ? `${galDiff.toFixed(2).replace('.', ',')} (más prop.)` : `+${galDiff.toFixed(2).replace('.', ',')} (menos prop.)`)}</div>
       </div>
       <div class="sim-metric">
         <div class="m-lbl">Loosemore-Hanby</div>
@@ -2549,7 +2849,7 @@
       <div class="sim-metric">
         <div class="m-lbl">Partidos / Nº Efectivo</div>
         <div class="m-val">${res.partiesIn} <span style="font-size:0.85rem;color:var(--muted)">(Ns ${res.enpp.toFixed(2).replace('.', ',')})</span></div>
-        <div class="m-sub">Real 29-N: 13 partidos</div>
+        <div class="m-sub">Real ${lblConv}: ${REAL_PARTIES_IN} partidos</div>
       </div>
       <div class="sim-metric">
         <div class="m-lbl">Votos sin escaño</div>
@@ -2557,6 +2857,11 @@
         <div class="m-sub">Sobre votos a candidaturas</div>
       </div>
     `;
+
+    document.getElementById('sim-real-ref-label').textContent = `Referencia real ${lblConv} (LOREG · 350 escaños)`;
+    document.getElementById('sim-real-gal-label').textContent = `Gallagher real: ${REAL_GALLAGHER.toFixed(2).replace('.', ',')}`;
+    document.getElementById('sim-th-votos').textContent = `Votos ${lblConv}`;
+    document.getElementById('sim-th-real').textContent = `Real ${lblConv}`;
 
     // Barras comparativas
     const rows = Object.values(NAT_PARTIES)
@@ -2856,7 +3161,60 @@
     renderSimulator();
   }
 
+  // Cambio reactivo de convocatoria (1977–2026)
+  async function switchElection(conv) {
+    if (!conv || conv === activeConv) return;
+    const sel = document.getElementById('sel-convocatoria');
+    sel.disabled = true;
+    try {
+      const nextCore = await loadElectionCore(conv);
+      activeConv = conv;
+      state.activeConv = conv;
+      CORE = nextCore;
+      rebuildNatParties();
+      updateColorModePartyOptions();
+      renderHeader();
+      renderCeraModule();
+      renderSimulator();
+
+      // Mantener el territorio activo coherente en el mapa y el inspector
+      if (state.level === 'mun' && state.activeProv) {
+        await renderMap();
+        if (state.lastInspector.level === 'mun' && state.lastInspector.ent) {
+          const mMap = hydratedMunCache[activeConv + ':' + state.activeProv];
+          const updatedMun = mMap && mMap[state.lastInspector.ent.cod_mun];
+          renderInspector(updatedMun || CORE.provincias[state.activeProv], updatedMun ? 'mun' : 'prov');
+        } else {
+          renderInspector(CORE.provincias[state.activeProv], 'prov');
+        }
+      } else if (state.level === 'ccaa') {
+        await renderMap();
+        if (state.lastInspector.level === 'ccaa' && state.lastInspector.ent) {
+          renderInspector(CORE.ccaas[state.lastInspector.ent.cod_ccaa] || null, 'ccaa');
+        } else {
+          renderInspector(null, 'espana');
+        }
+      } else {
+        await renderMap();
+        if (state.zoomGalicia) {
+          renderInspector(CORE.ccaas['11'] || null, 'ccaa');
+        } else if (state.lastInspector.level === 'prov' && state.lastInspector.ent) {
+          renderInspector(CORE.provincias[state.lastInspector.ent.cod_prov] || null, 'prov');
+        } else {
+          renderInspector(null, 'espana');
+        }
+      }
+    } catch (err) {
+      alert('Error cargando la convocatoria ' + conv + ': ' + err.message);
+      sel.value = activeConv;
+    } finally {
+      sel.disabled = false;
+    }
+  }
+
   // Init
+  initConvocatoriaSelector();
+  updateColorModePartyOptions();
   renderHeader();
   renderInspector(null, 'espana');
   renderMap();
