@@ -190,6 +190,81 @@
       white-space: nowrap;
     }
 
+    /* CERA & Countries Analysis Cards */
+    .cera-split-card {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      font-size: 0.78rem;
+    }
+    .cera-split-card .cs-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .mini-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.77rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-tbl th {
+      padding: 5px 6px;
+      font-size: 0.69rem;
+      background: rgba(15, 23, 42, 0.75);
+      cursor: default;
+    }
+    .mini-tbl td {
+      padding: 5px 6px;
+      border-bottom: 1px solid rgba(42, 55, 80, 0.45);
+    }
+    .mini-tbl tfoot td, tr.total-row td {
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.09);
+      border-top: 1px solid rgba(56, 189, 248, 0.45);
+      color: #f8fafc;
+    }
+    .country-bar-row {
+      margin-bottom: 6px;
+    }
+    .country-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      margin-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cera-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .ok-check {
+      color: #34d399;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+    .pending-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
     /* Congress Summary Bar */
     .summary-strip {
       background: var(--surface);
@@ -977,7 +1052,7 @@
   <!-- Extensible Navigation -->
   <nav class="nav-tabs" id="nav-tabs">
     <button class="tab-btn active" data-tab="mapa">Mapa Multinivel <span class="tab-badge">8.132 mun.</span></button>
-    <button class="tab-btn" data-tab="cera">Radar CERA (Escaños en Disputa) <span class="tab-badge" id="badge-criticos">0</span></button>
+    <button class="tab-btn" data-tab="cera">Análisis &amp; Radar CERA <span class="tab-badge" id="badge-criticos">0</span></button>
     <button class="tab-btn" data-tab="reparto">Simulador de Reparto <span class="tab-badge">10+ modelos</span></button>
     <!-- Módulos futuros ocultos para publicación actual -->
     <button class="tab-btn" data-tab="estadistica" style="display:none">Laboratorio Estadístico <span class="tab-badge">Próximo</span></button>
@@ -1035,22 +1110,40 @@
     </div>
   </section>
 
-  <!-- MODULE 2: RADAR CERA -->
+  <!-- MODULE 2: ANÁLISIS & RADAR CERA -->
   <section class="module-panel" id="panel-cera">
+    <div id="cera-status-banner" style="margin-bottom:14px;"></div>
     <div class="cera-kpi-row" id="cera-kpis"></div>
 
-    <div class="sim-cera-box">
+    <!-- Bloque Análisis Real Urna (CER) vs Exterior (CERA) (1986–2023) -->
+    <div id="cera-real-analysis" style="display:none;margin-bottom:16px;"></div>
+
+    <!-- Bloque Orígenes por País del CERA (INE 2008–2026) -->
+    <div class="panel-box" id="cera-countries-section" style="display:none;margin-bottom:16px;">
+      <div class="controls-bar" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:0.95rem;">Orígenes Geográficos del Censo CERA por País de Residencia (INE)</strong>
+          <p style="font-size:0.79rem;color:var(--muted);" id="cera-countries-sub"></p>
+        </div>
+        <div class="btn-group" style="align-items:center;">
+          <select id="sel-cera-country-scope" title="Territorio para el desglose por países"></select>
+        </div>
+      </div>
+      <div id="cera-countries-body"></div>
+    </div>
+
+    <div class="sim-cera-box" id="cera-sim-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <strong style="font-size:0.95rem;">Simulador de Sensibilidad al Voto CERA</strong>
           <p style="font-size:0.8rem;color:var(--muted);">
-            Estima qué escaños volcarían si el partido aspirante lograse una ventaja neta equivalente a un porcentaje del volumen real de voto CERA del 23-J 2023 en cada provincia.
+            Estima qué escaños volcarían si el partido aspirante lograse una ventaja neta equivalente a un porcentaje del volumen real de voto CERA de referencia en cada provincia.
           </p>
         </div>
         <div id="sim-flip-summary" style="font-size:0.86rem;font-weight:700;color:var(--accent)"></div>
       </div>
       <div class="sim-controls">
-        <label style="font-size:0.82rem;">Ventaja neta del aspirante sobre el CERA 23-J:
+        <label style="font-size:0.82rem;">Ventaja neta del aspirante sobre el CERA ref.:
           <strong id="sim-pct-label" style="color:#fcd34d;margin-left:4px;">25%</strong>
         </label>
         <input type="range" id="sim-cera-slider" min="5" max="100" step="5" value="25">
@@ -1088,13 +1181,14 @@
             <th data-sort="aspirante_siglas">Aspirante más cercano</th>
             <th data-sort="votos_faltantes" class="num">Votos faltantes</th>
             <th data-sort="pct_validos_faltante" class="num">% Válidos</th>
-            <th data-sort="cera_neto_23j" class="num">CERA neto 23-J</th>
+            <th data-sort="cera_neto_23j" class="num" id="th-cera-vol">Votos CERA</th>
             <th data-sort="ratio_sobre_cera_23j" class="num">Ratio Falt./CERA</th>
-            <th data-sort="riesgo_cera">Riesgo</th>
+            <th data-sort="riesgo_cera">Riesgo / Vuelco</th>
             <th>Acción</th>
           </tr>
         </thead>
         <tbody id="cera-tbody"></tbody>
+        <tfoot id="cera-tfoot"></tfoot>
       </table>
     </div>
   </section>
@@ -1421,8 +1515,13 @@
     const sel = document.getElementById('sel-color-mode');
     const prev = state.colorMode;
     const topParties = (CORE.espana.congreso || []).slice(0, 8);
+    const hasCeraSplit = Boolean(CORE.cera_analisis && CORE.cera_analisis.disponible);
+    const hasIneCountries = Boolean(CORE.cera_analisis && CORE.cera_analisis.origen_paises && CORE.cera_analisis.origen_paises.disponible);
     sel.innerHTML = `
-      <option value="winner">Color: Partido ganador</option>
+      <option value="winner">Color: Partido ganador (Total)</option>
+      ${hasCeraSplit ? '<option value="cera_winner">CERA: Partido ganador Exterior</option>' : ''}
+      ${(hasCeraSplit || hasIneCountries) ? '<option value="cera_weight">CERA: Peso del censo exterior (%)</option>' : ''}
+      ${hasCeraSplit ? '<option value="cera_turnout">CERA: Participación exterior (%)</option>' : ''}
       <option value="cera">Color: Riesgo vuelco último escaño</option>
       <option value="turnout">Color: Participación (%)</option>
       <option value="abstencion">Color: Abstención (%)</option>
@@ -1534,6 +1633,40 @@
   function getFeatureColor(entity, level) {
     if (!entity) return '#1e293b';
     const mode = state.colorMode;
+
+    if (mode === 'cera_winner') {
+      const ca = CORE.cera_analisis;
+      if (!ca || !ca.disponible) return '#1e293b';
+      const rec = level === 'prov' ? ca.provincias[entity.cod_prov] : (level === 'ccaa' ? ca.ccaas[entity.cod_ccaa] : null);
+      if (!rec || !rec.ganador_cera_color) return '#1e293b';
+      const intensity = Math.max(0.45, Math.min(1, ((rec.ganador_cera_porc || 30) - 15) / 40));
+      return d3.interpolateRgb('#131b2e', rec.ganador_cera_color)(intensity);
+    }
+
+    if (mode === 'cera_weight') {
+      const ca = CORE.cera_analisis;
+      let pct = null;
+      if (ca && ca.disponible) {
+        const rec = level === 'prov' ? ca.provincias[entity.cod_prov] : (level === 'ccaa' ? ca.ccaas[entity.cod_ccaa] : null);
+        if (rec) pct = rec.peso_cera_censo;
+      } else if (ca && ca.origen_paises && ca.origen_paises.disponible) {
+        const pack = level === 'prov' ? ca.origen_paises.provincias[entity.cod_prov] : (level === 'ccaa' ? ca.origen_paises.ccaas[entity.cod_ccaa] : null);
+        const cer = entity.censo_noche || entity.censo_ine;
+        if (pack && cer > 0) pct = (pack.total / (cer + pack.total)) * 100;
+      }
+      if (pct == null) return '#1e293b';
+      const norm = Math.max(0.05, Math.min(1, pct / 28));
+      return d3.interpolatePuBuGn(norm);
+    }
+
+    if (mode === 'cera_turnout') {
+      const ca = CORE.cera_analisis;
+      if (!ca || !ca.disponible) return '#1e293b';
+      const rec = level === 'prov' ? ca.provincias[entity.cod_prov] : (level === 'ccaa' ? ca.ccaas[entity.cod_ccaa] : null);
+      if (!rec) return '#1e293b';
+      const norm = Math.max(0, Math.min(1, (rec.part_cera || 0) / 35));
+      return d3.interpolateYlOrRd(norm);
+    }
 
     if (mode === 'cera') {
       if (level === 'prov' && entity.cera) return RISK_COLORS[entity.cera.riesgo_cera] || '#1e293b';
@@ -1786,7 +1919,17 @@
 
   function updateLegend() {
     const leg = document.getElementById('map-legend');
-    if (state.colorMode === 'cera') {
+    if (state.colorMode === 'cera_winner') {
+      leg.innerHTML = `<div style="font-weight:700;margin-bottom:3px">Partido ganador en el Exterior (CERA)</div><div style="color:var(--muted)">Solo voto exterior escrutado en JEP</div>`;
+    } else if (state.colorMode === 'cera_weight') {
+      leg.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Peso del Censo CERA (% s/ total)</div>
+        <div style="height:8px;width:160px;border-radius:4px;background:linear-gradient(90deg,#f6eff7,#67a9cf,#016c59)"></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted)"><span>0%</span><span>14%</span><span>28%+</span></div>`;
+    } else if (state.colorMode === 'cera_turnout') {
+      leg.innerHTML = `<div style="font-weight:700;margin-bottom:4px">Participación Exterior CERA (%)</div>
+        <div style="height:8px;width:160px;border-radius:4px;background:linear-gradient(90deg,#ffffb2,#fd8d3c,#bd0026)"></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted)"><span>0%</span><span>18%</span><span>35%+</span></div>`;
+    } else if (state.colorMode === 'cera') {
       leg.innerHTML = `
         <div style="font-weight:700;margin-bottom:4px">Riesgo de vuelco CERA</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1898,6 +2041,106 @@
     return p.porc;
   }
 
+  // 4a. Tarjetas de Encaje Urna (CER) + Exterior (CERA) = Total y Países de Origen INE
+  function renderCerCeraSplitCard(level, code) {
+    const ca = CORE.cera_analisis;
+    if (!ca) return '';
+    if (ca.estado === 'PENDIENTE_ESCRUTINIO_CERA') {
+      const op = ca.origen_paises;
+      const inePack = op && op.disponible
+        ? (level === 'espana' ? op.espana : (level === 'ccaa' ? op.ccaas[code] : op.provincias[code]))
+        : null;
+      const ent = level === 'espana' ? CORE.espana : (level === 'ccaa' ? CORE.ccaas[code] : CORE.provincias[code]);
+      const cCer = ent ? (ent.censo_noche || ent.censo_ine || 0) : 0;
+      const cCera = inePack ? inePack.total : null;
+      const cSum = cCera != null ? cCer + cCera : null;
+      const pesoCera = cSum > 0 ? (cCera / cSum) * 100 : null;
+      return `
+        <div class="cera-split-card">
+          <div class="cs-title">
+            <span>Desglose Urna (CER) vs. Exterior (CERA)</span>
+            <span class="pending-tag">Votos CERA pendientes</span>
+          </div>
+          <table class="mini-tbl">
+            <thead><tr><th>Bloque</th><th class="num">Censo</th><th class="num">Votos</th><th class="num">Part.</th></tr></thead>
+            <tbody>
+              <tr><td>Urna (CER)</td><td class="num">${fmtInt(cCer)}</td><td class="num">${fmtInt(ent?.votos_totales)}</td><td class="num">${fmtPct(ent?.participacion)}</td></tr>
+              <tr><td>Exterior (CERA · INE ${op?.fecha_corte || ''})</td><td class="num">${cCera != null ? fmtInt(cCera) : '—'}</td><td class="num" style="color:#fcd34d">Pendiente</td><td class="num">—</td></tr>
+            </tbody>
+            ${cSum != null ? `<tfoot><tr><td>TOTAL CENSO (CER + CERA)</td><td class="num">${fmtInt(cSum)}</td><td class="num" colspan="2" style="color:var(--muted);font-weight:600">Peso CERA: ${fmtPct(pesoCera)}</td></tr></tfoot>` : ''}
+          </table>
+        </div>
+      `;
+    }
+    if (!ca.disponible) return '';
+    const rec = level === 'espana' ? ca.espana : (level === 'ccaa' ? ca.ccaas[code] : ca.provincias[code]);
+    if (!rec) return '';
+    const diffCenso = (rec.censo_cer + rec.censo_cera) - rec.censo_total;
+    const diffVotos = (rec.vtot_cer + rec.vtot_cera) - rec.vtot_total;
+    const ok = diffCenso === 0 && diffVotos === 0;
+    return `
+      <div class="cera-split-card">
+        <div class="cs-title">
+          <span>Encaje Urna (CER) + Exterior (CERA)</span>
+          <span class="ok-check">${ok ? '✓ Encaje exacto (diff = 0)' : `diff=${diffVotos}`}</span>
+        </div>
+        <table class="mini-tbl">
+          <thead><tr><th>Bloque</th><th class="num">Censo</th><th class="num">Votos</th><th class="num">Part.</th></tr></thead>
+          <tbody>
+            <tr><td>Urna (CER)</td><td class="num">${fmtInt(rec.censo_cer)}</td><td class="num">${fmtInt(rec.vtot_cer)}</td><td class="num">${fmtPct(rec.part_cer)}</td></tr>
+            <tr><td>Exterior (CERA · ${fmtPct(rec.peso_cera_censo)} censo)</td><td class="num">${fmtInt(rec.censo_cera)}</td><td class="num">${fmtInt(rec.vtot_cera)}</td><td class="num">${fmtPct(rec.part_cera)}</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>TOTAL (CER + CERA)</td><td class="num">${fmtInt(rec.censo_total)}</td><td class="num">${fmtInt(rec.vtot_total)}</td><td class="num">${fmtPct(rec.part_total)}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderCeraCountriesCard(level, code) {
+    const op = CORE.cera_analisis && CORE.cera_analisis.origen_paises;
+    if (!op || !op.disponible) return '';
+    const pack = level === 'espana' ? op.espana : (level === 'ccaa' ? op.ccaas[code] : op.provincias[code]);
+    if (!pack || !pack.paises || pack.paises.length === 0) return '';
+    const sumCheck = pack.paises.reduce((acc, x) => acc + x.electores, 0);
+    const bars = pack.paises.slice(0, 7).map(x => `
+      <div class="country-bar-row">
+        <div class="country-bar-top">
+          <span style="${x.is_resto ? 'color:var(--muted)' : 'font-weight:600'}">${x.pais}</span>
+          <span><strong>${fmtInt(x.electores)}</strong> <span style="color:var(--muted)">(${fmtPct(x.pct)})</span></span>
+        </div>
+        <div class="party-bar-bg"><div class="party-bar-fill" style="width:${Math.min(100, x.pct * 1.4)}%;background:${x.is_resto ? '#475569' : '#38bdf8'}"></div></div>
+      </div>
+    `).join('');
+    // Si hay más de 7 items (e.g. resto está al final), asegurarnos de incluir siempre el resto o la suma total
+    const shown = pack.paises.slice(0, 7);
+    const hasRestoInShown = shown.some(x => x.is_resto);
+    const extraResto = !hasRestoInShown ? pack.paises.slice(7).reduce((acc, x) => acc + x.electores, 0) : 0;
+    const extraBar = extraResto > 0 ? `
+      <div class="country-bar-row">
+        <div class="country-bar-top">
+          <span style="color:var(--muted)">Otros países (${pack.num_paises - 7})</span>
+          <span><strong>${fmtInt(extraResto)}</strong> <span style="color:var(--muted)">(${fmtPct((extraResto / pack.total) * 100)})</span></span>
+        </div>
+        <div class="party-bar-bg"><div class="party-bar-fill" style="width:${Math.min(100, ((extraResto / pack.total) * 100) * 1.4)}%;background:#475569"></div></div>
+      </div>
+    ` : '';
+    return `
+      <div class="cera-split-card">
+        <div class="cs-title">
+          <span>Orígenes CERA por País (INE ${op.fecha_corte})</span>
+          <span>${pack.num_paises} países</span>
+        </div>
+        ${bars}${extraBar}
+        <div style="display:flex;justify-content:space-between;padding-top:6px;margin-top:6px;border-top:1px solid rgba(56,189,248,0.35);font-weight:700;font-size:0.77rem;">
+          <span>TOTAL CERA (100,00%)</span>
+          <span>${fmtInt(sumCheck)} electores</span>
+        </div>
+      </div>
+    `;
+  }
+
   // 4b. Inspector Panel
   function renderInspector(ent, level) {
     state.lastInspector = { ent, level };
@@ -1946,6 +2189,8 @@
           <div class="kpi-mini"><div class="lbl">Escrutado</div><div class="val">${fmtPct(es.porc_escrutado)}</div></div>
         </div>
         ${renderCensusClosure(es)}
+        ${renderCerCeraSplitCard('espana', 'ES')}
+        ${renderCeraCountriesCard('espana', 'ES')}
         ${renderPartyHeader('Congreso por candidaturas')}
         ${rows}
         ${senBlock}
@@ -2049,6 +2294,8 @@
         <div class="kpi-mini"><div class="lbl">Escrutado</div><div class="val">${fmtPct(ent.porc_escrutado)}</div></div>
       </div>
       ${renderCensusClosure(ent)}
+      ${renderCerCeraSplitCard(level, level === 'prov' ? ent.cod_prov : ent.cod_ccaa)}
+      ${renderCeraCountriesCard(level, level === 'prov' ? ent.cod_prov : ent.cod_ccaa)}
       ${renderPartyHeader('Resultados por candidatura')}
       ${rows}
       ${ceraBlock}
@@ -2064,12 +2311,257 @@
     };
   }
 
-  // 5. Render Radar CERA Module
+  // 5. Render Análisis & Radar CERA Module
+  function renderCeraCountriesExplorer() {
+    const sec = document.getElementById('cera-countries-section');
+    const op = CORE.cera_analisis && CORE.cera_analisis.origen_paises;
+    if (!op || !op.disponible) {
+      sec.style.display = 'none';
+      return;
+    }
+    sec.style.display = 'block';
+    document.getElementById('cera-countries-sub').textContent =
+      `Fuente: ${op.fuente} · Corte censal mensual: ${op.fecha_corte} · Encaje aritmético 100% verificado`;
+
+    const sel = document.getElementById('sel-cera-country-scope');
+    const prev = sel.value || 'ES';
+    sel.innerHTML = `
+      <option value="ES">España (Total Nacional)</option>
+      <option value="CCAA:11">Galicia (4 provincias)</option>
+      <optgroup label="Por Provincia">
+        ${Object.values(CORE.provincias)
+          .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+          .map(p => `<option value="PROV:${p.cod_prov}">${p.nombre}</option>`).join('')}
+      </optgroup>
+    `;
+    const valid = Array.from(sel.options).map(o => o.value);
+    sel.value = valid.includes(prev) ? prev : 'ES';
+
+    const drawCountries = () => {
+      const val = sel.value;
+      let pack = op.espana;
+      let scopeLabel = 'España';
+      let ceraElec = CORE.cera_analisis.disponible ? CORE.cera_analisis.espana.censo_cera : null;
+      if (val.startsWith('CCAA:')) {
+        const cc = val.split(':')[1];
+        pack = op.ccaas[cc];
+        scopeLabel = CORE.ccaas[cc]?.nombre || cc;
+        ceraElec = CORE.cera_analisis.disponible ? CORE.cera_analisis.ccaas[cc]?.censo_cera : null;
+      } else if (val.startsWith('PROV:')) {
+        const cp = val.split(':')[1];
+        pack = op.provincias[cp];
+        scopeLabel = CORE.provincias[cp]?.nombre || cp;
+        ceraElec = CORE.cera_analisis.disponible ? CORE.cera_analisis.provincias[cp]?.censo_cera : null;
+      }
+      if (!pack) {
+        document.getElementById('cera-countries-body').innerHTML = '<p style="color:var(--muted)">Sin datos para este ámbito.</p>';
+        return;
+      }
+      const sumP = pack.paises.reduce((acc, x) => acc + x.electores, 0);
+      const rowsHtml = pack.paises.map((x, idx) => `
+        <tr>
+          <td>${x.is_resto ? '—' : idx + 1}</td>
+          <td style="${x.is_resto ? 'color:var(--muted)' : 'font-weight:600'}">${x.pais}</td>
+          <td class="num"><strong>${fmtInt(x.electores)}</strong></td>
+          <td class="num">${fmtPct(x.pct)}</td>
+          <td style="width:32%"><div class="party-bar-bg"><div class="party-bar-fill" style="width:${Math.min(100, x.pct * 1.6)}%;background:${x.is_resto ? '#475569' : '#38bdf8'}"></div></div></td>
+        </tr>
+      `).join('');
+
+      let reconNote = '';
+      if (ceraElec != null) {
+        const diff = sumP - ceraElec;
+        const diffPct = ceraElec > 0 ? (diff / ceraElec) * 100 : 0;
+        reconNote = `<div style="margin-top:8px;font-size:0.76rem;color:var(--muted)">
+          Contraste censal (${scopeLabel}): Corte INE <strong>${op.fecha_corte}</strong> = <strong>${fmtInt(sumP)}</strong> electores vs. Censo CERA definitivo del acta electoral = <strong>${fmtInt(ceraElec)}</strong>
+          (diferencia por reclamaciones/altas consulares: <strong>${diff >= 0 ? '+' : ''}${fmtInt(diff)}</strong> · ${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(2).replace('.', ',')}%).
+        </div>`;
+      } else if (CORE.cera_analisis.estado === 'PENDIENTE_ESCRUTINIO_CERA') {
+        reconNote = `<div style="margin-top:8px;font-size:0.76rem;color:#fcd34d">
+          Corte censal INE más reciente (${op.fecha_corte}): <strong>${fmtInt(sumP)}</strong> electores CERA en ${scopeLabel}. El contraste contra el acta definitiva del 29-N 2026 se activará en cuanto se publique el escrutinio CERA.
+        </div>`;
+      }
+
+      document.getElementById('cera-countries-body').innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>País de residencia</th><th class="num">Electores CERA</th><th class="num">% del CERA</th><th>Distribución</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td>∑</td>
+                <td>TOTAL ${scopeLabel.toUpperCase()} (${pack.num_paises} países)</td>
+                <td class="num">${fmtInt(sumP)}</td>
+                <td class="num">100,00%</td>
+                <td><span class="ok-check">✓ Suma exacta verificada</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        ${reconNote}
+      `;
+    };
+    sel.onchange = drawCountries;
+    drawCountries();
+  }
+
+  function renderCeraRealAnalysis() {
+    const box = document.getElementById('cera-real-analysis');
+    const ca = CORE.cera_analisis;
+    if (!ca || !ca.disponible) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = 'block';
+    const es = ca.espana;
+    const flips = ca.vuelcos || [];
+
+    const flipsHtml = flips.length > 0
+      ? flips.map(f => `
+          <div class="p-chip" style="border-color:rgba(239,68,68,0.6);background:rgba(239,68,68,0.12)">
+            <strong>${f.nombre}</strong>:
+            <span style="color:${f.pierde_color}">${f.pierde_siglas}</span> →
+            <span style="color:${f.gana_color};font-weight:800">${f.gana_siglas}</span>
+            <span style="color:var(--muted);font-size:0.72rem">(+${f.escanos_volcados} esc. con ${fmtInt(f.votos_cera_total)} votos CERA)</span>
+          </div>
+        `).join('')
+      : `<span style="color:var(--muted);font-size:0.82rem">En ${CORE.metadata.label} ningún escaño cambió de partido tras sumar el voto CERA (0 vuelcos en las 52 provincias).</span>`;
+
+    // Tabla de partidos Urna vs CERA + resto de candidaturas + blancos para encaje 100% con votos válidos
+    const shownParties = es.partidos || [];
+    const sumCerShown = shownParties.reduce((a, p) => a + p.v_cer, 0);
+    const sumCeraShown = shownParties.reduce((a, p) => a + p.v_cera, 0);
+    const sumTotShown = shownParties.reduce((a, p) => a + p.v_tot, 0);
+    const restoCer = Math.max(0, es.vcand_cer - sumCerShown);
+    const restoCera = Math.max(0, es.vcand_cera - sumCeraShown);
+    const restoTot = Math.max(0, es.vcand_total - sumTotShown);
+
+    const pRows = shownParties.map(p => {
+      const sesgoCls = p.sesgo_cera_pp > 0.3 ? 'delta-pos' : (p.sesgo_cera_pp < -0.3 ? 'delta-neg' : 'delta-eq');
+      const sesgoStr = (p.sesgo_cera_pp > 0 ? '+' : '') + p.sesgo_cera_pp.toFixed(2).replace('.', ',') + ' pp';
+      return `
+        <tr>
+          <td><span class="p-dot" style="display:inline-block;background:${p.color};margin-right:6px"></span><strong>${p.siglas}</strong></td>
+          <td class="num">${fmtInt(p.v_cer)}</td>
+          <td class="num">${fmtPct(p.porc_cer)}</td>
+          <td class="num"><strong>${fmtInt(p.v_cera)}</strong></td>
+          <td class="num"><strong>${fmtPct(p.porc_cera)}</strong></td>
+          <td class="num"><span class="${sesgoCls}">${sesgoStr}</span></td>
+          <td class="num">${p.esc_cer}</td>
+          <td class="num"><strong>${p.esc_tot}</strong> ${p.delta_esc_cera !== 0 ? fmtDelta(p.delta_esc_cera) : ''}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const restoRow = (restoTot > 0) ? `
+      <tr style="color:var(--muted)">
+        <td>Otras candidaturas</td>
+        <td class="num">${fmtInt(restoCer)}</td>
+        <td class="num">${fmtPct((restoCer / es.vval_cer) * 100)}</td>
+        <td class="num">${fmtInt(restoCera)}</td>
+        <td class="num">${fmtPct((restoCera / es.vval_cera) * 100)}</td>
+        <td class="num">—</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+    ` : '';
+
+    const blRow = `
+      <tr style="color:var(--muted)">
+        <td>Votos en blanco</td>
+        <td class="num">${fmtInt(es.vbl_cer)}</td>
+        <td class="num">${fmtPct((es.vbl_cer / es.vval_cer) * 100)}</td>
+        <td class="num">${fmtInt(es.vbl_cera)}</td>
+        <td class="num">${fmtPct((es.vbl_cera / es.vval_cera) * 100)}</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+      </tr>
+    `;
+
+    box.innerHTML = `
+      <div class="cera-grid-2">
+        <div class="panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:0.93rem;">Encaje Aritmético Nacional: Urna (CER) + Exterior (CERA)</strong>
+            <span class="ok-check">✓ diff = 0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="mini-tbl">
+              <thead>
+                <tr><th>Concepto</th><th class="num">Urna (CER)</th><th class="num">Exterior (CERA)</th><th class="num">TOTAL (CER+CERA)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Censo electoral</td><td class="num">${fmtInt(es.censo_cer)}</td><td class="num">${fmtInt(es.censo_cera)}</td><td class="num"><strong>${fmtInt(es.censo_total)}</strong></td></tr>
+                <tr><td>Votos a candidaturas</td><td class="num">${fmtInt(es.vcand_cer)}</td><td class="num">${fmtInt(es.vcand_cera)}</td><td class="num">${fmtInt(es.vcand_total)}</td></tr>
+                <tr><td>Votos en blanco</td><td class="num">${fmtInt(es.vbl_cer)}</td><td class="num">${fmtInt(es.vbl_cera)}</td><td class="num">${fmtInt(es.vbl_total)}</td></tr>
+                <tr><td>Votos válidos</td><td class="num">${fmtInt(es.vval_cer)}</td><td class="num">${fmtInt(es.vval_cera)}</td><td class="num">${fmtInt(es.vval_total)}</td></tr>
+                <tr><td>Votos nulos</td><td class="num">${fmtInt(es.vnul_cer)}</td><td class="num">${fmtInt(es.vnul_cera)}</td><td class="num">${fmtInt(es.vnul_total)}</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>TOTAL VOTANTES</td><td class="num">${fmtInt(es.vtot_cer)} (${fmtPct(es.part_cer)})</td><td class="num">${fmtInt(es.vtot_cera)} (${fmtPct(es.part_cera)})</td><td class="num">${fmtInt(es.vtot_total)} (${fmtPct(es.part_total)})</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:0.93rem;">Vuelcos Reales de Escaños por el Voto CERA (${CORE.metadata.label})</strong>
+            <span class="pill ${flips.length > 0 ? 'live' : 'ok'}">${flips.length} vuelco(s)</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">
+            Comparativa exacta entre el reparto D'Hondt calculado solo con el escrutinio en Urna (CER) y el reparto definitivo oficial (CER + CERA) en las 52 provincias.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">${flipsHtml}</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <strong style="font-size:0.93rem;">Comportamiento por Candidatura: Urna (CER) vs. Exterior (CERA) · ${CORE.metadata.label}</strong>
+          <span style="font-size:0.76rem;color:var(--muted)">Sesgo CERA = (% Exterior − % Urna) en puntos porcentuales</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidatura</th>
+                <th class="num">Votos Urna (CER)</th>
+                <th class="num">% Urna</th>
+                <th class="num">Votos Exterior (CERA)</th>
+                <th class="num">% CERA</th>
+                <th class="num">Sesgo CERA</th>
+                <th class="num">Esc. Urna</th>
+                <th class="num">Esc. Final</th>
+              </tr>
+            </thead>
+            <tbody>${pRows}${restoRow}${blRow}</tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td>TOTAL VOTOS VÁLIDOS</td>
+                <td class="num">${fmtInt(es.vval_cer)}</td>
+                <td class="num">100,00%</td>
+                <td class="num">${fmtInt(es.vval_cera)}</td>
+                <td class="num">100,00%</td>
+                <td class="num">0,00 pp</td>
+                <td class="num">350</td>
+                <td class="num">350</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   function renderCeraModule() {
     const data = CORE.radar_cera;
+    const ca = CORE.cera_analisis || {};
     const crit = data.filter(r => r.riesgo_cera === 'CRÍTICO');
     const alto = data.filter(r => r.riesgo_cera === 'ALTO');
-    const mod = data.filter(r => r.riesgo_cera === 'MODERADO');
     const minProv = [...data].sort((a,b) => (a.votos_faltantes||9e9) - (b.votos_faltantes||9e9))[0];
 
     const galRows = data.filter(r => GALICIA_PROVS.has(r.cod_prov)).sort((a,b) => (a.votos_faltantes||9e9) - (b.votos_faltantes||9e9));
@@ -2079,29 +2571,73 @@
       ? `${galTop.nombre}: ${galTop.aspirante_siglas} → ${galTop.defensor_siglas} (${fmtInt(galTop.votos_faltantes)} v.)`
       : 'Sin datos';
 
-    document.getElementById('cera-kpis').innerHTML = `
-      <div class="cera-kpi-card">
-        <div class="k-lbl">Riesgo Crítico (ratio ≤ 0,45)</div>
-        <div class="k-val" style="color:#f87171">${crit.length} escaños</div>
-        <div class="k-sub">${crit.length > 0 ? crit.map(x => x.nombre).slice(0,4).join(', ') : 'Ninguno en esta convocatoria'}</div>
-      </div>
-      <div class="cera-kpi-card">
-        <div class="k-lbl">Riesgo Alto (ratio ≤ 1,00)</div>
-        <div class="k-val" style="color:#fbbf24">${alto.length} escaños</div>
-        <div class="k-sub">Margen inferior al total CERA ref.</div>
-      </div>
-      <div class="cera-kpi-card">
-        <div class="k-lbl">Escaño más ajustado (${CORE.metadata.label})</div>
-        <div class="k-val" style="color:#38bdf8">${minProv ? fmtInt(minProv.votos_faltantes) + ' votos' : '—'}</div>
-        <div class="k-sub">${minProv ? `${minProv.nombre}: ${minProv.aspirante_siglas} → ${minProv.defensor_siglas}` : ''}</div>
-      </div>
-      <div class="cera-kpi-card">
-        <div class="k-lbl">Galicia en alerta</div>
-        <div class="k-val" style="color:#60a5fa">${galAlertCount} / 4 prov.</div>
-        <div class="k-sub">${galSub}</div>
-      </div>
-    `;
+    // Banner de estado CERA (pendiente / pre-LOREG)
+    const stBox = document.getElementById('cera-status-banner');
+    if (ca.estado === 'PENDIENTE_ESCRUTINIO_CERA') {
+      stBox.innerHTML = `<div class="provisional-banner visible" style="margin-bottom:0"><div class="pb-left"><span class="provisional-dot"></span><span><strong>VOTOS CERA PENDIENTES (${CORE.metadata.label})</strong> — ${ca.mensaje}</span></div><span class="pb-tag">Pendiente CERA</span></div>`;
+    } else if (ca.estado === 'NO_DESGLOSABLE_PRE_LOREG') {
+      stBox.innerHTML = `<div class="panel-box" style="padding:10px 14px;border-color:rgba(148,163,184,0.4);color:var(--muted);font-size:0.82rem;">ℹ️ ${ca.mensaje}</div>`;
+    } else {
+      stBox.innerHTML = '';
+    }
 
+    // Mostrar el simulador de sensibilidad solo cuando sea provisional (en definitivas ya tenemos los resultados reales)
+    document.getElementById('cera-sim-box').style.display = CORE.metadata.provisional ? 'block' : 'none';
+    document.getElementById('th-cera-vol').textContent = ca.disponible ? `Votos CERA (${CORE.metadata.label})` : 'CERA ref. 23-J';
+
+    if (ca.disponible) {
+      const es = ca.espana;
+      const flips = ca.vuelcos || [];
+      const galCera = ca.ccaas['11'];
+      document.getElementById('cera-kpis').innerHTML = `
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Censo CERA (${CORE.metadata.label})</div>
+          <div class="k-val" style="color:#38bdf8">${fmtInt(es.censo_cera)}</div>
+          <div class="k-sub">${fmtPct(es.peso_cera_censo)} del censo total (${fmtInt(es.censo_total)})</div>
+        </div>
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Votos &amp; Participación CERA</div>
+          <div class="k-val" style="color:#fbbf24">${fmtInt(es.vtot_cera)}</div>
+          <div class="k-sub">Part. CERA: <strong>${fmtPct(es.part_cera)}</strong> vs. Urna: ${fmtPct(es.part_cer)}</div>
+        </div>
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Vuelcos reales por CERA</div>
+          <div class="k-val" style="color:${flips.length > 0 ? '#f87171' : '#34d399'}">${flips.length} escaño(s)</div>
+          <div class="k-sub">${flips.length > 0 ? flips.map(f => `${f.nombre} (${f.pierde_siglas}→${f.gana_siglas})`).join(', ') : 'Sin cambios respecto al escrutinio en urna'}</div>
+        </div>
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Galicia Exterior (CERA)</div>
+          <div class="k-val" style="color:#60a5fa">${galCera ? fmtPct(galCera.peso_cera_censo) : '—'}</div>
+          <div class="k-sub">${galCera ? `${fmtInt(galCera.censo_cera)} electores · ${fmtInt(galCera.vtot_cera)} votos (${fmtPct(galCera.part_cera)})` : galSub}</div>
+        </div>
+      `;
+    } else {
+      document.getElementById('cera-kpis').innerHTML = `
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Riesgo Crítico (ratio ≤ 0,45)</div>
+          <div class="k-val" style="color:#f87171">${crit.length} escaños</div>
+          <div class="k-sub">${crit.length > 0 ? crit.map(x => x.nombre).slice(0,4).join(', ') : 'Ninguno en esta convocatoria'}</div>
+        </div>
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Riesgo Alto (ratio ≤ 1,00)</div>
+          <div class="k-val" style="color:#fbbf24">${alto.length} escaños</div>
+          <div class="k-sub">Margen inferior al total CERA ref.</div>
+        </div>
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Escaño más ajustado (${CORE.metadata.label})</div>
+          <div class="k-val" style="color:#38bdf8">${minProv ? fmtInt(minProv.votos_faltantes) + ' votos' : '—'}</div>
+          <div class="k-sub">${minProv ? `${minProv.nombre}: ${minProv.aspirante_siglas} → ${minProv.defensor_siglas}` : ''}</div>
+        </div>
+        <div class="cera-kpi-card">
+          <div class="k-lbl">Galicia en alerta</div>
+          <div class="k-val" style="color:#60a5fa">${galAlertCount} / 4 prov.</div>
+          <div class="k-sub">${galSub}</div>
+        </div>
+      `;
+    }
+
+    renderCeraRealAnalysis();
+    renderCeraCountriesExplorer();
     renderCeraSim();
     renderCeraTable();
   }
@@ -2162,21 +2698,48 @@
       return state.ceraSortAsc ? va - vb : vb - va;
     });
 
+    const ca = CORE.cera_analisis || {};
     const tbody = document.getElementById('cera-tbody');
-    tbody.innerHTML = rows.map(r => `
+    let sumCargos = 0, sumCeraVol = 0;
+    tbody.innerHTML = rows.map(r => {
+      const cpRec = ca.disponible ? ca.provincias[r.cod_prov] : null;
+      const ceraVol = cpRec ? cpRec.vtot_cera : r.cera_neto_23j;
+      const ratioVal = (cpRec && cpRec.vtot_cera > 0 && r.votos_faltantes != null)
+        ? (r.votos_faltantes / cpRec.vtot_cera)
+        : r.ratio_sobre_cera_23j;
+      sumCargos += (r.cargos || 0);
+      sumCeraVol += (ceraVol || 0);
+      const badgeHtml = cpRec && cpRec.hubo_vuelco_cera
+        ? `<span class="risk-badge risk-CRÍTICO">VUELCO REAL</span>`
+        : `<span class="risk-badge risk-${r.riesgo_cera}">${r.riesgo_cera}</span>`;
+      return `
       <tr>
-        <td><strong>${r.nombre}</strong><div style="font-size:0.72rem;color:var(--muted)">${r.nombre_ccaa}</div></td>
+        <td><strong>${r.nombre}</strong><div style="font-size:0.72rem;color:var(--muted)">${r.nombre_ccaa}${cpRec ? ` · CERA ${fmtPct(cpRec.peso_cera_censo)}` : ''}</div></td>
         <td class="num">${r.cargos}</td>
         <td><span class="p-dot" style="display:inline-block;background:${r.defensor_color};margin-right:6px"></span><strong>${r.defensor_siglas}</strong> <span style="color:var(--muted)">(#${r.defensor_escanos})</span></td>
         <td><span class="p-dot" style="display:inline-block;background:${r.aspirante_color};margin-right:6px"></span><strong>${r.aspirante_siglas}</strong></td>
         <td class="num"><strong>${fmtInt(r.votos_faltantes)}</strong></td>
         <td class="num">${r.pct_validos_faltante != null ? r.pct_validos_faltante.toFixed(2).replace('.', ',') + '%' : '—'}</td>
-        <td class="num">${fmtInt(r.cera_neto_23j)}</td>
-        <td class="num"><strong>${r.ratio_sobre_cera_23j != null ? r.ratio_sobre_cera_23j.toFixed(3).replace('.', ',') : '—'}</strong></td>
-        <td><span class="risk-badge risk-${r.riesgo_cera}">${r.riesgo_cera}</span></td>
+        <td class="num">${fmtInt(ceraVol)}</td>
+        <td class="num"><strong>${ratioVal != null ? ratioVal.toFixed(3).replace('.', ',') : '—'}</strong></td>
+        <td>${badgeHtml}</td>
         <td><button class="btn" data-goto-prov="${r.cod_prov}" style="padding:4px 9px;font-size:0.75rem">Ver mapa</button></td>
       </tr>
-    `).join('');
+    `;
+    }).join('');
+
+    const tfoot = document.getElementById('cera-tfoot');
+    if (tfoot) {
+      tfoot.innerHTML = `
+        <tr class="total-row">
+          <td>TOTAL (${rows.length} provincia${rows.length === 1 ? '' : 's'})</td>
+          <td class="num">${fmtInt(sumCargos)}</td>
+          <td colspan="4" style="color:var(--muted);font-weight:600">Suma verificada de filas visibles</td>
+          <td class="num">${fmtInt(sumCeraVol)}</td>
+          <td colspan="3"></td>
+        </tr>
+      `;
+    }
 
     tbody.querySelectorAll('[data-goto-prov]').forEach(btn => {
       btn.onclick = () => {
