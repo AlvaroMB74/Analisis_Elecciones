@@ -265,6 +265,76 @@
       color: #fcd34d;
     }
 
+    /* Accordion Blocks for CERA Module */
+    .cera-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .cera-acc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      user-select: none;
+      background: linear-gradient(90deg, rgba(26, 34, 52, 0.9), rgba(17, 24, 39, 0.95));
+      transition: background 0.15s;
+    }
+    .cera-acc-head:hover {
+      background: rgba(36, 48, 71, 0.85);
+    }
+    .cera-acc-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cera-acc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .cera-acc-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cera-acc-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cera-acc-body {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .cera-acc.open .cera-acc-body {
+      display: block;
+    }
+
     /* Congress Summary Bar */
     .summary-strip {
       background: var(--surface);
@@ -1115,82 +1185,130 @@
     <div id="cera-status-banner" style="margin-bottom:14px;"></div>
     <div class="cera-kpi-row" id="cera-kpis"></div>
 
-    <!-- Bloque Análisis Real Urna (CER) vs Exterior (CERA) (1986–2023) -->
-    <div id="cera-real-analysis" style="display:none;margin-bottom:16px;"></div>
-
-    <!-- Bloque Orígenes por País del CERA (INE 2008–2026) -->
-    <div class="panel-box" id="cera-countries-section" style="display:none;margin-bottom:16px;">
-      <div class="controls-bar" style="margin-bottom:10px;">
+    <!-- Selector de ámbito territorial para Análisis Urna vs CERA (1986–2023) -->
+    <div class="panel-box" id="cera-real-scope-bar" style="display:none;margin-bottom:12px;padding:10px 16px;">
+      <div class="controls-bar" style="margin-bottom:0;">
         <div>
-          <strong style="font-size:0.95rem;">Orígenes Geográficos del Censo CERA por País de Residencia (INE)</strong>
-          <p style="font-size:0.79rem;color:var(--muted);" id="cera-countries-sub"></p>
+          <strong style="font-size:0.9rem;">Ámbito del Análisis Urna (CER) vs. Exterior (CERA)</strong>
+          <span style="font-size:0.78rem;color:var(--muted);margin-left:8px;">Disponible para España, 19 CCAA y las 52 provincias</span>
         </div>
-        <div class="btn-group" style="align-items:center;">
+        <select id="sel-cera-real-scope" style="min-width:250px;font-weight:600;"></select>
+      </div>
+    </div>
+
+    <!-- BLOQUE 1 (desplegable): Comportamiento por Candidatura (Urna vs CERA) -->
+    <div class="cera-acc" id="acc-cera-partidos" style="display:none;">
+      <div class="cera-acc-head" data-acc-target="acc-cera-partidos">
+        <div class="cera-acc-title">
+          <span class="cera-acc-num">1</span>
+          <div>
+            <strong style="font-size:0.95rem;" id="acc-partidos-title">Comportamiento por Candidatura: Urna (CER) vs. Exterior (CERA)</strong>
+            <div class="cera-acc-sub">Votos en urna, votos en el exterior, sesgo CERA en puntos porcentuales y escaños</div>
+          </div>
+        </div>
+        <span class="cera-acc-toggle">▾ Desplegar</span>
+      </div>
+      <div class="cera-acc-body" id="cera-partidos-body"></div>
+    </div>
+
+    <!-- BLOQUE 2 (desplegable): Orígenes Geográficos del Censo CERA por País (INE) -->
+    <div class="cera-acc" id="cera-countries-section" style="display:none;">
+      <div class="cera-acc-head" data-acc-target="cera-countries-section">
+        <div class="cera-acc-title">
+          <span class="cera-acc-num">2</span>
+          <div>
+            <strong style="font-size:0.95rem;">Orígenes Geográficos del Censo CERA por País de Residencia (INE)</strong>
+            <div class="cera-acc-sub" id="cera-countries-sub">Distribución por país de residencia con encaje aritmético 100% verificado</div>
+          </div>
+        </div>
+        <span class="cera-acc-toggle">▾ Desplegar</span>
+      </div>
+      <div class="cera-acc-body">
+        <div class="controls-bar" style="margin-bottom:10px;">
+          <span style="font-size:0.8rem;color:var(--muted);">Selecciona territorio para ver los países de residencia de sus electores CERA:</span>
           <select id="sel-cera-country-scope" title="Territorio para el desglose por países"></select>
         </div>
-      </div>
-      <div id="cera-countries-body"></div>
-    </div>
-
-    <div class="sim-cera-box" id="cera-sim-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div>
-          <strong style="font-size:0.95rem;">Simulador de Sensibilidad al Voto CERA</strong>
-          <p style="font-size:0.8rem;color:var(--muted);">
-            Estima qué escaños volcarían si el partido aspirante lograse una ventaja neta equivalente a un porcentaje del volumen real de voto CERA de referencia en cada provincia.
-          </p>
-        </div>
-        <div id="sim-flip-summary" style="font-size:0.86rem;font-weight:700;color:var(--accent)"></div>
-      </div>
-      <div class="sim-controls">
-        <label style="font-size:0.82rem;">Ventaja neta del aspirante sobre el CERA ref.:
-          <strong id="sim-pct-label" style="color:#fcd34d;margin-left:4px;">25%</strong>
-        </label>
-        <input type="range" id="sim-cera-slider" min="5" max="100" step="5" value="25">
-        <div class="btn-group">
-          <button class="btn" data-preset="15">Conservador (15%)</button>
-          <button class="btn active" data-preset="25">Realista (25%)</button>
-          <button class="btn" data-preset="45">Fuerte (45%)</button>
-        </div>
-      </div>
-      <div id="sim-flipped-list" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;"></div>
-    </div>
-
-    <div class="panel-box" style="margin-bottom:12px;padding:12px 16px;">
-      <div class="controls-bar" style="margin-bottom:0;">
-        <div class="btn-group">
-          <button class="btn active" data-risk="ALL">Todas (52)</button>
-          <button class="btn" data-risk="CRÍTICO">Crítico</button>
-          <button class="btn" data-risk="ALTO">Alto</button>
-          <button class="btn" data-risk="MODERADO">Moderado</button>
-          <button class="btn galicia" data-risk="GALICIA">Solo Galicia (4)</button>
-        </div>
-        <div class="btn-group">
-          <input type="text" id="inp-cera-filter" placeholder="Filtrar provincia o partido (ej. PSOE, BNG, VOX)...">
-        </div>
+        <div id="cera-countries-body"></div>
       </div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-sort="nombre">Provincia</th>
-            <th data-sort="cargos" class="num">Escaños</th>
-            <th data-sort="defensor_siglas">Último escaño (Defensor)</th>
-            <th data-sort="aspirante_siglas">Aspirante más cercano</th>
-            <th data-sort="votos_faltantes" class="num">Votos faltantes</th>
-            <th data-sort="pct_validos_faltante" class="num">% Válidos</th>
-            <th data-sort="cera_neto_23j" class="num" id="th-cera-vol">Votos CERA</th>
-            <th data-sort="ratio_sobre_cera_23j" class="num">Ratio Falt./CERA</th>
-            <th data-sort="riesgo_cera">Riesgo / Vuelco</th>
-            <th>Acción</th>
-          </tr>
-        </thead>
-        <tbody id="cera-tbody"></tbody>
-        <tfoot id="cera-tfoot"></tfoot>
-      </table>
+    <!-- BLOQUE 3 (desplegable): Escaños en Disputa por Provincia (Radar CERA) -->
+    <div class="cera-acc" id="acc-cera-disputa">
+      <div class="cera-acc-head" data-acc-target="acc-cera-disputa">
+        <div class="cera-acc-title">
+          <span class="cera-acc-num">3</span>
+          <div>
+            <strong style="font-size:0.95rem;">Escaños en Disputa por Provincia (Radar CERA)</strong>
+            <div class="cera-acc-sub" id="acc-disputa-sub">Márgenes del último escaño D'Hondt en las 52 circunscripciones y vuelcos reales</div>
+          </div>
+        </div>
+        <span class="cera-acc-toggle">▾ Desplegar</span>
+      </div>
+      <div class="cera-acc-body">
+        <div class="sim-cera-box" id="cera-sim-box" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <strong style="font-size:0.95rem;">Simulador de Sensibilidad al Voto CERA</strong>
+              <p style="font-size:0.8rem;color:var(--muted);">
+                Estima qué escaños volcarían si el partido aspirante lograse una ventaja neta equivalente a un porcentaje del volumen real de voto CERA de referencia en cada provincia.
+              </p>
+            </div>
+            <div id="sim-flip-summary" style="font-size:0.86rem;font-weight:700;color:var(--accent)"></div>
+          </div>
+          <div class="sim-controls">
+            <label style="font-size:0.82rem;">Ventaja neta del aspirante sobre el CERA ref.:
+              <strong id="sim-pct-label" style="color:#fcd34d;margin-left:4px;">25%</strong>
+            </label>
+            <input type="range" id="sim-cera-slider" min="5" max="100" step="5" value="25">
+            <div class="btn-group">
+              <button class="btn" data-preset="15">Conservador (15%)</button>
+              <button class="btn active" data-preset="25">Realista (25%)</button>
+              <button class="btn" data-preset="45">Fuerte (45%)</button>
+            </div>
+          </div>
+          <div id="sim-flipped-list" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+
+        <div class="panel-box" style="margin-bottom:12px;padding:12px 16px;">
+          <div class="controls-bar" style="margin-bottom:0;">
+            <div class="btn-group">
+              <button class="btn active" data-risk="ALL">Todas (52)</button>
+              <button class="btn" data-risk="CRÍTICO">Crítico</button>
+              <button class="btn" data-risk="ALTO">Alto</button>
+              <button class="btn" data-risk="MODERADO">Moderado</button>
+              <button class="btn galicia" data-risk="GALICIA">Solo Galicia (4)</button>
+            </div>
+            <div class="btn-group">
+              <input type="text" id="inp-cera-filter" placeholder="Filtrar provincia o partido (ej. PSOE, BNG, VOX)...">
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="nombre">Provincia</th>
+                <th data-sort="cargos" class="num">Escaños</th>
+                <th data-sort="defensor_siglas">Último escaño (Defensor)</th>
+                <th data-sort="aspirante_siglas">Aspirante más cercano</th>
+                <th data-sort="votos_faltantes" class="num">Votos faltantes</th>
+                <th data-sort="pct_validos_faltante" class="num">% Válidos</th>
+                <th data-sort="cera_neto_23j" class="num" id="th-cera-vol">Votos CERA</th>
+                <th data-sort="ratio_sobre_cera_23j" class="num">Ratio Falt./CERA</th>
+                <th data-sort="riesgo_cera">Riesgo / Vuelco</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="cera-tbody"></tbody>
+            <tfoot id="cera-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
     </div>
+
+    <!-- RESUMEN FINAL ANCHO COMPLETO: Encaje Aritmético (Urna CER + Exterior CERA = Total) -->
+    <div id="cera-encaje-footer" style="display:none;margin-top:16px;"></div>
   </section>
 
   <!-- MODULE 3: SIMULADOR DE REPARTO -->
@@ -2407,17 +2525,49 @@
     drawCountries();
   }
 
+  function initCeraAccordions() {
+    document.querySelectorAll('.cera-acc-head[data-acc-target]').forEach(head => {
+      if (head.dataset.bound === '1') return;
+      head.dataset.bound = '1';
+      head.onclick = () => {
+        const card = document.getElementById(head.dataset.accTarget);
+        if (!card) return;
+        const isOpen = card.classList.toggle('open');
+        const btn = head.querySelector('.cera-acc-toggle');
+        if (btn) btn.textContent = isOpen ? '▴ Ocultar' : '▾ Desplegar';
+      };
+    });
+  }
+
+  function refreshCeraAccordionNumbers() {
+    let idx = 1;
+    ['acc-cera-partidos', 'cera-countries-section', 'acc-cera-disputa'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.style.display !== 'none') {
+        const badge = el.querySelector('.cera-acc-num');
+        if (badge) badge.textContent = String(idx++);
+      }
+    });
+  }
+
   function renderCeraRealAnalysis() {
-    const box = document.getElementById('cera-real-analysis');
+    const scopeBar = document.getElementById('cera-real-scope-bar');
+    const accPartidos = document.getElementById('acc-cera-partidos');
+    const encajeFooter = document.getElementById('cera-encaje-footer');
     const ca = CORE.cera_analisis;
     if (!ca || !ca.disponible) {
-      box.style.display = 'none';
+      scopeBar.style.display = 'none';
+      accPartidos.style.display = 'none';
+      encajeFooter.style.display = 'none';
       return;
     }
-    box.style.display = 'block';
-    const prevSel = document.getElementById('sel-cera-real-scope')?.value || 'ES';
+    scopeBar.style.display = 'block';
+    accPartidos.style.display = 'block';
+    encajeFooter.style.display = 'block';
 
-    const scopeOptsHtml = `
+    const sel = document.getElementById('sel-cera-real-scope');
+    const prevSel = sel.value || 'ES';
+    sel.innerHTML = `
       <option value="ES">España (Total Nacional · 350 esc.)</option>
       <optgroup label="Comunidades Autónomas">
         ${Object.values(CORE.ccaas)
@@ -2430,6 +2580,8 @@
           .map(p => `<option value="PROV:${p.cod_prov}">${p.nombre} (${p.cargos} esc.)</option>`).join('')}
       </optgroup>
     `;
+    const validVals = Array.from(sel.options).map(o => o.value);
+    sel.value = validVals.includes(prevSel) ? prevSel : 'ES';
 
     const drawRealScope = (scopeVal) => {
       let rec = ca.espana;
@@ -2447,21 +2599,8 @@
         totalSeatsScope = CORE.provincias[cp]?.cargos || 0;
       }
 
-      const flipsAll = ca.vuelcos || [];
-      const flips = scopeVal.startsWith('PROV:')
-        ? flipsAll.filter(f => f.cod_prov === scopeVal.split(':')[1])
-        : (scopeVal.startsWith('CCAA:') ? flipsAll.filter(f => f.cod_ccaa === scopeVal.split(':')[1]) : flipsAll);
-
-      const flipsHtml = flips.length > 0
-        ? flips.map(f => `
-            <div class="p-chip" style="border-color:rgba(239,68,68,0.6);background:rgba(239,68,68,0.12)">
-              <strong>${f.nombre}</strong>:
-              <span style="color:${f.pierde_color}">${f.pierde_siglas}</span> →
-              <span style="color:${f.gana_color};font-weight:800">${f.gana_siglas}</span>
-              <span style="color:var(--muted);font-size:0.72rem">(+${f.escanos_volcados} esc. con ${fmtInt(f.votos_cera_total)} votos CERA)</span>
-            </div>
-          `).join('')
-        : `<span style="color:var(--muted);font-size:0.82rem">En ${scopeTitle} (${CORE.metadata.label}) ningún escaño cambió de partido tras sumar el voto CERA.</span>`;
+      document.getElementById('acc-partidos-title').textContent =
+        `Comportamiento por Candidatura: Urna (CER) vs. Exterior (CERA) · ${scopeTitle} (${CORE.metadata.label})`;
 
       const shownParties = rec.partidos || [];
       const sumCerShown = shownParties.reduce((a, p) => a + p.v_cer, 0);
@@ -2516,75 +2655,64 @@
         </tr>
       `;
 
-      document.getElementById('cera-real-scope-body').innerHTML = `
-        <div class="cera-grid-2">
-          <div class="panel-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong style="font-size:0.93rem;">Encaje Aritmético · ${scopeTitle}</strong>
-              <span class="ok-check">✓ diff = 0</span>
-            </div>
-            <div class="table-wrap">
-              <table class="mini-tbl">
-                <thead>
-                  <tr><th>Concepto</th><th class="num">Urna (CER)</th><th class="num">Exterior (CERA)</th><th class="num">TOTAL (CER+CERA)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Censo electoral</td><td class="num">${fmtInt(rec.censo_cer)}</td><td class="num">${fmtInt(rec.censo_cera)}</td><td class="num"><strong>${fmtInt(rec.censo_total)}</strong></td></tr>
-                  <tr><td>Votos a candidaturas</td><td class="num">${fmtInt(rec.vcand_cer)}</td><td class="num">${fmtInt(rec.vcand_cera)}</td><td class="num">${fmtInt(rec.vcand_total)}</td></tr>
-                  <tr><td>Votos en blanco</td><td class="num">${fmtInt(rec.vbl_cer)}</td><td class="num">${fmtInt(rec.vbl_cera)}</td><td class="num">${fmtInt(rec.vbl_total)}</td></tr>
-                  <tr><td>Votos válidos</td><td class="num">${fmtInt(rec.vval_cer)}</td><td class="num">${fmtInt(rec.vval_cera)}</td><td class="num">${fmtInt(rec.vval_total)}</td></tr>
-                  <tr><td>Votos nulos</td><td class="num">${fmtInt(rec.vnul_cer)}</td><td class="num">${fmtInt(rec.vnul_cera)}</td><td class="num">${fmtInt(rec.vnul_total)}</td></tr>
-                </tbody>
-                <tfoot>
-                  <tr><td>TOTAL VOTANTES</td><td class="num">${fmtInt(rec.vtot_cer)} (${fmtPct(rec.part_cer)})</td><td class="num">${fmtInt(rec.vtot_cera)} (${fmtPct(rec.part_cera)})</td><td class="num">${fmtInt(rec.vtot_total)} (${fmtPct(rec.part_total)})</td></tr>
-                </tfoot>
-              </table>
-            </div>
-          </div>
-
-          <div class="panel-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong style="font-size:0.93rem;">Vuelcos Reales por Voto CERA · ${scopeTitle}</strong>
-              <span class="pill ${flips.length > 0 ? 'live' : 'ok'}">${flips.length} vuelco(s)</span>
-            </div>
-            <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">
-              Comparativa exacta entre el reparto D'Hondt calculado solo con el escrutinio en Urna (CER) y el reparto definitivo oficial (CER + CERA).
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">${flipsHtml}</div>
-          </div>
+      // Bloque 1: Tabla de comportamiento por candidatura
+      document.getElementById('cera-partidos-body').innerHTML = `
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">Sesgo CERA = (% Exterior − % Urna) en puntos porcentuales</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidatura</th>
+                <th class="num">Votos Urna (CER)</th>
+                <th class="num">% Urna</th>
+                <th class="num">Votos Exterior (CERA)</th>
+                <th class="num">% CERA</th>
+                <th class="num">Sesgo CERA</th>
+                <th class="num">Esc. Urna</th>
+                <th class="num">Esc. Final</th>
+              </tr>
+            </thead>
+            <tbody>${pRows}${restoRow}${blRow}</tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td>TOTAL VOTOS VÁLIDOS</td>
+                <td class="num">${fmtInt(rec.vval_cer)}</td>
+                <td class="num">100,00%</td>
+                <td class="num">${fmtInt(rec.vval_cera)}</td>
+                <td class="num">100,00%</td>
+                <td class="num">0,00 pp</td>
+                <td class="num">${totalSeatsScope}</td>
+                <td class="num">${totalSeatsScope}</td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
+      `;
 
+      // Resumen final ancho completo: Encaje Aritmético
+      encajeFooter.innerHTML = `
         <div class="panel-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:0.93rem;">Comportamiento por Candidatura: Urna (CER) vs. Exterior (CERA) · ${scopeTitle} (${CORE.metadata.label})</strong>
-            <span style="font-size:0.76rem;color:var(--muted)">Sesgo CERA = (% Exterior − % Urna) en puntos porcentuales</span>
+            <div>
+              <strong style="font-size:0.93rem;">Resumen de Encaje Aritmético · ${scopeTitle} (${CORE.metadata.label})</strong>
+              <span style="font-size:0.77rem;color:var(--muted);margin-left:8px;">Verificación exacta: Urna (CER) + Exterior (CERA) = Total Definitivo</span>
+            </div>
+            <span class="ok-check">✓ Encaje exacto (diff = 0)</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Candidatura</th>
-                  <th class="num">Votos Urna (CER)</th>
-                  <th class="num">% Urna</th>
-                  <th class="num">Votos Exterior (CERA)</th>
-                  <th class="num">% CERA</th>
-                  <th class="num">Sesgo CERA</th>
-                  <th class="num">Esc. Urna</th>
-                  <th class="num">Esc. Final</th>
-                </tr>
+                <tr><th>Concepto</th><th class="num">Urna (CER)</th><th class="num">Exterior (CERA)</th><th class="num">TOTAL (CER + CERA)</th></tr>
               </thead>
-              <tbody>${pRows}${restoRow}${blRow}</tbody>
+              <tbody>
+                <tr><td>Censo electoral</td><td class="num">${fmtInt(rec.censo_cer)}</td><td class="num">${fmtInt(rec.censo_cera)}</td><td class="num"><strong>${fmtInt(rec.censo_total)}</strong></td></tr>
+                <tr><td>Votos a candidaturas</td><td class="num">${fmtInt(rec.vcand_cer)}</td><td class="num">${fmtInt(rec.vcand_cera)}</td><td class="num">${fmtInt(rec.vcand_total)}</td></tr>
+                <tr><td>Votos en blanco</td><td class="num">${fmtInt(rec.vbl_cer)}</td><td class="num">${fmtInt(rec.vbl_cera)}</td><td class="num">${fmtInt(rec.vbl_total)}</td></tr>
+                <tr><td>Votos válidos</td><td class="num">${fmtInt(rec.vval_cer)}</td><td class="num">${fmtInt(rec.vval_cera)}</td><td class="num">${fmtInt(rec.vval_total)}</td></tr>
+                <tr><td>Votos nulos</td><td class="num">${fmtInt(rec.vnul_cer)}</td><td class="num">${fmtInt(rec.vnul_cera)}</td><td class="num">${fmtInt(rec.vnul_total)}</td></tr>
+              </tbody>
               <tfoot>
-                <tr class="total-row">
-                  <td>TOTAL VOTOS VÁLIDOS</td>
-                  <td class="num">${fmtInt(rec.vval_cer)}</td>
-                  <td class="num">100,00%</td>
-                  <td class="num">${fmtInt(rec.vval_cera)}</td>
-                  <td class="num">100,00%</td>
-                  <td class="num">0,00 pp</td>
-                  <td class="num">${totalSeatsScope}</td>
-                  <td class="num">${totalSeatsScope}</td>
-                </tr>
+                <tr class="total-row"><td>TOTAL VOTANTES</td><td class="num">${fmtInt(rec.vtot_cer)} (${fmtPct(rec.part_cer)})</td><td class="num">${fmtInt(rec.vtot_cera)} (${fmtPct(rec.part_cera)})</td><td class="num">${fmtInt(rec.vtot_total)} (${fmtPct(rec.part_total)})</td></tr>
               </tfoot>
             </table>
           </div>
@@ -2592,21 +2720,6 @@
       `;
     };
 
-    box.innerHTML = `
-      <div class="panel-box" style="margin-bottom:12px;padding:10px 16px;">
-        <div class="controls-bar" style="margin-bottom:0;">
-          <div>
-            <strong style="font-size:0.9rem;">Ámbito del Análisis Urna (CER) vs. Exterior (CERA)</strong>
-            <span style="font-size:0.78rem;color:var(--muted);margin-left:8px;">Disponible para España, 19 CCAA y las 52 provincias</span>
-          </div>
-          <select id="sel-cera-real-scope" style="min-width:250px;font-weight:600;">${scopeOptsHtml}</select>
-        </div>
-      </div>
-      <div id="cera-real-scope-body"></div>
-    `;
-    const sel = document.getElementById('sel-cera-real-scope');
-    const validVals = Array.from(sel.options).map(o => o.value);
-    sel.value = validVals.includes(prevSel) ? prevSel : 'ES';
     sel.onchange = () => drawRealScope(sel.value);
     drawRealScope(sel.value);
   }
@@ -2692,6 +2805,8 @@
 
     renderCeraRealAnalysis();
     renderCeraCountriesExplorer();
+    initCeraAccordions();
+    refreshCeraAccordionNumbers();
     renderCeraSim();
     renderCeraTable();
   }
